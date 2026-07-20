@@ -1,0 +1,213 @@
+<mxGraphModel dx="1875" dy="1154" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" value="" vertex="1">
+      <mxGeometry height="1000" width="1600" as="geometry" />
+    </mxCell>
+    <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=20;fontStyle=1;fontColor=#1A1A1A;" value="Figure 4.1 — AWS Infrastructure Architecture Provisioned with Terraform" vertex="1">
+      <mxGeometry height="36" width="1500" x="40" y="14" as="geometry" />
+    </mxCell>
+    <mxCell id="sub" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=2;fontColor=#666666;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;eu-west-1 (Ireland) · VPC 10.0.0.0/16 · Static Routing · IKEv2 · AES-256 · Section 4.2&lt;/font&gt;" vertex="1">
+      <mxGeometry height="22" width="1500" x="40" y="52" as="geometry" />
+    </mxCell>
+    <mxCell id="onprem" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBF0;strokeColor=#B45309;strokeWidth=3;arcSize=3;shadow=1;" value="" vertex="1">
+      <mxGeometry height="840" width="320" x="30" y="90" as="geometry" />
+    </mxCell>
+    <mxCell id="onprem_bar" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B45309;strokeColor=none;" value="" vertex="1">
+      <mxGeometry height="10" width="320" x="30" y="90" as="geometry" />
+    </mxCell>
+    <mxCell id="onprem_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=17;fontStyle=1;fontColor=#B45309;" value="Simulated On-Premises" vertex="1">
+      <mxGeometry height="28" width="300" x="40" y="108" as="geometry" />
+    </mxCell>
+    <mxCell id="onprem_sub" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=13;fontStyle=2;fontColor=#777777;" value="VMware Workstation · Bridged Mode" vertex="1">
+      <mxGeometry height="20" width="300" x="40" y="136" as="geometry" />
+    </mxCell>
+    <mxCell id="testvm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=2;arcSize=4;shadow=1;" value="" vertex="1">
+      <mxGeometry height="160" width="268" x="56" y="178" as="geometry" />
+    </mxCell>
+    <mxCell id="testvm_ico" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#ED7100;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" value="" vertex="1">
+      <mxGeometry height="52" width="52" x="160" y="190" as="geometry" />
+    </mxCell>
+    <mxCell id="testvm_t" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=15;fontStyle=1;fontColor=#B45309;" value="Test VM" vertex="1">
+      <mxGeometry height="24" width="248" x="66" y="248" as="geometry" />
+    </mxCell>
+    <mxCell id="testvm_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=13;fontColor=#444444;" value="192.168.10.x&#xa;ping · iperf3 client&#xa;Ubuntu Linux" vertex="1">
+      <mxGeometry height="56" width="248" x="66" y="274" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=2;arcSize=4;shadow=1;" value="" vertex="1">
+      <mxGeometry height="180" width="268" x="56" y="378" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_ico" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#8C4FFF;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.vpn_gateway;" value="" vertex="1">
+      <mxGeometry height="52" width="52" x="160" y="390" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_t" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=15;fontStyle=1;fontColor=#B45309;" value="StrongSwan CGW" vertex="1">
+      <mxGeometry height="24" width="248" x="66" y="448" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=13;fontColor=#444444;" value="Ubuntu 22.04 LTS&#xa;Elastic IP (public)&#xa;IKEv2 · AES-256 · DH-14&#xa;NAT-T via UDP 4500" vertex="1">
+      <mxGeometry height="76" width="248" x="66" y="474" as="geometry" />
+    </mxCell>
+    <mxCell id="onprem_cidr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.5;fontSize=14;fontStyle=1;fontColor=#B45309;align=center;" value="Network: 192.168.10.0/24" vertex="1">
+      <mxGeometry height="36" width="268" x="66" y="590" as="geometry" />
+    </mxCell>
+    <mxCell id="ipsec_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F8F8;strokeColor=#AAAAAA;strokeWidth=1.5;arcSize=3;" value="" vertex="1">
+      <mxGeometry height="200" width="268" x="56" y="648" as="geometry" />
+    </mxCell>
+    <mxCell id="ipsec_hdr" parent="1" style="text;html=1;strokeColor=none;fillColor=#EEEEEE;align=center;fontSize=13;fontStyle=1;fontColor=#444444;" value="ipsec.conf (key params)" vertex="1">
+      <mxGeometry height="28" width="268" x="56" y="648" as="geometry" />
+    </mxCell>
+    <mxCell id="ipsec_code" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;fontFamily=Courier New;" value="keyexchange=ikev2&#xa;ike=aes256-sha256-modp2048&#xa;esp=aes256-sha256-modp2048&#xa;dpdaction=restart&#xa;dpddelay=10s&#xa;dpdtimeout=30s&#xa;auto=start" vertex="1">
+      <mxGeometry height="158" width="248" x="66" y="682" as="geometry" />
+    </mxCell>
+    <mxCell id="inet" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#AAAAAA;strokeWidth=2;dashed=1;fontSize=14;fontColor=#666666;align=center;" value="&lt;b&gt;Public Internet&lt;/b&gt;&lt;br&gt;ESP (IP 50) · UDP 4500&lt;br&gt;NAT-T Encapsulation" vertex="1">
+      <mxGeometry height="130" width="260" x="400" y="380" as="geometry" />
+    </mxCell>
+    <mxCell id="tun1_lbl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E40AF;strokeWidth=1.5;fontSize=13;fontStyle=1;fontColor=#1E40AF;align=center;" value="Tunnel 1 — ACTIVE" vertex="1">
+      <mxGeometry height="32" width="280" x="400" y="333" as="geometry" />
+    </mxCell>
+    <mxCell id="tun2_lbl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#9CA3AF;strokeWidth=1.5;fontSize=13;fontStyle=1;fontColor=#6B7280;align=center;arcSize=0;" value="Tunnel 2 — STANDBY" vertex="1">
+      <mxGeometry height="32" width="280" x="390" y="570" as="geometry" />
+    </mxCell>
+    <mxCell id="a_tun1" edge="1" parent="1" source="cgw" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1E40AF;strokeWidth=3;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" target="vgw" value="">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="380.06" y="450" />
+          <mxPoint x="380.06" y="310" />
+          <mxPoint x="700.06" y="310" />
+          <mxPoint x="700.06" y="449.06" />
+          <mxPoint x="756.06" y="449.06" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="a_tun2" edge="1" parent="1" source="cgw" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9CA3AF;strokeWidth=2;dashed=1;dashPattern=8 4;endArrow=block;endFill=0;startArrow=block;startFill=0;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;" target="vgw" value="">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="380.06" y="486" />
+          <mxPoint x="380.06" y="630" />
+          <mxPoint x="680.06" y="630" />
+          <mxPoint x="680.06" y="497.06" />
+          <mxPoint x="756.06" y="497.06" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="a_vm_cgw" edge="1" parent="1" source="testvm" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#B45309;strokeWidth=2;endArrow=block;endFill=1;fontColor=#B45309;fontSize=13;fontStyle=1;" target="cgw" value="LAN traffic">
+      <mxGeometry relative="1" x="0.1" y="60" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="aws_cloud" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F7FF;strokeColor=#1E40AF;strokeWidth=3;arcSize=3;shadow=1;" value="" vertex="1">
+      <mxGeometry height="840" width="840" x="730" y="90" as="geometry" />
+    </mxCell>
+    <mxCell id="aws_bar" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E40AF;strokeColor=none;" value="" vertex="1">
+      <mxGeometry height="10" width="840" x="730" y="90" as="geometry" />
+    </mxCell>
+    <mxCell id="aws_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=17;fontStyle=1;fontColor=#1E40AF;" value="AWS Cloud — eu-west-1 (Ireland)" vertex="1">
+      <mxGeometry height="28" width="820" x="740" y="108" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;arcSize=4;shadow=1;" value="" vertex="1">
+      <mxGeometry height="170" width="240" x="756" y="380" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_ico" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#7C3AED;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.vpn_gateway;" value="" vertex="1">
+      <mxGeometry height="52" width="52" x="848" y="392" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_t" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=15;fontStyle=1;fontColor=#5B21B6;" value="Virtual Private Gateway" vertex="1">
+      <mxGeometry height="24" width="220" x="766" y="450" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=13;fontColor=#444444;" value="2 tunnel endpoints&#xa;Separate AZs&#xa;ASN 65000" vertex="1">
+      <mxGeometry height="66" width="220" x="766" y="476" as="geometry" />
+    </mxCell>
+    <mxCell id="vpc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=2;arcSize=2;dashed=1;dashPattern=6 3;" value="" vertex="1">
+      <mxGeometry height="760" width="510" x="1040" y="140" as="geometry" />
+    </mxCell>
+    <mxCell id="vpc_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=15;fontStyle=1;fontColor=#1D4ED8;" value="VPC — 10.0.0.0/16" vertex="1">
+      <mxGeometry height="24" width="490" x="1050" y="150" as="geometry" />
+    </mxCell>
+    <mxCell id="igw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2;arcSize=4;shadow=1;" value="" vertex="1">
+      <mxGeometry height="110" width="200" x="1066" y="192" as="geometry" />
+    </mxCell>
+    <mxCell id="igw_ico" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#1D4ED8;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.internet_gateway;" value="" vertex="1">
+      <mxGeometry height="48" width="48" x="1140" y="202" as="geometry" />
+    </mxCell>
+    <mxCell id="igw_t" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=1;fontColor=#1D4ED8;" value="Internet Gateway" vertex="1">
+      <mxGeometry height="22" width="180" x="1076" y="254" as="geometry" />
+    </mxCell>
+    <mxCell id="pub_sub" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;arcSize=3;" value="" vertex="1">
+      <mxGeometry height="200" width="466" x="1060" y="330" as="geometry" />
+    </mxCell>
+    <mxCell id="pub_sub_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=1;fontColor=#1D4ED8;" value="Public Subnet — 10.0.1.0/24 · eu-west-1a" vertex="1">
+      <mxGeometry height="22" width="446" x="1124" y="338" as="geometry" />
+    </mxCell>
+    <mxCell id="natgw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=2;arcSize=4;shadow=1;" value="" vertex="1">
+      <mxGeometry height="130" width="190" x="1086" y="374" as="geometry" />
+    </mxCell>
+    <mxCell id="natgw_ico" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#3B82F6;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.nat_gateway;" value="" vertex="1">
+      <mxGeometry height="48" width="48" x="1155" y="386" as="geometry" />
+    </mxCell>
+    <mxCell id="natgw_t" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=1;fontColor=#1D4ED8;" value="NAT Gateway" vertex="1">
+      <mxGeometry height="22" width="170" x="1096" y="426" as="geometry" />
+    </mxCell>
+    <mxCell id="natgw_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=13;fontColor=#444444;" value="Outbound internet&#xa;for private subnet" vertex="1">
+      <mxGeometry height="38" width="170" x="1096" y="460" as="geometry" />
+    </mxCell>
+    <mxCell id="priv_sub" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=2;arcSize=3;" value="" vertex="1">
+      <mxGeometry height="310" width="466" x="1060" y="560" as="geometry" />
+    </mxCell>
+    <mxCell id="priv_sub_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=1;fontColor=#5B21B6;" value="Private Subnet — 10.0.2.0/24 · eu-west-1a" vertex="1">
+      <mxGeometry height="22" width="446" x="1130" y="568" as="geometry" />
+    </mxCell>
+    <mxCell id="ec2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;arcSize=4;shadow=1;" value="" vertex="1">
+      <mxGeometry height="214" width="244" x="1086" y="606" as="geometry" />
+    </mxCell>
+    <mxCell id="ec2_ico" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#7C3AED;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" value="" vertex="1">
+      <mxGeometry height="52" width="52" x="1180" y="618" as="geometry" />
+    </mxCell>
+    <mxCell id="ec2_t" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=15;fontStyle=1;fontColor=#5B21B6;" value="EC2 Test Instance" vertex="1">
+      <mxGeometry height="24" width="220" x="1096" y="676" as="geometry" />
+    </mxCell>
+    <mxCell id="ec2_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontColor=#444444;" value="t2.micro · Amazon Linux 2&#xa;10.0.2.x · No public IP&#xa;iperf3 server (-s -D)&#xa;ICMP + TCP 5201 only" vertex="1">
+      <mxGeometry height="78" width="220" x="1096" y="702" as="geometry" />
+    </mxCell>
+    <mxCell id="sg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#BE123C;strokeWidth=1.5;fontSize=13;fontColor=#BE123C;align=center;" value="🔒 Security Group&#xa;ICMP + TCP 5201&#xa;from 192.168.10.0/24 only" vertex="1">
+      <mxGeometry height="80" width="150" x="1356" y="630" as="geometry" />
+    </mxCell>
+    <mxCell id="cw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2;arcSize=4;shadow=1;" value="" vertex="1">
+      <mxGeometry height="130" width="170" x="1356" y="178" as="geometry" />
+    </mxCell>
+    <mxCell id="cw_ico" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#1D4ED8;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" value="" vertex="1">
+      <mxGeometry height="48" width="48" x="1417" y="180" as="geometry" />
+    </mxCell>
+    <mxCell id="cw_t" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=1;fontColor=#1D4ED8;" value="CloudWatch" vertex="1">
+      <mxGeometry height="22" width="150" x="1366" y="232" as="geometry" />
+    </mxCell>
+    <mxCell id="cw_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=13;fontColor=#444444;" value="TunnelState&#xa;TunnelDataIn/Out&#xa;Alarms" vertex="1">
+      <mxGeometry height="38" width="150" x="1366" y="250" as="geometry" />
+    </mxCell>
+    <mxCell id="a_vgw_vpc" edge="1" parent="1" source="vgw" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7C3AED;strokeWidth=2.5;endArrow=block;endFill=1;fontColor=#5B21B6;fontSize=13;fontStyle=1;align=center;" target="priv_sub" value="Static route&#xa;192.168.10.0/24 → VGW">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="a_igw_nat" edge="1" parent="1" source="igw" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;" target="natgw" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="a_nat_ec2" edge="1" parent="1" source="natgw" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7C3AED;strokeWidth=2;endArrow=block;endFill=1;" target="ec2" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="leg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#DDDDDD;strokeWidth=1.5;" value="" vertex="1">
+      <mxGeometry height="30" width="1520" x="30" y="954" as="geometry" />
+    </mxCell>
+    <mxCell id="l1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=13;fontColor=#1E40AF;" value="━━━  Tunnel 1 Active (IKEv2 · AES-256)" vertex="1">
+      <mxGeometry height="16" width="340" x="50" y="962" as="geometry" />
+    </mxCell>
+    <mxCell id="l2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=13;fontColor=#9CA3AF;" value="- - -   Tunnel 2 Standby" vertex="1">
+      <mxGeometry height="16" width="240" x="420" y="962" as="geometry" />
+    </mxCell>
+    <mxCell id="l3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=13;fontColor=#7C3AED;" value="━━━  VPC Internal Traffic" vertex="1">
+      <mxGeometry height="16" width="260" x="690" y="962" as="geometry" />
+    </mxCell>
+    <mxCell id="l4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=13;fontColor=#BE123C;" value="🔒  Security Group restriction" vertex="1">
+      <mxGeometry height="16" width="260" x="980" y="962" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=12;fontColor=#AAAAAA;" value="&lt;font style=&quot;font-size: 23px;&quot;&gt;Source: Section 4.2 — AWS Infrastructure Provisioning with Terraform · Amazon Web Services (2026a) · Barker et al. (2020) NIST SP 800-77&lt;/font&gt;" vertex="1">
+      <mxGeometry height="16" width="1500" x="40" y="988" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

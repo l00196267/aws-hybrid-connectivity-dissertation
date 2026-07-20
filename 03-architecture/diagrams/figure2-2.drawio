@@ -1,0 +1,120 @@
+<mxGraphModel dx="3294" dy="1308" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" value="" vertex="1">
+      <mxGeometry height="1150" width="2150" x="-230" y="100" as="geometry" />
+    </mxCell>
+    <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=20;fontStyle=1;fontColor=#1A1A1A;" value="Figure 2.2 — Position of the Research Gap Relative to Academic and Vendor Literature" vertex="1">
+      <mxGeometry height="36" width="1500" x="40" y="16" as="geometry" />
+    </mxCell>
+    <mxCell id="sub" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=2;fontColor=#777777;" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;Dissertation: Evaluating AWS Site-to-Site VPN for Hybrid Cloud Connectivity · ATU Donegal, 2026 · Section 2.13&lt;/font&gt;" vertex="1">
+      <mxGeometry height="22" width="1500" x="40" y="54" as="geometry" />
+    </mxCell>
+    <mxCell id="ac_col" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E40AF;strokeWidth=3;arcSize=3;shadow=1;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="400" width="430" x="40" y="90" as="geometry" />
+    </mxCell>
+    <mxCell id="ac_bar" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E40AF;strokeColor=none;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="10" width="430" x="40" y="90" as="geometry" />
+    </mxCell>
+    <mxCell id="ac_ico" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#1E40AF;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.general;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="68" width="68" x="221" y="114" as="geometry" />
+    </mxCell>
+    <mxCell id="ac_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontStyle=1;fontColor=#1E40AF;" value="Academic Literature" vertex="1">
+      <mxGeometry height="30" width="410" x="50" y="190" as="geometry" />
+    </mxCell>
+    <mxCell id="ac_div" parent="1" style="line;strokeColor=#1E40AF;strokeWidth=1.5;fillColor=none;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="8" width="378" x="66" y="226" as="geometry" />
+    </mxCell>
+    <mxCell id="ac_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;" value="&lt;ul style=&quot;margin:6px 0;padding-left:20px;line-height:2.1&quot;&gt;&lt;li&gt;Hybrid cloud architecture principles&lt;/li&gt;&lt;li&gt;IPsec / IKEv2 protocol theory&lt;/li&gt;&lt;li&gt;Cloud network performance variability&lt;/li&gt;&lt;li&gt;VPN failover behaviour studies&lt;/li&gt;&lt;li&gt;Zero Trust Architecture (NIST SP 800-207)&lt;/li&gt;&lt;li&gt;Statistical methodology for evaluation&lt;br&gt;&amp;nbsp;&amp;nbsp;(Georges et al., 2007 · Uta et al., 2020)&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+      <mxGeometry height="230" width="406" x="54" y="238" as="geometry" />
+    </mxCell>
+    <mxCell id="vd_col" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBF0;strokeColor=#B45309;strokeWidth=3;arcSize=3;shadow=1;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="400" width="430" x="570" y="90" as="geometry" />
+    </mxCell>
+    <mxCell id="vd_bar" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B45309;strokeColor=none;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="10" width="430" x="570" y="90" as="geometry" />
+    </mxCell>
+    <mxCell id="vd_ico" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#B45309;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.management_console;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="68" width="68" x="751" y="114" as="geometry" />
+    </mxCell>
+    <mxCell id="vd_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontStyle=1;fontColor=#B45309;" value="Vendor &amp;amp; Standards" vertex="1">
+      <mxGeometry height="30" width="410" x="580" y="190" as="geometry" />
+    </mxCell>
+    <mxCell id="vd_div" parent="1" style="line;strokeColor=#B45309;strokeWidth=1.5;fillColor=none;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="8" width="378" x="596" y="226" as="geometry" />
+    </mxCell>
+    <mxCell id="vd_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;" value="&lt;ul style=&quot;margin:6px 0;padding-left:20px;line-height:2.1&quot;&gt;&lt;li&gt;AWS Site-to-Site VPN documentation&lt;/li&gt;&lt;li&gt;AWS StrongSwan reference (aws-samples)&lt;/li&gt;&lt;li&gt;NIST SP 800-77 Rev.1 — IPsec VPN guide&lt;/li&gt;&lt;li&gt;CIS Critical Security Controls v8.1&lt;/li&gt;&lt;li&gt;RFC 4301 (IPsec) · RFC 7296 (IKEv2)&lt;/li&gt;&lt;li&gt;AWS pricing documentation (2023–2026)&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+      <mxGeometry height="230" width="406" x="584" y="238" as="geometry" />
+    </mxCell>
+    <mxCell id="ri_col" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0F3;strokeColor=#BE123C;strokeWidth=3;arcSize=3;shadow=1;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="400" width="430" x="1100" y="90" as="geometry" />
+    </mxCell>
+    <mxCell id="ri_bar" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BE123C;strokeColor=none;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="10" width="430" x="1100" y="90" as="geometry" />
+    </mxCell>
+    <mxCell id="ri_ico" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#BE123C;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.codecommit;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="68" width="68" x="1281" y="114" as="geometry" />
+    </mxCell>
+    <mxCell id="ri_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontStyle=1;fontColor=#BE123C;" value="Related Implementations" vertex="1">
+      <mxGeometry height="30" width="410" x="1110" y="190" as="geometry" />
+    </mxCell>
+    <mxCell id="ri_div" parent="1" style="line;strokeColor=#BE123C;strokeWidth=1.5;fillColor=none;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="8" width="378" x="1126" y="226" as="geometry" />
+    </mxCell>
+    <mxCell id="ri_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;" value="&lt;ul style=&quot;margin:6px 0;padding-left:20px;line-height:2.1&quot;&gt;&lt;li&gt;Alam (2019) — GNS3/VyOS student report&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;i&gt;(non-peer-reviewed reference only)&lt;/i&gt;&lt;/li&gt;&lt;li&gt;aws-samples StrongSwan CloudFormation&lt;/li&gt;&lt;li&gt;Configuration tutorials (no evaluation)&lt;/li&gt;&lt;li&gt;General hybrid cloud surveys&lt;/li&gt;&lt;li&gt;No reproducible multi-dimension study&lt;br&gt;&amp;nbsp;&amp;nbsp;found in reviewed literature&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+      <mxGeometry height="230" width="406" x="1114" y="238" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_ac" edge="1" parent="1" source="ac_col" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1E40AF;strokeWidth=3;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;fontSize=16;" target="gap_box" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_vd" edge="1" parent="1" source="vd_col" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#B45309;strokeWidth=3;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=16;" target="gap_box" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_ri" edge="1" parent="1" source="ri_col" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#BE123C;strokeWidth=3;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;fontSize=16;" target="gap_box" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="gap_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1A2744;strokeColor=none;arcSize=3;shadow=1;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="130" width="2080" x="-250" y="560" as="geometry" />
+    </mxCell>
+    <mxCell id="gap_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontStyle=1;fontColor=#FCD34D;" value="❌  Research Gap Identified" vertex="1">
+      <mxGeometry height="28" width="1140" x="210" y="572" as="geometry" />
+    </mxCell>
+    <mxCell id="gap_text" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontColor=#FFFFFF;verticalAlign=top;" value="No focused applied study evaluates AWS Site-to-Site VPN across all four dimensions — performance, reliability, security and cost&amp;nbsp;&lt;br&gt;within a single reproducible controlled environment combining IaC-driven provisioning, repeated statistical measurement and structured security validation." vertex="1">
+      <mxGeometry height="74" width="1230" x="165" y="600" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_gap" edge="1" parent="1" source="gap_box" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#166534;strokeWidth=3.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=16;" target="diss_box" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_gap_lbl" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=40;fontStyle=1;fontColor=#166534;" value="&lt;font&gt;This dissertation&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;addresses the gap&lt;/font&gt;" vertex="1">
+      <mxGeometry height="22" width="310" x="645" y="730" as="geometry" />
+    </mxCell>
+    <mxCell id="diss_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FFF4;strokeColor=#166534;strokeWidth=3;arcSize=3;shadow=1;" value="" vertex="1">
+      <mxGeometry height="264" width="1360" x="110" y="820" as="geometry" />
+    </mxCell>
+    <mxCell id="diss_bar" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#166534;strokeColor=none;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="10" width="1360" x="110" y="810" as="geometry" />
+    </mxCell>
+    <mxCell id="diss_title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontStyle=1;fontColor=#166534;" value="✓  This Dissertation — Applied Contribution" vertex="1">
+      <mxGeometry height="30" width="1340" x="120" y="838" as="geometry" />
+    </mxCell>
+    <mxCell id="diss_div" parent="1" style="line;strokeColor=#166534;strokeWidth=1.5;fillColor=none;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="8" width="1300" x="140" y="874" as="geometry" />
+    </mxCell>
+    <mxCell id="d1" parent="1" style="text;html=1;strokeColor=#166534;fillColor=#DCFCE7;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;rounded=1;arcSize=4;spacingLeft=10;spacingTop=6;spacingBottom=6;" value="&lt;b&gt;Reproducible IaC Environment&lt;/b&gt;&lt;br&gt;Terraform-provisioned AWS infrastructure · GitHub version control ·&amp;nbsp;&lt;br&gt;full rebuild from README" vertex="1">
+      <mxGeometry height="70" width="630" x="130" y="888" as="geometry" />
+    </mxCell>
+    <mxCell id="d2" parent="1" style="text;html=1;strokeColor=#166534;fillColor=#DCFCE7;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;rounded=1;arcSize=4;spacingLeft=10;spacingTop=6;spacingBottom=6;" value="&lt;b&gt;Multi-Dimension Evaluation&lt;/b&gt;&lt;br&gt;Performance · Reliability · Security · Cost — measured simultaneously&lt;br&gt;&amp;nbsp;in one controlled environment" vertex="1">
+      <mxGeometry height="76" width="630" x="820" y="888" as="geometry" />
+    </mxCell>
+    <mxCell id="d3" parent="1" style="text;html=1;strokeColor=#166534;fillColor=#DCFCE7;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;rounded=1;arcSize=4;spacingLeft=10;spacingTop=6;spacingBottom=6;" value="&lt;b&gt;Statistical Rigour&lt;/b&gt;&lt;br&gt;Repeated measurements · Mean · Median · Std Dev · P95 · Georges et al. (2007)&amp;nbsp;&lt;br&gt;methodology" vertex="1">
+      <mxGeometry height="82" width="630" x="130" y="972" as="geometry" />
+    </mxCell>
+    <mxCell id="d4" parent="1" style="text;html=1;strokeColor=#166534;fillColor=#DCFCE7;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;rounded=1;arcSize=19;spacingLeft=10;spacingTop=6;spacingBottom=6;" value="&lt;b&gt;Structured Security Validation&lt;/b&gt;&lt;br&gt;NIST SP 800-77 · CIS Controls v8.1 · Zero Trust principles · tcpdump packet evidence" vertex="1">
+      <mxGeometry height="82" width="630" x="820" y="972" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=12;fontColor=#AAAAAA;" value="&lt;font style=&quot;font-size: 26px;&quot;&gt;Source: Section 2.13 — Research Gap · Seifert, Kuehnel and Sackmann (2023) · Amazon Web Services (2023) · Rahman, Mahdavi-Hezaveh and Williams (2019)&lt;/font&gt;" vertex="1">
+      <mxGeometry height="18" width="1500" x="50" y="1150" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

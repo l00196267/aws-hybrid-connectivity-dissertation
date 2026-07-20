@@ -1,0 +1,102 @@
+<mxGraphModel dx="2421" dy="981" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1A1A1A;" value="Figure 1.2 — The Four Evaluation Dimensions Derived from the Research Question" vertex="1">
+      <mxGeometry height="40" width="1080" x="40" y="20" as="geometry" />
+    </mxCell>
+    <mxCell id="rq" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=2;fontColor=#555555;" value="Research Question" vertex="1">
+      <mxGeometry height="20" width="300" x="445" y="65" as="geometry" />
+    </mxCell>
+    <mxCell id="rqbox" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;strokeColor=#232F3E;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;arcSize=6;" value="&lt;font style=&quot;line-height: 1.6;&quot;&gt;How effectively does AWS Site-to-Site VPN&lt;br&gt;support hybrid cloud connectivity across&lt;br&gt;&lt;b&gt;performance, reliability, security&lt;/b&gt; and&lt;br&gt;&lt;b&gt;cost&lt;/b&gt; dimensions?&lt;/font&gt;" vertex="1">
+      <mxGeometry height="100" width="360" x="400" y="110" as="geometry" />
+    </mxCell>
+    <mxCell id="arq" edge="1" parent="1" source="rqbox" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#232F3E;strokeWidth=2;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=14;" target="hub" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="hub" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0073BB;strokeColor=#005B99;fontColor=#FFFFFF;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" value="AWS Site-to-Site VPN&#xa;Prototype&#xa;&#xa;eu-west-1&#xa;StrongSwan + VGW" vertex="1">
+      <mxGeometry height="160" width="280" x="440" y="320" as="geometry" />
+    </mxCell>
+    <mxCell id="d1bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;strokeColor=#0073BB;strokeWidth=2;arcSize=4;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="260" width="280" x="-10" y="152" as="geometry" />
+    </mxCell>
+    <mxCell id="d1icon" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#0073BB;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="52" width="52" x="124" y="148" as="geometry" />
+    </mxCell>
+    <mxCell id="d1title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=1;fontColor=#0073BB;" value="Performance" vertex="1">
+      <mxGeometry height="24" width="244" x="26" y="208" as="geometry" />
+    </mxCell>
+    <mxCell id="d1div" parent="1" style="line;strokeColor=#0073BB;strokeWidth=1;fillColor=none;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="8" width="230" x="33" y="234" as="geometry" />
+    </mxCell>
+    <mxCell id="d1txt" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;fontColor=#1A1A1A;fontSize=14;" value="&lt;font style=&quot;line-height: 1.7;&quot;&gt;• Latency (ping, ms)&lt;br&gt;• Jitter (UDP variance)&lt;br&gt;• Packet loss (%)&lt;br&gt;• Throughput (iperf3 TCP/UDP)&lt;br&gt;• Multi-session statistical summary&lt;br&gt;• Mean, median, std dev, P95&lt;/font&gt;" vertex="1">
+      <mxGeometry height="130" width="244" x="26" y="244" as="geometry" />
+    </mxCell>
+    <mxCell id="a1" edge="1" parent="1" source="d1bg" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0073BB;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;" target="hub" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d2bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;strokeColor=#0073BB;strokeWidth=2;arcSize=4;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="260" width="280" x="940" y="150" as="geometry" />
+    </mxCell>
+    <mxCell id="d2icon" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#ED7100;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.general;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="52" width="52" x="1054" y="150" as="geometry" />
+    </mxCell>
+    <mxCell id="d2title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=1;fontColor=#0073BB;" value="Reliability" vertex="1">
+      <mxGeometry height="24" width="244" x="956" y="210" as="geometry" />
+    </mxCell>
+    <mxCell id="d2div" parent="1" style="line;strokeColor=#0073BB;strokeWidth=1;fillColor=none;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="8" width="230" x="963" y="236" as="geometry" />
+    </mxCell>
+    <mxCell id="d2txt" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;fontColor=#1A1A1A;fontSize=14;" value="&lt;font style=&quot;line-height: 1.7;&quot;&gt;• Dual-tunnel failover testing&lt;br&gt;• Dead Peer Detection (DPD)&lt;br&gt;• Tunnel disruption and recovery&lt;br&gt;• Recovery time per cycle&lt;br&gt;• CloudWatch TunnelState alarms&lt;br&gt;• StrongSwan journal timestamps&lt;/font&gt;" vertex="1">
+      <mxGeometry height="130" width="244" x="956" y="246" as="geometry" />
+    </mxCell>
+    <mxCell id="a2" edge="1" parent="1" source="d2bg" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0073BB;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=14;" target="hub" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d3bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;strokeColor=#0073BB;strokeWidth=2;arcSize=4;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="260" width="280" x="-10" y="540" as="geometry" />
+    </mxCell>
+    <mxCell id="d3icon" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#DD344C;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.shield;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="52" width="52" x="106" y="552" as="geometry" />
+    </mxCell>
+    <mxCell id="d3title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=1;fontColor=#0073BB;" value="Security" vertex="1">
+      <mxGeometry height="24" width="244" x="8" y="612" as="geometry" />
+    </mxCell>
+    <mxCell id="d3div" parent="1" style="line;strokeColor=#0073BB;strokeWidth=1;fillColor=none;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="8" width="230" x="15" y="638" as="geometry" />
+    </mxCell>
+    <mxCell id="d3txt" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;fontColor=#1A1A1A;fontSize=14;" value="&lt;font style=&quot;line-height: 1.7;&quot;&gt;• IPsec ESP packet capture&lt;br&gt;• Security group validation&lt;br&gt;• Private subnet placement&lt;br&gt;• NIST SP 800-77 alignment&lt;br&gt;• CIS Controls v8.1 review&lt;br&gt;• Zero Trust principles applied&lt;/font&gt;" vertex="1">
+      <mxGeometry height="130" width="244" x="8" y="648" as="geometry" />
+    </mxCell>
+    <mxCell id="a3" edge="1" parent="1" source="d3bg" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0073BB;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;fontSize=14;" target="hub" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="d4bg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF4FB;strokeColor=#0073BB;strokeWidth=2;arcSize=4;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="260" width="280" x="940" y="540" as="geometry" />
+    </mxCell>
+    <mxCell id="d4icon" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#1A9C3E;align=center;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cost_and_usage_report;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="52" width="52" x="1056" y="552" as="geometry" />
+    </mxCell>
+    <mxCell id="d4title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontStyle=1;fontColor=#0073BB;" value="Cost" vertex="1">
+      <mxGeometry height="24" width="244" x="958" y="612" as="geometry" />
+    </mxCell>
+    <mxCell id="d4div" parent="1" style="line;strokeColor=#0073BB;strokeWidth=1;fillColor=none;fontSize=14;" value="" vertex="1">
+      <mxGeometry height="8" width="230" x="965" y="638" as="geometry" />
+    </mxCell>
+    <mxCell id="d4txt" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;fontColor=#1A1A1A;fontSize=14;" value="&lt;font style=&quot;line-height: 1.7;&quot;&gt;• VPN connection hours (USD/hr)&lt;br&gt;• EC2 instance cost (t2.micro)&lt;br&gt;• CloudWatch monitoring cost&lt;br&gt;• Data transfer charges&lt;br&gt;• Monthly cost model&lt;br&gt;• vs. Direct Connect comparator&lt;/font&gt;" vertex="1">
+      <mxGeometry height="130" width="244" x="958" y="648" as="geometry" />
+    </mxCell>
+    <mxCell id="a4" edge="1" parent="1" source="d4bg" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0073BB;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;fontSize=14;" target="hub" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="repro" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F3F3;strokeColor=#888888;strokeWidth=1;fontColor=#555555;fontSize=14;fontStyle=2;align=center;arcSize=50;" value="+ Reproducibility — Terraform IaC · GitHub version control · Rebuild evidence" vertex="1">
+      <mxGeometry height="70" width="510" x="340" y="500" as="geometry" />
+    </mxCell>
+    <mxCell id="arepro" edge="1" parent="1" source="hub" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#888888;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=14;" target="repro" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=14;fontColor=#999999;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Dissertation: Evaluating AWS Site-to-Site VPN for Hybrid Cloud Connectivity | ATU Donegal, 2026 | Objectives O1–O4 (Section 1.6)&lt;/font&gt;" vertex="1">
+      <mxGeometry height="20" width="1000" x="40" y="820" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>

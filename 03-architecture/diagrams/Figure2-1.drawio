@@ -1,0 +1,153 @@
+<mxGraphModel dx="2452" dy="1509" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" background="none" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="1150" width="1600" as="geometry" />
+    </mxCell>
+    <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontStyle=1;fontColor=#1A1A1A;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Figure 2.1 — IPsec Tunnel Establishment Between the Customer Gateway and AWS&lt;/font&gt;" vertex="1">
+      <mxGeometry height="36" width="1500" x="40" y="16" as="geometry" />
+    </mxCell>
+    <mxCell id="sub" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontStyle=2;fontColor=#666666;" value="IKEv2 · AES-256 · SHA-256 · DH Group 14 · Pre-Shared Key · RFC 4301 · RFC 7296" vertex="1">
+      <mxGeometry height="22" width="1500" x="40" y="54" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBF0;strokeColor=#D79B00;strokeWidth=3;arcSize=5;shadow=1;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="100" width="440" x="40" y="88" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_ico" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#D79B00;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.vpn_gateway;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="52" width="52" x="60" y="104" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_ht" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=16;fontStyle=1;fontColor=#B45309;" value="StrongSwan Customer Gateway" vertex="1">
+      <mxGeometry height="26" width="340" x="126" y="100" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_hs" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=16;fontColor=#555555;" value="Ubuntu 22.04 LTS · 192.168.10.0/24 · Elastic IP" vertex="1">
+      <mxGeometry height="22" width="340" x="126" y="130" as="geometry" />
+    </mxCell>
+    <mxCell id="inet" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F8F8F8;strokeColor=#BBBBBB;strokeWidth=2;dashed=1;fontSize=16;fontColor=#666666;align=center;" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;&lt;b&gt;Public Internet&lt;/b&gt;&lt;br&gt;UDP 500 · UDP 4500 · IP 50&lt;/font&gt;" vertex="1">
+      <mxGeometry height="88" width="420" x="580" y="94" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F0FF;strokeColor=#7C3AED;strokeWidth=3;arcSize=5;shadow=1;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="100" width="440" x="1120" y="88" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_ico" parent="1" style="outlineConnect=0;gradientColor=none;strokeColor=none;fillColor=#7C3AED;html=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.vpn_gateway;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="52" width="52" x="1140" y="104" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_ht" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=16;fontStyle=1;fontColor=#5B21B6;" value="AWS Virtual Private Gateway" vertex="1">
+      <mxGeometry height="26" width="340" x="1206" y="100" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_hs" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=16;fontColor=#555555;" value="&lt;font style=&quot;font-size: 19px;&quot;&gt;eu-west-1 · Dual tunnels · Separate AZs&lt;/font&gt;" vertex="1">
+      <mxGeometry height="22" width="340" x="1206" y="130" as="geometry" />
+    </mxCell>
+    <mxCell id="ph1_ban" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=none;fontColor=#FFFFFF;fontSize=16;fontStyle=1;align=center;arcSize=3;" value="IKE PHASE 1 — Secure Channel Establishment" vertex="1">
+      <mxGeometry height="46" width="1520" x="40" y="212" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_p1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A5F;strokeWidth=2.5;arcSize=3;shadow=1;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="220" width="440" x="40" y="272" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_p1_hdr" parent="1" style="text;html=1;strokeColor=none;fillColor=#DBEAFE;align=center;fontSize=16;fontStyle=1;fontColor=#1E3A5F;" value="CGW — IKE Phase 1" vertex="1">
+      <mxGeometry height="38" width="440" x="40" y="272" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_p1_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;" value="&lt;ul style=&quot;margin:6px 0;padding-left:20px;line-height:2.0&quot;&gt;&lt;li&gt;Initiates IKE_SA_INIT to AWS VGW&lt;/li&gt;&lt;li&gt;DH Group 14 — key exchange&lt;/li&gt;&lt;li&gt;Proposes AES-256 · SHA-256&lt;/li&gt;&lt;li&gt;Pre-shared key authentication&lt;/li&gt;&lt;li&gt;ISAKMP SA agreed with VGW&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+      <mxGeometry height="170" width="428" x="46" y="314" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_p1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A5F;strokeWidth=2.5;arcSize=3;shadow=1;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="220" width="440" x="1120" y="272" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_p1_hdr" parent="1" style="text;html=1;strokeColor=none;fillColor=#DBEAFE;align=center;fontSize=16;fontStyle=1;fontColor=#1E3A5F;" value="VGW — IKE Phase 1" vertex="1">
+      <mxGeometry height="38" width="440" x="1120" y="272" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_p1_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;" value="&lt;ul style=&quot;margin:6px 0;padding-left:20px;line-height:2.0&quot;&gt;&lt;li&gt;Responds to IKE_SA_INIT&lt;/li&gt;&lt;li&gt;Returns DH Group 14 public value&lt;/li&gt;&lt;li&gt;Validates pre-shared key&lt;/li&gt;&lt;li&gt;Confirms AES-256 · SHA-256&lt;/li&gt;&lt;li&gt;ISAKMP SA established&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+      <mxGeometry height="170" width="428" x="1126" y="314" as="geometry" />
+    </mxCell>
+    <mxCell id="a1" edge="1" parent="1" source="cgw_p1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1E3A5F;strokeWidth=2.5;endArrow=block;endFill=1;fontColor=#1E3A5F;fontSize=16;fontStyle=1;align=center;exitX=1;exitY=0.28;exitDx=0;exitDy=0;entryX=0;entryY=0.28;entryDx=0;entryDy=0;" target="vgw_p1" value="① IKE_SA_INIT — propose algorithms + DH value">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="a2" edge="1" parent="1" source="vgw_p1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1E3A5F;strokeWidth=2.5;endArrow=block;endFill=1;fontColor=#1E3A5F;fontSize=16;fontStyle=1;align=center;exitX=0;exitY=0.52;exitDx=0;exitDy=0;entryX=1;entryY=0.52;entryDx=0;entryDy=0;" target="cgw_p1" value="② IKE_SA_INIT Response — DH value + nonce">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="a3" edge="1" parent="1" source="cgw_p1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1E3A5F;strokeWidth=2.5;endArrow=block;endFill=1;fontColor=#1E3A5F;fontSize=16;fontStyle=1;align=center;exitX=1;exitY=0.76;exitDx=0;exitDy=0;entryX=0;entryY=0.76;entryDx=0;entryDy=0;" target="vgw_p1" value="③ IKE_AUTH — identity + pre-shared key">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p1_ok" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E3A5F;strokeWidth=2;fontColor=#1E3A5F;fontSize=16;fontStyle=1;align=center;" value="✓  ISAKMP SA Established — Secure Channel Active" vertex="1">
+      <mxGeometry height="40" width="580" x="510" y="448" as="geometry" />
+    </mxCell>
+    <mxCell id="ph2_ban" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B1D8A;strokeColor=none;fontColor=#FFFFFF;fontSize=16;fontStyle=1;align=center;arcSize=3;" value="IKE PHASE 2 — Child SA Negotiation (Data Encryption Parameters)" vertex="1">
+      <mxGeometry height="46" width="1520" x="40" y="512" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_p2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B1D8A;strokeWidth=2.5;arcSize=3;shadow=1;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="200" width="440" x="40" y="572" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_p2_hdr" parent="1" style="text;html=1;strokeColor=none;fillColor=#EDE9FE;align=center;fontSize=16;fontStyle=1;fontColor=#3B1D8A;" value="CGW — IKE Phase 2" vertex="1">
+      <mxGeometry height="38" width="440" x="40" y="572" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_p2_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;" value="&lt;ul style=&quot;margin:6px 0;padding-left:20px;line-height:2.0&quot;&gt;&lt;li&gt;Sends CREATE_CHILD_SA request&lt;/li&gt;&lt;li&gt;Proposes ESP AES-256-GCM&lt;/li&gt;&lt;li&gt;Defines traffic selectors (CIDRs)&lt;/li&gt;&lt;li&gt;Two unidirectional SAs created&lt;/li&gt;&lt;li&gt;Tunnel parameters finalised&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+      <mxGeometry height="150" width="428" x="46" y="597" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_p2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3B1D8A;strokeWidth=2.5;arcSize=3;shadow=1;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="200" width="440" x="1120" y="572" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_p2_hdr" parent="1" style="text;html=1;strokeColor=none;fillColor=#EDE9FE;align=center;fontSize=16;fontStyle=1;fontColor=#3B1D8A;" value="VGW — IKE Phase 2" vertex="1">
+      <mxGeometry height="38" width="440" x="1120" y="572" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_p2_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;" value="&lt;ul style=&quot;margin:6px 0;padding-left:20px;line-height:2.0&quot;&gt;&lt;li&gt;Responds to CHILD_SA request&lt;/li&gt;&lt;li&gt;Confirms ESP AES-256-GCM&lt;/li&gt;&lt;li&gt;Traffic selectors agreed&lt;/li&gt;&lt;li&gt;Two unidirectional SAs created&lt;/li&gt;&lt;li&gt;Tunnel UP — routing active&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+      <mxGeometry height="150" width="428" x="1120" y="597" as="geometry" />
+    </mxCell>
+    <mxCell id="a4" edge="1" parent="1" source="cgw_p2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#3B1D8A;strokeWidth=2.5;endArrow=block;endFill=1;fontColor=#3B1D8A;fontSize=16;fontStyle=1;align=center;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" target="vgw_p2" value="④ CREATE_CHILD_SA Request">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="a5" edge="1" parent="1" source="vgw_p2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#3B1D8A;strokeWidth=2.5;endArrow=block;endFill=1;fontColor=#3B1D8A;fontSize=16;fontStyle=1;align=center;exitX=0;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.65;entryDx=0;entryDy=0;" target="cgw_p2" value="⑤ CREATE_CHILD_SA Response">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="p2_ok" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#3B1D8A;strokeWidth=2;fontColor=#3B1D8A;fontSize=16;fontStyle=1;align=center;" value="✓  Child SAs Active — IPsec Tunnel Established — TunnelState = 1" vertex="1">
+      <mxGeometry height="40" width="580" x="510" y="726" as="geometry" />
+    </mxCell>
+    <mxCell id="esp_ban" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#14532D;strokeColor=none;fontColor=#FFFFFF;fontSize=16;fontStyle=1;align=center;arcSize=3;" value="ESP DATA TRANSFER — Encrypted Traffic Flows Bidirectionally" vertex="1">
+      <mxGeometry height="46" width="1520" x="40" y="790" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_esp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#14532D;strokeWidth=2.5;arcSize=3;shadow=1;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="190" width="440" x="40" y="850" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_esp_hdr" parent="1" style="text;html=1;strokeColor=none;fillColor=#DCFCE7;align=center;fontSize=16;fontStyle=1;fontColor=#14532D;" value="CGW — ESP Output" vertex="1">
+      <mxGeometry height="38" width="440" x="40" y="850" as="geometry" />
+    </mxCell>
+    <mxCell id="cgw_esp_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;" value="&lt;ul style=&quot;margin:6px 0;padding-left:20px;line-height:2.0&quot;&gt;&lt;li&gt;Encrypts outbound IP packets&lt;/li&gt;&lt;li&gt;ESP encapsulation (IP protocol 50)&lt;/li&gt;&lt;li&gt;NAT-T via UDP 4500&lt;/li&gt;&lt;li&gt;DPD keepalives active (RFC 3706)&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+      <mxGeometry height="140" width="428" x="46" y="892" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_esp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#14532D;strokeWidth=2.5;arcSize=3;shadow=1;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="190" width="440" x="1120" y="850" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_esp_hdr" parent="1" style="text;html=1;strokeColor=none;fillColor=#DCFCE7;align=center;fontSize=16;fontStyle=1;fontColor=#14532D;" value="VGW — ESP Input" vertex="1">
+      <mxGeometry height="38" width="440" x="1120" y="850" as="geometry" />
+    </mxCell>
+    <mxCell id="vgw_esp_d" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=16;fontColor=#1A1A1A;" value="&lt;ul style=&quot;margin:6px 0;padding-left:20px;line-height:2.0&quot;&gt;&lt;li&gt;Decrypts inbound ESP packets&lt;/li&gt;&lt;li&gt;Routes to VPC 10.0.0.0/16&lt;/li&gt;&lt;li&gt;Static route: 192.168.10.0/24&lt;/li&gt;&lt;li&gt;CloudWatch TunnelState = 1&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+      <mxGeometry height="140" width="428" x="1126" y="892" as="geometry" />
+    </mxCell>
+    <mxCell id="a6" edge="1" parent="1" source="cgw_esp" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#14532D;strokeWidth=3;endArrow=block;endFill=1;fontColor=#14532D;fontSize=16;fontStyle=1;align=center;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" target="vgw_esp" value="⑥  Encrypted ESP packets →">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="a7" edge="1" parent="1" source="vgw_esp" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#14532D;strokeWidth=3;endArrow=block;endFill=1;fontColor=#14532D;fontSize=16;fontStyle=1;align=center;exitX=0;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.65;entryDx=0;entryDy=0;" target="cgw_esp" value="← Encrypted ESP packets">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="a8" edge="1" parent="1" source="cgw_esp" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#AAAAAA;strokeWidth=1.5;dashed=1;dashPattern=8 4;endArrow=open;endFill=0;fontColor=#888888;fontSize=16;fontStyle=2;align=center;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;" target="vgw_esp" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;DPD keepalive — periodic · auto-restart on failure (RFC 3706)&lt;/font&gt;">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="leg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#DDDDDD;strokeWidth=1.5;fontSize=16;" value="" vertex="1">
+      <mxGeometry height="34" width="1520" x="40" y="1064" as="geometry" />
+    </mxCell>
+    <mxCell id="l1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=16;fontColor=#1E3A5F;" value="━━━  IKE Phase 1 (ISAKMP SA)" vertex="1">
+      <mxGeometry height="18" width="300" x="60" y="1073" as="geometry" />
+    </mxCell>
+    <mxCell id="l2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=16;fontColor=#3B1D8A;" value="━━━  IKE Phase 2 (Child SA)" vertex="1">
+      <mxGeometry height="18" width="280" x="390" y="1073" as="geometry" />
+    </mxCell>
+    <mxCell id="l3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=16;fontColor=#14532D;" value="━━━  ESP Encrypted Data" vertex="1">
+      <mxGeometry height="18" width="260" x="700" y="1073" as="geometry" />
+    </mxCell>
+    <mxCell id="l4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=16;fontColor=#888888;" value="- - -   DPD Keepalive (RFC 3706)" vertex="1">
+      <mxGeometry height="18" width="280" x="990" y="1073" as="geometry" />
+    </mxCell>
+    <mxCell id="foot" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;fontColor=#AAAAAA;" value="&lt;font style=&quot;font-size: 28px;&quot;&gt;Source: Kent and Seo (2005) RFC 4301 · Kaufman et al. (2014) RFC 7296 · Amazon Web Services (2026a) · Section 2.5&lt;/font&gt;" vertex="1">
+      <mxGeometry height="18" width="1520" x="40" y="1106" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>
