@@ -1,0 +1,10 @@
+﻿
+
+Name            : C
+Description     : Local Disk
+Provider        : Microsoft.PowerShell.Core\FileSystem
+Root            : C:\
+CurrentLocation : Users\willy\OneDrive\Área de Trabalho\aws-hybrid-connectivity-dissertation
+
+
+

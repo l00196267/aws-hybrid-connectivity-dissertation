@@ -1,0 +1,10 @@
+﻿
+
+WindowsProductName    : Windows 10 Pro
+WindowsVersion        : 2009
+OsArchitecture        : 64-bit
+CsTotalPhysicalMemory : 33925664768
+HyperVisorPresent     : True
+
+
+

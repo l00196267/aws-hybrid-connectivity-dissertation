@@ -1,0 +1,19 @@
+﻿Generated: 2026-07-25T09:04:31.9562653+01:00
+
+[Git]
+git version 2.55.0.windows.3
+
+[VS Code]
+1.129.1
+8a7abeba6e03ea3af87bfbce9a1b7e48fed567b8
+x64
+
+[Terraform]
+Terraform v1.15.8
+on windows_amd64
+
+[AWS CLI]
+aws-cli/2.36.8 Python/3.14.6 Windows/11 exe/AMD64
+
+[Wireshark]
+NOT AVAILABLE: The term 'wireshark' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
