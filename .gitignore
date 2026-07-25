@@ -50,3 +50,7 @@ credentials/
 *.pcap
 *.pcapng
 *-private.txt
+
+# Private local environment evidence
+10-evidence/implementation/ENV-002-windows-systeminfo.txt
+10-evidence/implementation/ENV-005-windows-network.txt
