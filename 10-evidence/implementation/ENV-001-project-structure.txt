@@ -1,0 +1,167 @@
+Folder PATH listing for volume Local Disk
+Volume serial number is 0000013A 583C:74B4
+C:\USERS\WILLY\ONEDRIVE\ÁREA DE TRABALHO\AWS-HYBRID-CONNECTIVITY-DISSERTATION
+|   .gitignore
+|   C?UserswillyDownloadsDissertation_Sprint1_Toolkit
+|   Get-ChildItem
+|   Hybrid_Cloud_Architecture_v1.drawio
+|   README.md
+|   Set-ExecutionPolicy
+|   
++---01-project-planning
+|   |   README.md
+|   |   
+|   +---gantt
+|   +---proposal
+|   |       MSc Dissertation Proposal Form for Cloud and DevOps (1).docx
+|   |       
+|   \---supervisor-meetings
+|           Research_Questions.md
+|           
++---02-literature-review
+|   |   README.md
+|   |   source-discovery-2026-06-24.md
+|   |   
+|   +---notes
+|   +---papers
+|   \---references
+|           References.md
+|           
++---03-architecture
+|   |   README.md
+|   |   
+|   +---designs
+|   +---diagrams
+|   |       Figure1-1.drawio
+|   |       Figure1-2.drawio
+|   |       Figure2-1.drawio
+|   |       figure2-2.drawio
+|   |       figure3-1.drawio
+|   |       Figure3-2.drawio
+|   |       Figure4-1.drawio
+|   |       Figure4-2.drawio
+|   |       
+|   \---topology
++---04-lab-environment
+|   |   README.md
+|   |   
+|   +---aws
+|   +---gns3
+|   +---screenshots
+|   \---vmware
+|       \---ubuntu-customer-gateway
+|               README.md
+|               
++---05-terraform
+|   |   README.md
+|   |   
+|   +---environments
+|   |   \---dissertation-lab
+|   |           .gitkeep
+|   |           
+|   +---modules
+|   |   +---ec2
+|   |   |       .gitkeep
+|   |   |       
+|   |   +---monitoring
+|   |   |       .gitkeep
+|   |   |       
+|   |   +---vpc
+|   |   |       .gitkeep
+|   |   |       
+|   |   \---vpn
+|   |           .gitkeep
+|   |           
+|   +---monitoring
+|   +---networking
+|   \---vpn
++---06-automation
+|   |   README.md
+|   |   
+|   +---ansible
+|   +---powershell
+|   \---python
++---07-testing
+|   |   experimental-log.md
+|   |   README.md
+|   |   sprint-1-readiness.md
+|   |   
+|   +---01-connectivity
+|   |       .gitkeep
+|   |       
+|   +---02-performance
+|   |   +---latency
+|   |   |       .gitkeep
+|   |   |       
+|   |   +---packet-loss
+|   |   |       .gitkeep
+|   |   |       
+|   |   \---throughput
+|   |           .gitkeep
+|   |           
+|   +---03-reliability
+|   |   +---failover
+|   |   |       .gitkeep
+|   |   |       
+|   |   \---recovery
+|   |           .gitkeep
+|   |           
+|   +---04-security
+|   |       .gitkeep
+|   |       
+|   +---05-cost
+|   |       .gitkeep
+|   |       
+|   +---06-reproducibility
+|   |       .gitkeep
+|   |       
+|   +---results
+|   |   +---charts
+|   |   |       .gitkeep
+|   |   |       
+|   |   +---processed
+|   |   |       .gitkeep
+|   |   |       
+|   |   +---raw
+|   |   |       .gitkeep
+|   |   |       
+|   |   \---tables
+|   |           .gitkeep
+|   |           
+|   \---scripts
+|           .gitkeep
+|           
++---08-dissertation
+|   |   L00196267_Willian_Amaral_Dissertation_Working_Draft.docx
+|   |   README.md
+|   |   
+|   +---drafts
+|   |       DraftWillian Amaral Dissertation (1).docx
+|   |       
+|   +---figures
+|   \---final
++---09-presentations
+|       README.md
+|       
+\---10-evidence
+    |   README.md
+    |   
+    +---connectivity
+    +---cost
+    +---discarded-tests
+    +---implementation
+    |       ENV-001-project-structure.txt
+    |       ENV-002-windows-systeminfo.txt
+    |       ENV-003-computer-info.txt
+    |       ENV-004-disk-space.txt
+    |       ENV-005-windows-network.txt
+    |       ENV-007-tool-check.txt
+    |       
+    +---logs
+    +---monitoring
+    +---performance
+    +---reliability
+    +---screenshots
+    +---security
+    +---terraform
+    \---videos
