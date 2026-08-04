@@ -6,5 +6,6 @@ output "authenticated_account_id" {
 
 output "deployment_region" {
   description = "AWS Region used by Terraform."
-  value       = data.aws_region.current.name
+  value       = data.aws_region.current.region
 }
+
