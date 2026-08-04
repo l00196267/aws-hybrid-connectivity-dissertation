@@ -54,3 +54,8 @@ credentials/
 # Private local environment evidence
 10-evidence/implementation/ENV-002-windows-systeminfo.txt
 10-evidence/implementation/ENV-005-windows-network.txt
+
+# Terraform saved plans
+*.tfplan
+*.tfplan.*
+tfplan
