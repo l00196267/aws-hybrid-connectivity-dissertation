@@ -1,0 +1,3 @@
+# Public IPv4 assessment
+Observed public IPv4 (redacted): 86.46.x.x
+Do not commit an unredacted public IP address.

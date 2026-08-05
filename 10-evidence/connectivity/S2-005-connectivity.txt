@@ -1,0 +1,21 @@
+# Connectivity by IP
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=15.7 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=128 time=21.3 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=128 time=10.6 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=128 time=19.1 ms
+
+--- 8.8.8.8 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3010ms
+rtt min/avg/max/mdev = 10.589/16.664/21.252/4.028 ms
+
+# DNS
+PING google.com (209.85.202.139) 56(84) bytes of data.
+64 bytes from dg-in-f139.1e100.net (209.85.202.139): icmp_seq=1 ttl=128 time=16.7 ms
+64 bytes from dg-in-f139.1e100.net (209.85.202.139): icmp_seq=2 ttl=128 time=17.8 ms
+64 bytes from dg-in-f139.1e100.net (209.85.202.139): icmp_seq=3 ttl=128 time=12.5 ms
+64 bytes from dg-in-f139.1e100.net (209.85.202.139): icmp_seq=4 ttl=128 time=16.9 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3008ms
+rtt min/avg/max/mdev = 12.477/15.946/17.751/2.042 ms

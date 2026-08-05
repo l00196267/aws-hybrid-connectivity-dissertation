@@ -1,0 +1,5 @@
+SSH active: active
+SSH enabled: enabled
+strongSwan starter active: active
+
+Status: inactive
