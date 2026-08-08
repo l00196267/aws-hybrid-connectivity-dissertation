@@ -70,3 +70,6 @@ crash.*.log
 *.p12
 credentials/
 secrets/
+
+# Local discarded and repair artifacts
+10-evidence/discarded-tests/
