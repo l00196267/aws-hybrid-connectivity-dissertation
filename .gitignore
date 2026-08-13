@@ -73,3 +73,20 @@ secrets/
 
 # Local discarded and repair artifacts
 10-evidence/discarded-tests/
+
+# Local discarded and repair artifacts
+10-evidence/discarded-tests/
+
+# Local secrets
+.local-secrets/
+
+# Terraform generated/local files
+**/.terraform/*
+*.tfplan
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Local dissertation secrets
+.local-secrets/

@@ -107,3 +107,17 @@ resource "aws_vpc_security_group_egress_rule" "allow_all_ipv4" {
     Name = "${var.project_name}-${var.environment}-allow-all-egress"
   }
 }
+
+resource "aws_vpc_security_group_ingress_rule" "ssh_from_on_premises" {
+  security_group_id = aws_security_group.baseline.id
+  description       = "Allow SSH from the simulated on-premises network."
+
+  cidr_ipv4   = var.on_premises_cidr
+  ip_protocol = "tcp"
+  from_port   = 22
+  to_port     = 22
+
+  tags = {
+    Name = "${var.project_name}-${var.environment}-ssh-from-on-prem"
+  }
+}
