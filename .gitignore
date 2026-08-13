@@ -89,4 +89,3 @@ crash.log
 crash.*.log
 
 # Local dissertation secrets
-.local-secrets/

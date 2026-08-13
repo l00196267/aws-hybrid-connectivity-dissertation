@@ -1,0 +1,50 @@
+﻿============================================================
+SPRINT 5 - AWS PRIVATE TEST WORKLOAD
+============================================================
+
+Status: COMPLETED
+
+AWS Region:
+eu-west-1
+
+AWS workload:
+Amazon EC2 private hybrid-connectivity test endpoint
+
+Network:
+VPC: 10.10.0.0/16
+Private subnet: 10.10.2.0/24
+EC2 private IPv4: 10.10.2.188
+Public IPv4: None
+
+Security:
+- EC2 placed within private subnet.
+- Automatic public IPv4 assignment disabled.
+- ICMP permitted only from 192.168.200.0/24.
+- SSH permitted only from 192.168.200.0/24.
+- Root EBS volume encryption enabled.
+- IMDSv2 required.
+- SSH private key excluded from Git.
+
+Terraform:
+Apply result: 3 added, 0 changed, 0 destroyed.
+Post-deployment drift result:
+No changes. Infrastructure matches configuration.
+
+Experimental baseline:
+Connectivity from the simulated on-premises environment to the AWS private
+endpoint was tested before VPN deployment.
+
+Expected pre-VPN result:
+No successful connectivity.
+
+Reason:
+No AWS Site-to-Site VPN, Virtual Private Gateway, Customer Gateway,
+or hybrid route existed at the time of the baseline test.
+
+Research significance:
+This establishes the experimental control condition required for comparison
+with post-VPN connectivity in the following implementation sprint.
+
+Next stage:
+AWS Site-to-Site VPN deployment and StrongSwan integration.
+============================================================
