@@ -1,0 +1,150 @@
+﻿SPRINT 6 - AWS SITE-TO-SITE VPN IMPLEMENTATION
+============================================================
+
+Status:
+COMPLETED
+
+Date:
+17 August 2026
+
+AWS Region:
+eu-west-1
+
+Architecture:
+Simulated On-Premises VMware Network
+        |
+Ubuntu Customer Gateway / strongSwan
+        |
+Internet / NAT-T
+        |
+AWS Site-to-Site VPN
+        |
+Virtual Private Gateway
+        |
+AWS VPC 10.10.0.0/16
+        |
+Private EC2 10.10.2.188
+
+CUSTOMER GATEWAY
+------------------------------------------------------------
+Hostname: ubuntu-cgw
+Private IPv4: 192.168.200.128
+Public IPv4: [REDACTED-CGW-PUBLIC-IP]
+On-premises network: 192.168.200.0/24
+strongSwan version: 5.9.13
+IPv4 forwarding: Enabled
+
+AWS VPN
+------------------------------------------------------------
+VPN connection:
+hybrid-vpn-dissertation-lab-site-to-site-vpn
+
+Routing:
+Static
+
+Authentication:
+Pre-shared key
+
+Virtual Private Gateway:
+Configured and associated with dissertation VPC.
+
+TUNNEL 1
+------------------------------------------------------------
+AWS outside endpoint: [AWS-TUNNEL-1-PUBLIC-IP]
+AWS inside network: 169.254.94.168/30
+Customer inside IP: 169.254.94.170
+VTI mark/key: 100
+AWS status: UP
+strongSwan state: ESTABLISHED / INSTALLED
+
+TUNNEL 2
+------------------------------------------------------------
+AWS outside endpoint: [AWS-TUNNEL-2-PUBLIC-IP]
+AWS inside network: 169.254.210.228/30
+Customer inside IP: 169.254.210.230
+VTI mark/key: 200
+AWS status: UP
+strongSwan state: ESTABLISHED / INSTALLED
+
+CONNECTIVITY VALIDATION
+------------------------------------------------------------
+Destination:
+AWS private EC2 10.10.2.188
+
+Final 10-packet validation:
+10 transmitted
+10 received
+0 percent packet loss
+
+RTT:
+Minimum: 3.519 ms
+Average: 4.741 ms
+Maximum: 6.882 ms
+Standard deviation: 1.169 ms
+
+The route lookup confirmed that traffic for the AWS private endpoint
+was directed through Tunnel1.
+
+SECURITY
+------------------------------------------------------------
+IPv4 forwarding enabled only for gateway functionality.
+
+Physical interface IPsec policy processing configured appropriately
+for route-based VTI operation.
+
+Tunnel interface IPsec policy disabled as required by the strongSwan
+route-based VTI configuration.
+
+The IPsec secrets file is owned by root and protected with restrictive
+permissions.
+
+Pre-shared keys are not stored in the Git repository.
+
+Sensitive configuration is maintained under .local-secrets and excluded
+from source control.
+
+TROUBLESHOOTING RESULT
+------------------------------------------------------------
+Tunnel 2 initially failed to establish.
+
+strongSwan logs showed IKE authentication/decryption failures.
+
+Comparison of the configured Tunnel 2 credential with the AWS-generated
+configuration identified an incorrect pre-shared key on the customer
+gateway.
+
+After correcting the credential and reloading strongSwan:
+
+Tunnel 2 IKE SA: ESTABLISHED
+Tunnel 2 CHILD SA: INSTALLED
+AWS Tunnel 2 state: UP
+
+RESEARCH SIGNIFICANCE
+------------------------------------------------------------
+Sprint 6 establishes secure hybrid connectivity between the simulated
+on-premises VMware environment and the AWS VPC.
+
+The experiment demonstrates:
+
+- AWS Site-to-Site VPN deployment.
+- strongSwan customer gateway interoperability.
+- Route-based VTI operation.
+- Dual IPsec tunnel establishment.
+- Private AWS workload connectivity.
+- Practical VPN troubleshooting.
+- Secure credential handling.
+- Foundation for resilience and failover experiments.
+
+The Sprint 5 control condition showed that the private AWS endpoint was
+unreachable before VPN deployment.
+
+Sprint 6 demonstrates successful encrypted connectivity following VPN
+implementation.
+
+NEXT EXPERIMENT
+------------------------------------------------------------
+Controlled tunnel failover and resilience testing.
+
+============================================================
+END OF SPRINT 6
+============================================================

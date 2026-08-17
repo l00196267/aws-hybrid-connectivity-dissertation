@@ -1,0 +1,119 @@
+============================================================
+Sprint 6 - Dual AWS Site-to-Site VPN Final Validation
+============================================================
+Mon Aug 17 03:12:52 AM UTC 2026
+
+--- Customer Gateway Host ---
+ubuntu-cgw
+
+--- Customer Gateway Network ---
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.200.128/24 fe80::20c:29ff:fe54:e474/64 
+ip_vti0@NONE     DOWN           
+Tunnel1@NONE     UNKNOWN        169.254.94.170 peer 169.254.94.169/30 fe80::5efe:c0a8:c880/64 
+Tunnel2@NONE     UNKNOWN        169.254.210.230 peer 169.254.210.229/30 fe80::5efe:c0a8:c880/64 
+
+--- Public IPv4 ---
+[REDACTED-CGW-PUBLIC-IP]
+
+--- IPv4 Forwarding ---
+net.ipv4.ip_forward = 1
+
+--- strongSwan Version ---
+Linux strongSwan U5.9.13/K7.0.0-28-generic
+University of Applied Sciences Rapperswil, Switzerland
+
+--- strongSwan Service ---
+active
+
+--- Tunnel Security Associations ---
+     Tunnel1:  %any...[AWS-TUNNEL-1-PUBLIC-IP]  IKEv1, dpddelay=10s
+     Tunnel1:   local:  [[REDACTED-CGW-PUBLIC-IP]] uses pre-shared key authentication
+     Tunnel1:   remote: [[AWS-TUNNEL-1-PUBLIC-IP]] uses pre-shared key authentication
+     Tunnel1:   child:  0.0.0.0/0 === 0.0.0.0/0 TUNNEL, dpdaction=start
+     Tunnel2:  %any...[AWS-TUNNEL-2-PUBLIC-IP]  IKEv1, dpddelay=10s
+     Tunnel2:   local:  [[REDACTED-CGW-PUBLIC-IP]] uses pre-shared key authentication
+     Tunnel2:   remote: [[AWS-TUNNEL-2-PUBLIC-IP]] uses pre-shared key authentication
+     Tunnel2:   child:  0.0.0.0/0 === 0.0.0.0/0 TUNNEL, dpdaction=start
+     Tunnel2[5]: ESTABLISHED 11 minutes ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+     Tunnel2[5]: IKEv1 SPIs: 2a1d842271d8180a_i* cf442430aad4d7f9_r, pre-shared key reauthentication in 7 hours
+     Tunnel2[5]: IKE proposal: AES_CBC_128/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024
+     Tunnel2{7}:  REKEYED, TUNNEL, reqid 2, expires in 48 minutes
+     Tunnel2{7}:   0.0.0.0/0 === 0.0.0.0/0
+     Tunnel2{8}:  REKEYED, TUNNEL, reqid 2, expires in 48 minutes
+     Tunnel2{8}:   0.0.0.0/0 === 0.0.0.0/0
+     Tunnel2{9}:  INSTALLED, TUNNEL, reqid 2, ESP in UDP SPIs: c5e1f5e4_i c4159a2d_o
+     Tunnel2{9}:  AES_CBC_128/HMAC_SHA1_96/MODP_1024, 0 bytes_i, 0 bytes_o, rekeying in 35 minutes
+     Tunnel2{9}:   0.0.0.0/0 === 0.0.0.0/0
+     Tunnel1[1]: ESTABLISHED 63 minutes ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+     Tunnel1[1]: IKEv1 SPIs: 04ddd1f0a83b5354_i* 0e0ff68771246ff9_r, pre-shared key reauthentication in 6 hours
+     Tunnel1[1]: IKE proposal: AES_CBC_128/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024
+     Tunnel1{2}:  REKEYED, TUNNEL, reqid 1, expires in 22 minutes
+     Tunnel1{2}:   0.0.0.0/0 === 0.0.0.0/0
+     Tunnel1{3}:  REKEYED, TUNNEL, reqid 1, expires in 47 minutes
+     Tunnel1{3}:   0.0.0.0/0 === 0.0.0.0/0
+     Tunnel1{6}:  INSTALLED, TUNNEL, reqid 1, ESP in UDP SPIs: c08cfc16_i ccd1d7b2_o
+     Tunnel1{6}:  AES_CBC_128/HMAC_SHA1_96/MODP_1024, 0 bytes_i, 0 bytes_o, rekeying in 32 minutes
+     Tunnel1{6}:   0.0.0.0/0 === 0.0.0.0/0
+
+--- Tunnel 1 VTI ---
+Tunnel1@NONE     UNKNOWN        169.254.94.170 peer 169.254.94.169/30 fe80::5efe:c0a8:c880/64 
+7: Tunnel1@NONE: <POINTOPOINT,NOARP,UP,LOWER_UP> mtu 1419 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ipip 192.168.200.128 peer [AWS-TUNNEL-1-PUBLIC-IP] promiscuity 0  allmulti 0 minmtu 0 maxmtu 0 
+    vti remote [AWS-TUNNEL-1-PUBLIC-IP] local 192.168.200.128 ikey 0.0.0.100 okey 0.0.0.100 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+
+--- Tunnel 2 VTI ---
+Tunnel2@NONE     UNKNOWN        169.254.210.230 peer 169.254.210.229/30 fe80::5efe:c0a8:c880/64 
+11: Tunnel2@NONE: <POINTOPOINT,NOARP,UP,LOWER_UP> mtu 1419 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ipip 192.168.200.128 peer [AWS-TUNNEL-2-PUBLIC-IP] promiscuity 0  allmulti 0 minmtu 0 maxmtu 0 
+    vti remote [AWS-TUNNEL-2-PUBLIC-IP] local 192.168.200.128 ikey 0.0.0.200 okey 0.0.0.200 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+
+--- Main Routing Table ---
+default via 192.168.200.2 dev ens33 proto dhcp src 192.168.200.128 metric 100 
+10.10.0.0/16 dev Tunnel1 scope link metric 50 
+169.254.94.168/30 dev Tunnel1 proto kernel scope link src 169.254.94.170 
+169.254.210.228/30 dev Tunnel2 proto kernel scope link src 169.254.210.230 
+192.168.200.0/24 dev ens33 proto kernel scope link src 192.168.200.128 metric 100 
+
+--- AWS Private EC2 Route Lookup ---
+10.10.2.188 from 192.168.200.128 dev Tunnel1 uid 1000 
+    cache 
+
+--- AWS Private EC2 Connectivity ---
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+64 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=5.71 ms
+64 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=3.52 ms
+64 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=4.27 ms
+64 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=3.66 ms
+64 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=4.02 ms
+64 bytes from 10.10.2.188: icmp_seq=6 ttl=127 time=4.30 ms
+64 bytes from 10.10.2.188: icmp_seq=7 ttl=127 time=6.65 ms
+64 bytes from 10.10.2.188: icmp_seq=8 ttl=127 time=6.88 ms
+64 bytes from 10.10.2.188: icmp_seq=9 ttl=127 time=4.61 ms
+64 bytes from 10.10.2.188: icmp_seq=10 ttl=127 time=3.79 ms
+
+--- 10.10.2.188 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9017ms
+rtt min/avg/max/mdev = 3.519/4.741/6.882/1.169 ms
+
+--- Tunnel 1 Counters ---
+7: Tunnel1@NONE: <POINTOPOINT,NOARP,UP,LOWER_UP> mtu 1419 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ipip 192.168.200.128 peer [AWS-TUNNEL-1-PUBLIC-IP]
+    RX:  bytes packets errors dropped  missed   mcast           
+          1680      20      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+          3780      45      0       0       0       0 
+
+--- Tunnel 2 Counters ---
+11: Tunnel2@NONE: <POINTOPOINT,NOARP,UP,LOWER_UP> mtu 1419 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ipip 192.168.200.128 peer [AWS-TUNNEL-2-PUBLIC-IP]
+    RX:  bytes packets errors dropped  missed   mcast           
+           840      10      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+             0       0      0       0       0       0 
+
+--- Kernel VPN Settings ---
+net.ipv4.conf.ens33.disable_xfrm = 1
+net.ipv4.conf.ens33.disable_policy = 1
+net.ipv4.conf.Tunnel1.disable_policy = 1
+net.ipv4.conf.Tunnel2.disable_policy = 1

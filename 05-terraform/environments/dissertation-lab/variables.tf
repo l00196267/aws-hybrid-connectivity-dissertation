@@ -3,3 +3,9 @@ variable "aws_region" {
   type        = string
   default     = "eu-west-1"
 }
+
+variable "customer_gateway_public_ip" {
+  description = "Public IPv4 address representing the simulated on-premises Customer Gateway."
+  type        = string
+  sensitive   = true
+}
