@@ -1,0 +1,84 @@
+Sprint 7 - Resilience, Automated Failover and Failback
+Status: COMPLETED
+
+Architecture:
+- Ubuntu VMware Customer Gateway
+- AWS Virtual Private Gateway
+- AWS Site-to-Site VPN
+- Two IPsec tunnels
+- Route-based strongSwan VTI implementation
+- AWS VPC: 10.10.0.0/16
+- AWS private EC2 endpoint: 10.10.2.188
+
+Primary path:
+- Tunnel1
+- AWS outside endpoint: [AWS-TUNNEL-1-PUBLIC-IP]
+- VTI local inside address: 169.254.94.170/30
+- Route metric: 100
+
+Secondary path:
+- Tunnel2
+- AWS outside endpoint: [AWS-TUNNEL-2-PUBLIC-IP]
+- VTI local inside address: 169.254.210.230/30
+- Route metric: 200
+
+Baseline:
+Both IPsec tunnels were ESTABLISHED and INSTALLED.
+Tunnel1 was selected as the preferred path because of its lower route metric.
+
+Initial failure observation:
+Before automated routing was implemented, failure of Tunnel1 left the
+10.10.0.0/16 route pointing at the failed interface, resulting in
+100 percent packet loss.
+
+Manual failover:
+Changing the route to Tunnel2 restored connectivity and demonstrated that
+the secondary AWS VPN tunnel was functional.
+
+Automated resilience implementation:
+A strongSwan updown script was implemented and integrated with both tunnel
+definitions. The script automatically manages VTI configuration, kernel
+settings and AWS VPC routes according to tunnel state.
+
+Controlled automated failover:
+Tunnel1 was administratively terminated while continuous ICMP traffic was
+sent to the AWS private EC2 endpoint.
+
+Observed result:
+- Tunnel1 IPsec SA was removed.
+- Tunnel1 route was automatically withdrawn.
+- Tunnel2 remained ESTABLISHED and INSTALLED.
+- Routing automatically selected Tunnel2.
+- ICMP sequence numbers remained continuous.
+- No observable packet loss occurred at the 200 ms measurement interval.
+
+Measurement limitation:
+The experiment used ICMP probes at 200 ms intervals. Therefore, the result
+must not be interpreted as zero-millisecond failover. Any interruption was
+below the temporal resolution of the measurement or did not coincide with
+an ICMP probe.
+
+Recovery / failback:
+Tunnel1 was re-established successfully.
+The automation restored its route with metric 100 while retaining Tunnel2
+with metric 200.
+Routing automatically returned to Tunnel1.
+
+Research significance:
+The experiment demonstrated that merely establishing two AWS VPN tunnels
+does not by itself guarantee resilient traffic forwarding on the customer
+gateway. Correct route-state management is required. The automated
+strongSwan updown implementation improved the original configuration from
+a condition producing complete connectivity loss following primary-path
+failure to one in which no ICMP packet loss was observed at the experimental
+sampling interval.
+
+Future improvements:
+- Repeat the failover experiment multiple times and calculate aggregate
+  convergence statistics.
+- Test genuine path failure rather than administrative IPsec termination.
+- Enable AWS VPN tunnel logging and CloudWatch monitoring.
+- Compare static routing with BGP-based dynamic routing.
+- Evaluate stronger IKE/IPsec cryptographic suites.
+- Test persistence across customer-gateway reboot.
+- Evaluate automated monitoring and alerting.

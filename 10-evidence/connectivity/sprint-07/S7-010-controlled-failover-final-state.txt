@@ -1,0 +1,18 @@
+============================================================
+Sprint 7 - Controlled Failover and Failback Summary
+============================================================
+Tue Aug 18 07:07:50 PM UTC 2026
+
+--- Dual Tunnel Final State ---
+     Tunnel1[4]: ESTABLISHED 16 minutes ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+     Tunnel1{5}:  INSTALLED, TUNNEL, reqid 1, ESP in UDP SPIs: ccacfe6d_i cb0af636_o
+     Tunnel2[2]: ESTABLISHED 39 minutes ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+     Tunnel2{2}:  INSTALLED, TUNNEL, reqid 2, ESP in UDP SPIs: c2dfc095_i c9b87565_o
+
+--- Final Routes ---
+10.10.0.0/16 dev Tunnel1 scope link metric 100 
+10.10.0.0/16 dev Tunnel2 scope link metric 200 
+
+--- Final Preferred Path ---
+10.10.2.188 from 192.168.200.128 dev Tunnel1 uid 1000 
+    cache 

@@ -1,0 +1,88 @@
+============================================================
+Sprint 7 - Automated Tunnel1 Recovery / Failback
+============================================================
+Tue Aug 18 06:44:36 PM UTC 2026
+
+--- BEFORE RECOVERY ---
+     Tunnel2[2]: ESTABLISHED 15 minutes ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+     Tunnel2{2}:  INSTALLED, TUNNEL, reqid 2, ESP in UDP SPIs: c2dfc095_i c9b87565_o
+
+Routes before recovery:
+10.10.0.0/16 dev Tunnel2 scope link metric 200 
+
+Selected path before recovery:
+10.10.2.188 from 192.168.200.128 dev Tunnel2 uid 1000 
+    cache 
+
+--- INITIATING TUNNEL1 ---
+Tue Aug 18 06:44:36 PM UTC 2026
+initiating Main Mode IKE_SA Tunnel1[3] to [AWS-TUNNEL-1-PUBLIC-IP]
+generating ID_PROT request 0 [ SA V V V V V ]
+sending packet: from 192.168.200.128[500] to [AWS-TUNNEL-1-PUBLIC-IP][500] (240 bytes)
+received packet: from [AWS-TUNNEL-1-PUBLIC-IP][500] to 192.168.200.128[500] (148 bytes)
+parsed ID_PROT response 0 [ SA V V V ]
+received DPD vendor ID
+received FRAGMENTATION vendor ID
+received NAT-T (RFC 3947) vendor ID
+selected proposal: IKE:AES_CBC_128/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024
+generating ID_PROT request 0 [ KE No NAT-D NAT-D ]
+sending packet: from 192.168.200.128[500] to [AWS-TUNNEL-1-PUBLIC-IP][500] (244 bytes)
+received packet: from [AWS-TUNNEL-1-PUBLIC-IP][500] to 192.168.200.128[500] (244 bytes)
+parsed ID_PROT response 0 [ KE No NAT-D NAT-D ]
+local host is behind NAT, sending keep alives
+remote host is behind NAT
+generating ID_PROT request 0 [ ID HASH N(INITIAL_CONTACT) ]
+sending packet: from 192.168.200.128[4500] to [AWS-TUNNEL-1-PUBLIC-IP][4500] (108 bytes)
+received packet: from [AWS-TUNNEL-1-PUBLIC-IP][4500] to 192.168.200.128[4500] (76 bytes)
+parsed ID_PROT response 0 [ ID HASH ]
+IKE_SA Tunnel1[3] established between 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+scheduling reauthentication in 28125s
+maximum IKE_SA lifetime 28665s
+generating QUICK_MODE request 3115842163 [ HASH SA No KE ID ID ]
+sending packet: from 192.168.200.128[4500] to [AWS-TUNNEL-1-PUBLIC-IP][4500] (316 bytes)
+received packet: from [AWS-TUNNEL-1-PUBLIC-IP][4500] to 192.168.200.128[4500] (316 bytes)
+parsed QUICK_MODE response 3115842163 [ HASH SA No KE ID ID ]
+selected proposal: ESP:AES_CBC_128/HMAC_SHA1_96/MODP_1024/NO_EXT_SEQ
+CHILD_SA Tunnel1{3} established with SPIs cb4bf680_i c34ea1d9_o and TS 0.0.0.0/0 === 0.0.0.0/0
+updown: net.ipv4.ip_forward = 1
+updown: net.ipv4.conf.Tunnel1.rp_filter = 2
+updown: net.ipv4.conf.Tunnel1.disable_policy = 1
+updown: net.ipv4.conf.ens33.disable_xfrm = 1
+updown: net.ipv4.conf.ens33.disable_policy = 1
+connection 'Tunnel1' established successfully
+
+--- WAIT 5 SECONDS ---
+
+--- AFTER RECOVERY ---
+Tue Aug 18 06:44:41 PM UTC 2026
+
+IPsec:
+     Tunnel1[3]: ESTABLISHED 5 seconds ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+     Tunnel1{3}:  INSTALLED, TUNNEL, reqid 1, ESP in UDP SPIs: cb4bf680_i c34ea1d9_o
+     Tunnel2[2]: ESTABLISHED 16 minutes ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+     Tunnel2{2}:  INSTALLED, TUNNEL, reqid 2, ESP in UDP SPIs: c2dfc095_i c9b87565_o
+
+Routes:
+10.10.0.0/16 dev Tunnel1 scope link metric 100 
+10.10.0.0/16 dev Tunnel2 scope link metric 200 
+
+Selected path:
+10.10.2.188 from 192.168.200.128 dev Tunnel1 uid 1000 
+    cache 
+
+Connectivity:
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+64 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=4.38 ms
+64 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=4.20 ms
+64 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=4.18 ms
+64 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=3.58 ms
+64 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=3.35 ms
+64 bytes from 10.10.2.188: icmp_seq=6 ttl=127 time=3.94 ms
+64 bytes from 10.10.2.188: icmp_seq=7 ttl=127 time=4.24 ms
+64 bytes from 10.10.2.188: icmp_seq=8 ttl=127 time=3.21 ms
+64 bytes from 10.10.2.188: icmp_seq=9 ttl=127 time=3.29 ms
+64 bytes from 10.10.2.188: icmp_seq=10 ttl=127 time=23.2 ms
+
+--- 10.10.2.188 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9031ms
+rtt min/avg/max/mdev = 3.205/5.753/23.173/5.821 ms

@@ -1,0 +1,38 @@
+============================================================
+Sprint 7 - Final Recovery State
+============================================================
+Mon Aug 17 06:47:15 PM UTC 2026
+
+--- IPsec Dual Tunnel State ---
+     Tunnel1[10]: ESTABLISHED 5 minutes ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+     Tunnel1{50}:  INSTALLED, TUNNEL, reqid 1, ESP in UDP SPIs: c71e98f0_i ce34e05a_o
+     Tunnel2[9]: ESTABLISHED 14 minutes ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+     Tunnel2{49}:  INSTALLED, TUNNEL, reqid 2, ESP in UDP SPIs: c36ae0c2_i c60966c4_o
+
+--- Routing ---
+default via 192.168.200.2 dev ens33 proto dhcp src 192.168.200.128 metric 100 
+10.10.0.0/16 dev Tunnel1 scope link metric 50 
+169.254.94.168/30 dev Tunnel1 proto kernel scope link src 169.254.94.170 
+169.254.210.228/30 dev Tunnel2 proto kernel scope link src 169.254.210.230 
+192.168.200.0/24 dev ens33 proto kernel scope link src 192.168.200.128 metric 100 
+
+--- AWS EC2 Route Selection ---
+10.10.2.188 from 192.168.200.128 dev Tunnel1 uid 1000 
+    cache 
+
+--- Connectivity ---
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+64 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=3.34 ms
+64 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=4.79 ms
+64 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=3.89 ms
+64 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=3.60 ms
+64 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=4.99 ms
+64 bytes from 10.10.2.188: icmp_seq=6 ttl=127 time=2.89 ms
+64 bytes from 10.10.2.188: icmp_seq=7 ttl=127 time=3.99 ms
+64 bytes from 10.10.2.188: icmp_seq=8 ttl=127 time=3.42 ms
+64 bytes from 10.10.2.188: icmp_seq=9 ttl=127 time=3.48 ms
+64 bytes from 10.10.2.188: icmp_seq=10 ttl=127 time=4.81 ms
+
+--- 10.10.2.188 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9015ms
+rtt min/avg/max/mdev = 2.886/3.921/4.994/0.683 ms

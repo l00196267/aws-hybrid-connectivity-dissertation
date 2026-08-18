@@ -1,0 +1,17 @@
+============================================================
+Sprint 7 - Automated Failover Experiment
+============================================================
+Tue Aug 18 06:36:20 PM UTC 2026
+
+--- BEFORE FAILURE ---
+
+IPsec:
+     Tunnel2[2]: ESTABLISHED 7 minutes ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+     Tunnel2{2}:  INSTALLED, TUNNEL, reqid 2, ESP in UDP SPIs: c2dfc095_i c9b87565_o
+
+Routes:
+10.10.0.0/16 dev Tunnel2 scope link metric 200 
+
+Selected path:
+10.10.2.188 from 192.168.200.128 dev Tunnel2 uid 1000 
+    cache 

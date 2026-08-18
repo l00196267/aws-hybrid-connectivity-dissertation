@@ -1,0 +1,585 @@
+============================================================
+Sprint 7 - Unexpected Tunnel1 Transition Diagnostic
+============================================================
+Tue Aug 18 06:41:24 PM UTC 2026
+
+--- Current IPsec state ---
+Status of IKE charon daemon (strongSwan 5.9.13, Linux 7.0.0-28-generic, x86_64):
+  uptime: 12 minutes, since Aug 18 19:28:37 2026
+  malloc: sbrk 2838528, mmap 0, used 1247456, free 1591072
+  worker threads: 11 of 16 idle, 5/0/0/0 working, job queue: 0/0/0/0, scheduled: 6
+  loaded plugins: charon aesni aes rc2 sha2 sha1 md5 mgf1 random nonce x509 revocation constraints pubkey pkcs1 pkcs7 pkcs12 pgp dnskey sshkey pem openssl pkcs8 fips-prf gmp agent xcbc hmac kdf gcm drbg attr kernel-netlink resolve socket-default connmark forecast farp stroke updown eap-identity eap-aka eap-md5 eap-gtc eap-mschapv2 eap-dynamic eap-radius eap-tls eap-ttls eap-peap eap-tnc xauth-generic xauth-eap xauth-pam tnc-tnccs dhcp lookip error-notify certexpire led addrblock unity counters
+Listening IP addresses:
+  192.168.200.128
+  169.254.94.170
+  169.254.210.230
+Connections:
+     Tunnel1:  %any...[AWS-TUNNEL-1-PUBLIC-IP]  IKEv1, dpddelay=10s
+     Tunnel1:   local:  [[REDACTED-CGW-PUBLIC-IP]] uses pre-shared key authentication
+     Tunnel1:   remote: [[AWS-TUNNEL-1-PUBLIC-IP]] uses pre-shared key authentication
+     Tunnel1:   child:  0.0.0.0/0 === 0.0.0.0/0 TUNNEL, dpdaction=start
+     Tunnel2:  %any...[AWS-TUNNEL-2-PUBLIC-IP]  IKEv1, dpddelay=10s
+     Tunnel2:   local:  [[REDACTED-CGW-PUBLIC-IP]] uses pre-shared key authentication
+     Tunnel2:   remote: [[AWS-TUNNEL-2-PUBLIC-IP]] uses pre-shared key authentication
+     Tunnel2:   child:  0.0.0.0/0 === 0.0.0.0/0 TUNNEL, dpdaction=start
+Security Associations (1 up, 0 connecting):
+     Tunnel2[2]: ESTABLISHED 12 minutes ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+     Tunnel2[2]: IKEv1 SPIs: 31950a1898a79e37_i* 08843cc8b2a72f13_r, pre-shared key reauthentication in 7 hours
+     Tunnel2[2]: IKE proposal: AES_CBC_128/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024
+     Tunnel2{2}:  INSTALLED, TUNNEL, reqid 2, ESP in UDP SPIs: c2dfc095_i c9b87565_o
+     Tunnel2{2}:  AES_CBC_128/HMAC_SHA1_96/MODP_1024, 118524 bytes_i (1411 pkts, 0s ago), 117684 bytes_o (1401 pkts, 0s ago), rekeying in 29 minutes
+     Tunnel2{2}:   0.0.0.0/0 === 0.0.0.0/0
+
+--- Current VTIs ---
+Tunnel1@NONE     UNKNOWN        169.254.94.170 peer 169.254.94.169/30 fe80::5efe:c0a8:c880/64 
+Tunnel2@NONE     UNKNOWN        169.254.210.230 peer 169.254.210.229/30 fe80::5efe:c0a8:c880/64 
+
+--- Current AWS routes ---
+10.10.0.0/16 dev Tunnel2 scope link metric 200 
+
+--- Selected EC2 path ---
+10.10.2.188 from 192.168.200.128 dev Tunnel2 uid 1000 
+    cache 
+
+--- Current connectivity ---
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+64 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=3.39 ms
+64 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=4.13 ms
+64 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=3.45 ms
+64 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=2.82 ms
+64 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=3.10 ms
+64 bytes from 10.10.2.188: icmp_seq=6 ttl=127 time=3.43 ms
+64 bytes from 10.10.2.188: icmp_seq=7 ttl=127 time=4.03 ms
+64 bytes from 10.10.2.188: icmp_seq=8 ttl=127 time=3.74 ms
+64 bytes from 10.10.2.188: icmp_seq=9 ttl=127 time=3.82 ms
+64 bytes from 10.10.2.188: icmp_seq=10 ttl=127 time=3.29 ms
+
+--- 10.10.2.188 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9014ms
+rtt min/avg/max/mdev = 2.818/3.518/4.133/0.390 ms
+
+--- strongSwan events since activation ---
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 07[CFG] received stroke: add connection 'Tunnel1'
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 07[CFG] added configuration 'Tunnel1'
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 09[CFG] received stroke: initiate 'Tunnel1'
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 09[IKE] initiating Main Mode IKE_SA Tunnel1[1] to [AWS-TUNNEL-1-PUBLIC-IP]
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 09[IKE] initiating Main Mode IKE_SA Tunnel1[1] to [AWS-TUNNEL-1-PUBLIC-IP]
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 10[CFG] received stroke: add connection 'Tunnel2'
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 10[CFG] added configuration 'Tunnel2'
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 13[CFG] received stroke: initiate 'Tunnel2'
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 13[IKE] initiating Main Mode IKE_SA Tunnel2[2] to [AWS-TUNNEL-2-PUBLIC-IP]
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 13[IKE] initiating Main Mode IKE_SA Tunnel2[2] to [AWS-TUNNEL-2-PUBLIC-IP]
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 06[IKE] received DPD vendor ID
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 14[IKE] received DPD vendor ID
+Aug 18 19:28:37 ubuntu-cgw ipsec[39618]: 07[CFG] received stroke: add connection 'Tunnel1'
+Aug 18 19:28:37 ubuntu-cgw ipsec[39618]: 07[CFG] added configuration 'Tunnel1'
+Aug 18 19:28:37 ubuntu-cgw ipsec[39618]: 09[CFG] received stroke: initiate 'Tunnel1'
+Aug 18 19:28:37 ubuntu-cgw ipsec[39618]: 09[IKE] initiating Main Mode IKE_SA Tunnel1[1] to [AWS-TUNNEL-1-PUBLIC-IP]
+Aug 18 19:28:37 ubuntu-cgw ipsec[39618]: 10[CFG] received stroke: add connection 'Tunnel2'
+Aug 18 19:28:37 ubuntu-cgw ipsec[39618]: 10[CFG] added configuration 'Tunnel2'
+Aug 18 19:28:37 ubuntu-cgw ipsec[39618]: 13[CFG] received stroke: initiate 'Tunnel2'
+Aug 18 19:28:37 ubuntu-cgw ipsec[39618]: 13[IKE] initiating Main Mode IKE_SA Tunnel2[2] to [AWS-TUNNEL-2-PUBLIC-IP]
+Aug 18 19:28:37 ubuntu-cgw ipsec[39618]: 06[IKE] received DPD vendor ID
+Aug 18 19:28:37 ubuntu-cgw ipsec[39618]: 14[IKE] received DPD vendor ID
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 07[IKE] IKE_SA Tunnel1[1] established between 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 07[IKE] IKE_SA Tunnel1[1] established between 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 07[IKE] maximum IKE_SA lifetime 28724s
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 08[IKE] IKE_SA Tunnel2[2] established between 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 08[IKE] IKE_SA Tunnel2[2] established between 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 08[IKE] maximum IKE_SA lifetime 28566s
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 09[IKE] CHILD_SA Tunnel1{1} established with SPIs c722fa44_i c5170a6b_o and TS 0.0.0.0/0 === 0.0.0.0/0
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 09[IKE] CHILD_SA Tunnel1{1} established with SPIs c722fa44_i c5170a6b_o and TS 0.0.0.0/0 === 0.0.0.0/0
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 07[KNL] 169.254.94.170 appeared on Tunnel1
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 10[KNL] interface Tunnel1 activated
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 07[KNL] fe80::5efe:c0a8:c880 appeared on Tunnel1
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 09[CHD] updown: net.ipv4.conf.Tunnel1.rp_filter = 2
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 09[CHD] updown: net.ipv4.conf.Tunnel1.disable_policy = 1
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 12[IKE] CHILD_SA Tunnel2{2} established with SPIs c2dfc095_i c9b87565_o and TS 0.0.0.0/0 === 0.0.0.0/0
+Aug 18 19:28:37 ubuntu-cgw charon[39618]: 12[IKE] CHILD_SA Tunnel2{2} established with SPIs c2dfc095_i c9b87565_o and TS 0.0.0.0/0 === 0.0.0.0/0
+Aug 18 19:28:38 ubuntu-cgw charon[39618]: 11[KNL] 169.254.210.230 appeared on Tunnel2
+Aug 18 19:28:38 ubuntu-cgw charon[39618]: 08[KNL] interface Tunnel2 activated
+Aug 18 19:28:38 ubuntu-cgw charon[39618]: 07[KNL] fe80::5efe:c0a8:c880 appeared on Tunnel2
+Aug 18 19:28:38 ubuntu-cgw charon[39618]: 12[CHD] updown: net.ipv4.conf.Tunnel2.rp_filter = 2
+Aug 18 19:28:38 ubuntu-cgw charon[39618]: 12[CHD] updown: net.ipv4.conf.Tunnel2.disable_policy = 1
+Aug 18 19:28:47 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 2038575471 [ HASH N(DPD) ]
+Aug 18 19:28:47 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 2126813008 [ HASH N(DPD_ACK) ]
+Aug 18 19:28:47 ubuntu-cgw charon[39618]: 10[IKE] sending DPD request
+Aug 18 19:28:47 ubuntu-cgw charon[39618]: 10[ENC] generating INFORMATIONAL_V1 request 2073242218 [ HASH N(DPD) ]
+Aug 18 19:28:47 ubuntu-cgw charon[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 2778678142 [ HASH N(DPD_ACK) ]
+Aug 18 19:28:57 ubuntu-cgw charon[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 2557690449 [ HASH N(DPD) ]
+Aug 18 19:28:57 ubuntu-cgw charon[39618]: 08[ENC] generating INFORMATIONAL_V1 request 2442602393 [ HASH N(DPD_ACK) ]
+Aug 18 19:28:57 ubuntu-cgw charon[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 3024970982 [ HASH N(DPD) ]
+Aug 18 19:28:57 ubuntu-cgw charon[39618]: 09[ENC] generating INFORMATIONAL_V1 request 3972410546 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 07[IKE] IKE_SA Tunnel1[1] established between 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 07[IKE] maximum IKE_SA lifetime 28724s
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 08[IKE] IKE_SA Tunnel2[2] established between 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 08[IKE] maximum IKE_SA lifetime 28566s
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 09[IKE] CHILD_SA Tunnel1{1} established with SPIs c722fa44_i c5170a6b_o and TS 0.0.0.0/0 === 0.0.0.0/0
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 07[KNL] 169.254.94.170 appeared on Tunnel1
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 10[KNL] interface Tunnel1 activated
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 07[KNL] fe80::5efe:c0a8:c880 appeared on Tunnel1
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 09[CHD] updown: net.ipv4.conf.Tunnel1.rp_filter = 2
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 09[CHD] updown: net.ipv4.conf.Tunnel1.disable_policy = 1
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 12[IKE] CHILD_SA Tunnel2{2} established with SPIs c2dfc095_i c9b87565_o and TS 0.0.0.0/0 === 0.0.0.0/0
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 11[KNL] 169.254.210.230 appeared on Tunnel2
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 08[KNL] interface Tunnel2 activated
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 07[KNL] fe80::5efe:c0a8:c880 appeared on Tunnel2
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 12[CHD] updown: net.ipv4.conf.Tunnel2.rp_filter = 2
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 12[CHD] updown: net.ipv4.conf.Tunnel2.disable_policy = 1
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 2038575471 [ HASH N(DPD) ]
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 2126813008 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 10[IKE] sending DPD request
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 10[ENC] generating INFORMATIONAL_V1 request 2073242218 [ HASH N(DPD) ]
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 2778678142 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 2557690449 [ HASH N(DPD) ]
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 08[ENC] generating INFORMATIONAL_V1 request 2442602393 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 3024970982 [ HASH N(DPD) ]
+Aug 18 19:29:07 ubuntu-cgw ipsec[39618]: 09[ENC] generating INFORMATIONAL_V1 request 3972410546 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:07 ubuntu-cgw charon[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 2936338126 [ HASH N(DPD) ]
+Aug 18 19:29:07 ubuntu-cgw charon[39618]: 09[ENC] generating INFORMATIONAL_V1 request 826443240 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:07 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 3523382156 [ HASH N(DPD) ]
+Aug 18 19:29:07 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 1321091996 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:17 ubuntu-cgw charon[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 1090186272 [ HASH N(DPD) ]
+Aug 18 19:29:17 ubuntu-cgw charon[39618]: 16[ENC] generating INFORMATIONAL_V1 request 34043162 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:17 ubuntu-cgw charon[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 309831463 [ HASH N(DPD) ]
+Aug 18 19:29:17 ubuntu-cgw charon[39618]: 11[ENC] generating INFORMATIONAL_V1 request 454867132 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:27 ubuntu-cgw charon[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 1175155128 [ HASH N(DPD) ]
+Aug 18 19:29:27 ubuntu-cgw charon[39618]: 13[ENC] generating INFORMATIONAL_V1 request 2641496492 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:27 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 514825031 [ HASH N(DPD) ]
+Aug 18 19:29:27 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 3063104489 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:37 ubuntu-cgw charon[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 4139861987 [ HASH N(DPD) ]
+Aug 18 19:29:37 ubuntu-cgw charon[39618]: 16[ENC] generating INFORMATIONAL_V1 request 2472384675 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:37 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 325035517 [ HASH N(DPD) ]
+Aug 18 19:29:37 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 3114781271 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:47 ubuntu-cgw charon[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 2709980536 [ HASH N(DPD) ]
+Aug 18 19:29:47 ubuntu-cgw charon[39618]: 12[ENC] generating INFORMATIONAL_V1 request 237840249 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:47 ubuntu-cgw charon[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 593494215 [ HASH N(DPD) ]
+Aug 18 19:29:47 ubuntu-cgw charon[39618]: 06[ENC] generating INFORMATIONAL_V1 request 3012048733 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:57 ubuntu-cgw charon[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 1949352421 [ HASH N(DPD) ]
+Aug 18 19:29:57 ubuntu-cgw charon[39618]: 16[ENC] generating INFORMATIONAL_V1 request 4062804265 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:57 ubuntu-cgw charon[39618]: 07[IKE] sending DPD request
+Aug 18 19:29:57 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 1450263333 [ HASH N(DPD) ]
+Aug 18 19:29:57 ubuntu-cgw charon[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 1679907850 [ HASH N(DPD) ]
+Aug 18 19:29:57 ubuntu-cgw charon[39618]: 08[ENC] generating INFORMATIONAL_V1 request 274482722 [ HASH N(DPD_ACK) ]
+Aug 18 19:29:57 ubuntu-cgw charon[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 562958398 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 2936338126 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 09[ENC] generating INFORMATIONAL_V1 request 826443240 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 3523382156 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 1321091996 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 1090186272 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 16[ENC] generating INFORMATIONAL_V1 request 34043162 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 309831463 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 11[ENC] generating INFORMATIONAL_V1 request 454867132 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 1175155128 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 13[ENC] generating INFORMATIONAL_V1 request 2641496492 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 514825031 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 3063104489 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 4139861987 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw charon[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 2794215410 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 16[ENC] generating INFORMATIONAL_V1 request 2472384675 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 325035517 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 3114781271 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 2709980536 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 12[ENC] generating INFORMATIONAL_V1 request 237840249 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 593494215 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 06[ENC] generating INFORMATIONAL_V1 request 3012048733 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 1949352421 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 16[ENC] generating INFORMATIONAL_V1 request 4062804265 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 07[IKE] sending DPD request
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 1450263333 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 1679907850 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 08[ENC] generating INFORMATIONAL_V1 request 274482722 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw charon[39618]: 13[ENC] generating INFORMATIONAL_V1 request 1152494844 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw ipsec[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 562958398 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:07 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 3050342927 [ HASH N(DPD) ]
+Aug 18 19:30:07 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 1705849862 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:17 ubuntu-cgw charon[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 2285689374 [ HASH N(DPD) ]
+Aug 18 19:30:17 ubuntu-cgw charon[39618]: 16[ENC] generating INFORMATIONAL_V1 request 2925379683 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:17 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1641166507 [ HASH N(DPD) ]
+Aug 18 19:30:17 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 85736290 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:27 ubuntu-cgw charon[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 2424704818 [ HASH N(DPD) ]
+Aug 18 19:30:27 ubuntu-cgw charon[39618]: 06[ENC] generating INFORMATIONAL_V1 request 2342503030 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:27 ubuntu-cgw charon[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 2685036092 [ HASH N(DPD) ]
+Aug 18 19:30:27 ubuntu-cgw charon[39618]: 10[ENC] generating INFORMATIONAL_V1 request 695898508 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:37 ubuntu-cgw charon[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 579154887 [ HASH N(DPD) ]
+Aug 18 19:30:37 ubuntu-cgw charon[39618]: 11[ENC] generating INFORMATIONAL_V1 request 633464782 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:37 ubuntu-cgw charon[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 968132777 [ HASH N(DPD) ]
+Aug 18 19:30:37 ubuntu-cgw charon[39618]: 08[ENC] generating INFORMATIONAL_V1 request 2169933064 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:47 ubuntu-cgw charon[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 2769746537 [ HASH N(DPD) ]
+Aug 18 19:30:47 ubuntu-cgw charon[39618]: 06[ENC] generating INFORMATIONAL_V1 request 1622785828 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:47 ubuntu-cgw charon[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 1686681859 [ HASH N(DPD) ]
+Aug 18 19:30:47 ubuntu-cgw charon[39618]: 10[ENC] generating INFORMATIONAL_V1 request 426228534 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:57 ubuntu-cgw charon[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 2223611202 [ HASH N(DPD) ]
+Aug 18 19:30:57 ubuntu-cgw charon[39618]: 11[ENC] generating INFORMATIONAL_V1 request 2147015339 [ HASH N(DPD_ACK) ]
+Aug 18 19:30:57 ubuntu-cgw charon[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 2296990813 [ HASH N(DPD) ]
+Aug 18 19:30:57 ubuntu-cgw charon[39618]: 08[ENC] generating INFORMATIONAL_V1 request 2621341352 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw charon[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 3145935213 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw charon[39618]: 06[ENC] generating INFORMATIONAL_V1 request 769195382 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 2794215410 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 13[ENC] generating INFORMATIONAL_V1 request 1152494844 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 3050342927 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 1705849862 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 2285689374 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 16[ENC] generating INFORMATIONAL_V1 request 2925379683 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1641166507 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 85736290 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 2424704818 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 06[ENC] generating INFORMATIONAL_V1 request 2342503030 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 2685036092 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 10[ENC] generating INFORMATIONAL_V1 request 695898508 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 579154887 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 11[ENC] generating INFORMATIONAL_V1 request 633464782 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw charon[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 442420528 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 968132777 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 08[ENC] generating INFORMATIONAL_V1 request 2169933064 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 2769746537 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 06[ENC] generating INFORMATIONAL_V1 request 1622785828 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 1686681859 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 10[ENC] generating INFORMATIONAL_V1 request 426228534 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 2223611202 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 11[ENC] generating INFORMATIONAL_V1 request 2147015339 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 2296990813 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 08[ENC] generating INFORMATIONAL_V1 request 2621341352 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 3145935213 [ HASH N(DPD) ]
+Aug 18 19:31:07 ubuntu-cgw ipsec[39618]: 06[ENC] generating INFORMATIONAL_V1 request 769195382 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:07 ubuntu-cgw charon[39618]: 10[ENC] generating INFORMATIONAL_V1 request 1455238209 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:17 ubuntu-cgw charon[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 3277540267 [ HASH N(DPD) ]
+Aug 18 19:31:17 ubuntu-cgw charon[39618]: 16[ENC] generating INFORMATIONAL_V1 request 2405632650 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:17 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 768570190 [ HASH N(DPD) ]
+Aug 18 19:31:17 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 3947424339 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:27 ubuntu-cgw charon[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 758979434 [ HASH N(DPD) ]
+Aug 18 19:31:27 ubuntu-cgw charon[39618]: 13[ENC] generating INFORMATIONAL_V1 request 2455772641 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:27 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 2398063045 [ HASH N(DPD) ]
+Aug 18 19:31:27 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 1753480813 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:37 ubuntu-cgw charon[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 1947139715 [ HASH N(DPD) ]
+Aug 18 19:31:37 ubuntu-cgw charon[39618]: 16[ENC] generating INFORMATIONAL_V1 request 540616380 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:37 ubuntu-cgw charon[39618]: 07[IKE] sending DPD request
+Aug 18 19:31:37 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 4203842262 [ HASH N(DPD) ]
+Aug 18 19:31:37 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 762159135 [ HASH N(DPD) ]
+Aug 18 19:31:37 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 260258271 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:37 ubuntu-cgw charon[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 1206054805 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:47 ubuntu-cgw charon[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 4195164566 [ HASH N(DPD) ]
+Aug 18 19:31:47 ubuntu-cgw charon[39618]: 06[ENC] generating INFORMATIONAL_V1 request 3341170794 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:47 ubuntu-cgw charon[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 3443285178 [ HASH N(DPD) ]
+Aug 18 19:31:47 ubuntu-cgw charon[39618]: 04[ENC] generating INFORMATIONAL_V1 request 831272200 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:57 ubuntu-cgw charon[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 25792190 [ HASH N(DPD) ]
+Aug 18 19:31:57 ubuntu-cgw charon[39618]: 11[ENC] generating INFORMATIONAL_V1 request 1899579509 [ HASH N(DPD_ACK) ]
+Aug 18 19:31:57 ubuntu-cgw charon[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 2086363607 [ HASH N(DPD) ]
+Aug 18 19:31:57 ubuntu-cgw charon[39618]: 08[ENC] generating INFORMATIONAL_V1 request 2007371063 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 3030457696 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 951703480 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw charon[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 2728053101 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 442420528 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 10[ENC] generating INFORMATIONAL_V1 request 1455238209 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 3277540267 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 16[ENC] generating INFORMATIONAL_V1 request 2405632650 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 768570190 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 3947424339 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 758979434 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 13[ENC] generating INFORMATIONAL_V1 request 2455772641 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 2398063045 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 1753480813 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 1947139715 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 16[ENC] generating INFORMATIONAL_V1 request 540616380 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 07[IKE] sending DPD request
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 4203842262 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw charon[39618]: 10[ENC] generating INFORMATIONAL_V1 request 3910876576 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 762159135 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 260258271 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 1206054805 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 4195164566 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 06[ENC] generating INFORMATIONAL_V1 request 3341170794 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 3443285178 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 04[ENC] generating INFORMATIONAL_V1 request 831272200 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 25792190 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 11[ENC] generating INFORMATIONAL_V1 request 1899579509 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 2086363607 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 08[ENC] generating INFORMATIONAL_V1 request 2007371063 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 3030457696 [ HASH N(DPD) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 951703480 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:07 ubuntu-cgw ipsec[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 2728053101 [ HASH N(DPD) ]
+Aug 18 19:32:17 ubuntu-cgw charon[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 2295405838 [ HASH N(DPD) ]
+Aug 18 19:32:17 ubuntu-cgw charon[39618]: 04[ENC] generating INFORMATIONAL_V1 request 3704815209 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:17 ubuntu-cgw charon[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 1399503927 [ HASH N(DPD) ]
+Aug 18 19:32:17 ubuntu-cgw charon[39618]: 10[ENC] generating INFORMATIONAL_V1 request 2635651235 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:27 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 3703252754 [ HASH N(DPD) ]
+Aug 18 19:32:27 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 2026566391 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:27 ubuntu-cgw charon[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 1703437240 [ HASH N(DPD) ]
+Aug 18 19:32:27 ubuntu-cgw charon[39618]: 10[ENC] generating INFORMATIONAL_V1 request 1073540462 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:37 ubuntu-cgw charon[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 619922423 [ HASH N(DPD) ]
+Aug 18 19:32:37 ubuntu-cgw charon[39618]: 08[ENC] generating INFORMATIONAL_V1 request 4005923755 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:37 ubuntu-cgw charon[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 3651571606 [ HASH N(DPD) ]
+Aug 18 19:32:37 ubuntu-cgw charon[39618]: 12[ENC] generating INFORMATIONAL_V1 request 2287775392 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:47 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 1263907829 [ HASH N(DPD) ]
+Aug 18 19:32:47 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 3869845742 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:47 ubuntu-cgw charon[39618]: 02[ENC] parsed INFORMATIONAL_V1 request 1513399490 [ HASH N(DPD) ]
+Aug 18 19:32:47 ubuntu-cgw charon[39618]: 02[ENC] generating INFORMATIONAL_V1 request 1672904138 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:57 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1698448916 [ HASH N(DPD) ]
+Aug 18 19:32:57 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 1784328277 [ HASH N(DPD_ACK) ]
+Aug 18 19:32:57 ubuntu-cgw charon[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 4139292866 [ HASH N(DPD) ]
+Aug 18 19:32:57 ubuntu-cgw charon[39618]: 12[ENC] generating INFORMATIONAL_V1 request 1202272656 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:07 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 2407799880 [ HASH N(DPD) ]
+Aug 18 19:33:07 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 1157347826 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:07 ubuntu-cgw charon[39618]: 02[ENC] parsed INFORMATIONAL_V1 request 3279884117 [ HASH N(DPD) ]
+Aug 18 19:33:07 ubuntu-cgw charon[39618]: 02[ENC] generating INFORMATIONAL_V1 request 320807960 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1649695994 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 10[ENC] generating INFORMATIONAL_V1 request 3910876576 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 2295405838 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 04[ENC] generating INFORMATIONAL_V1 request 3704815209 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 1399503927 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 10[ENC] generating INFORMATIONAL_V1 request 2635651235 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 3703252754 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 2026566391 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 1703437240 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 10[ENC] generating INFORMATIONAL_V1 request 1073540462 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 619922423 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 08[ENC] generating INFORMATIONAL_V1 request 4005923755 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 3651571606 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 12[ENC] generating INFORMATIONAL_V1 request 2287775392 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 4141521036 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 1263907829 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 3869845742 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 02[ENC] parsed INFORMATIONAL_V1 request 1513399490 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 02[ENC] generating INFORMATIONAL_V1 request 1672904138 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1698448916 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 1784328277 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 4139292866 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 12[ENC] generating INFORMATIONAL_V1 request 1202272656 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 2407799880 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 1157347826 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 02[ENC] parsed INFORMATIONAL_V1 request 3279884117 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 02[ENC] generating INFORMATIONAL_V1 request 320807960 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:17 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1649695994 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw charon[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 1565503881 [ HASH N(DPD) ]
+Aug 18 19:33:17 ubuntu-cgw charon[39618]: 08[ENC] generating INFORMATIONAL_V1 request 1369691753 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:27 ubuntu-cgw charon[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 930894374 [ HASH N(DPD) ]
+Aug 18 19:33:27 ubuntu-cgw charon[39618]: 06[ENC] generating INFORMATIONAL_V1 request 3641385195 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:27 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 3681396269 [ HASH N(DPD) ]
+Aug 18 19:33:27 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 2014782042 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:37 ubuntu-cgw charon[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 691718700 [ HASH N(DPD) ]
+Aug 18 19:33:37 ubuntu-cgw charon[39618]: 11[ENC] generating INFORMATIONAL_V1 request 3993447388 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:37 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 3451575974 [ HASH N(DPD) ]
+Aug 18 19:33:37 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 704585157 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:47 ubuntu-cgw charon[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 237853977 [ HASH N(DPD) ]
+Aug 18 19:33:47 ubuntu-cgw charon[39618]: 13[ENC] generating INFORMATIONAL_V1 request 1710179409 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:47 ubuntu-cgw charon[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 2981928580 [ HASH N(DPD) ]
+Aug 18 19:33:47 ubuntu-cgw charon[39618]: 06[ENC] generating INFORMATIONAL_V1 request 1161699486 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:57 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1996614680 [ HASH N(DPD) ]
+Aug 18 19:33:57 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 3975528660 [ HASH N(DPD_ACK) ]
+Aug 18 19:33:57 ubuntu-cgw charon[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 1819644190 [ HASH N(DPD) ]
+Aug 18 19:33:57 ubuntu-cgw charon[39618]: 09[ENC] generating INFORMATIONAL_V1 request 2613317149 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:07 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1548077605 [ HASH N(DPD) ]
+Aug 18 19:34:07 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 1331618239 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:07 ubuntu-cgw charon[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 2892560973 [ HASH N(DPD) ]
+Aug 18 19:34:07 ubuntu-cgw charon[39618]: 09[ENC] generating INFORMATIONAL_V1 request 1272742047 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 231760097 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 4028243958 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw charon[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 1081894048 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 4141521036 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 1565503881 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 08[ENC] generating INFORMATIONAL_V1 request 1369691753 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 930894374 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 06[ENC] generating INFORMATIONAL_V1 request 3641385195 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 3681396269 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 2014782042 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 691718700 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 11[ENC] generating INFORMATIONAL_V1 request 3993447388 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 3451575974 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 704585157 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 237853977 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 13[ENC] generating INFORMATIONAL_V1 request 1710179409 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw charon[39618]: 04[ENC] generating INFORMATIONAL_V1 request 354689894 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 2981928580 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 06[ENC] generating INFORMATIONAL_V1 request 1161699486 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1996614680 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 3975528660 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 1819644190 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 09[ENC] generating INFORMATIONAL_V1 request 2613317149 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1548077605 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 1331618239 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 2892560973 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 09[ENC] generating INFORMATIONAL_V1 request 1272742047 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 231760097 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 4028243958 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 1081894048 [ HASH N(DPD) ]
+Aug 18 19:34:17 ubuntu-cgw ipsec[39618]: 04[ENC] generating INFORMATIONAL_V1 request 354689894 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:27 ubuntu-cgw charon[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 1605909496 [ HASH N(DPD) ]
+Aug 18 19:34:27 ubuntu-cgw charon[39618]: 11[ENC] generating INFORMATIONAL_V1 request 2223920287 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:27 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 2276371667 [ HASH N(DPD) ]
+Aug 18 19:34:27 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 4108249629 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:37 ubuntu-cgw charon[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 418616942 [ HASH N(DPD) ]
+Aug 18 19:34:37 ubuntu-cgw charon[39618]: 06[ENC] generating INFORMATIONAL_V1 request 3114267335 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:37 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 1166170839 [ HASH N(DPD) ]
+Aug 18 19:34:37 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 3493115624 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:47 ubuntu-cgw charon[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 1639124104 [ HASH N(DPD) ]
+Aug 18 19:34:47 ubuntu-cgw charon[39618]: 16[ENC] generating INFORMATIONAL_V1 request 4213350696 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:47 ubuntu-cgw charon[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 2492112235 [ HASH N(DPD) ]
+Aug 18 19:34:47 ubuntu-cgw charon[39618]: 11[ENC] generating INFORMATIONAL_V1 request 3034277606 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:57 ubuntu-cgw charon[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 3404993012 [ HASH N(DPD) ]
+Aug 18 19:34:57 ubuntu-cgw charon[39618]: 13[ENC] generating INFORMATIONAL_V1 request 4239435533 [ HASH N(DPD_ACK) ]
+Aug 18 19:34:57 ubuntu-cgw charon[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 1478677379 [ HASH N(DPD) ]
+Aug 18 19:34:57 ubuntu-cgw charon[39618]: 06[ENC] generating INFORMATIONAL_V1 request 2852401805 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:02 ubuntu-cgw charon[39618]: 10[CFG] received stroke: terminate 'Tunnel1'
+Aug 18 19:35:02 ubuntu-cgw charon[39618]: 16[IKE] closing CHILD_SA Tunnel1{1} with SPIs c722fa44_i (0 bytes) c5170a6b_o (840 bytes) and TS 0.0.0.0/0 === 0.0.0.0/0
+Aug 18 19:35:02 ubuntu-cgw charon[39618]: 16[IKE] closing CHILD_SA Tunnel1{1} with SPIs c722fa44_i (0 bytes) c5170a6b_o (840 bytes) and TS 0.0.0.0/0 === 0.0.0.0/0
+Aug 18 19:35:02 ubuntu-cgw charon[39618]: 16[IKE] sending DELETE for ESP CHILD_SA with SPI c722fa44
+Aug 18 19:35:02 ubuntu-cgw charon[39618]: 16[IKE] deleting IKE_SA Tunnel1[1] between 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+Aug 18 19:35:02 ubuntu-cgw charon[39618]: 16[IKE] deleting IKE_SA Tunnel1[1] between 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+Aug 18 19:35:02 ubuntu-cgw charon[39618]: 16[IKE] sending DELETE for IKE_SA Tunnel1[1]
+Aug 18 19:35:07 ubuntu-cgw charon[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 801808348 [ HASH N(DPD) ]
+Aug 18 19:35:07 ubuntu-cgw charon[39618]: 13[ENC] generating INFORMATIONAL_V1 request 2695280799 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:17 ubuntu-cgw charon[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 3707798826 [ HASH N(DPD) ]
+Aug 18 19:35:17 ubuntu-cgw charon[39618]: 04[ENC] generating INFORMATIONAL_V1 request 3335322823 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 1605909496 [ HASH N(DPD) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 11[ENC] generating INFORMATIONAL_V1 request 2223920287 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 2276371667 [ HASH N(DPD) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 4108249629 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 418616942 [ HASH N(DPD) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 06[ENC] generating INFORMATIONAL_V1 request 3114267335 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 1166170839 [ HASH N(DPD) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 3493115624 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 1639124104 [ HASH N(DPD) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 16[ENC] generating INFORMATIONAL_V1 request 4213350696 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 2492112235 [ HASH N(DPD) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 11[ENC] generating INFORMATIONAL_V1 request 3034277606 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:27 ubuntu-cgw charon[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 4138637400 [ HASH N(DPD) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 3404993012 [ HASH N(DPD) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 13[ENC] generating INFORMATIONAL_V1 request 4239435533 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 1478677379 [ HASH N(DPD) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 06[ENC] generating INFORMATIONAL_V1 request 2852401805 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 10[CFG] received stroke: terminate 'Tunnel1'
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 16[IKE] closing CHILD_SA Tunnel1{1} with SPIs c722fa44_i (0 bytes) c5170a6b_o (840 bytes) and TS 0.0.0.0/0 === 0.0.0.0/0
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 16[IKE] sending DELETE for ESP CHILD_SA with SPI c722fa44
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 16[IKE] deleting IKE_SA Tunnel1[1] between 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 16[IKE] sending DELETE for IKE_SA Tunnel1[1]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 801808348 [ HASH N(DPD) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 13[ENC] generating INFORMATIONAL_V1 request 2695280799 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 3707798826 [ HASH N(DPD) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 04[ENC] generating INFORMATIONAL_V1 request 3335322823 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 4138637400 [ HASH N(DPD) ]
+Aug 18 19:35:27 ubuntu-cgw charon[39618]: 16[ENC] generating INFORMATIONAL_V1 request 4156447497 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:27 ubuntu-cgw ipsec[39618]: 16[ENC] generating INFORMATIONAL_V1 request 4156447497 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:37 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1001648635 [ HASH N(DPD) ]
+Aug 18 19:35:37 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 1716075804 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:47 ubuntu-cgw charon[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 3018388386 [ HASH N(DPD) ]
+Aug 18 19:35:47 ubuntu-cgw charon[39618]: 13[ENC] generating INFORMATIONAL_V1 request 2328874316 [ HASH N(DPD_ACK) ]
+Aug 18 19:35:57 ubuntu-cgw charon[39618]: 02[ENC] parsed INFORMATIONAL_V1 request 729946877 [ HASH N(DPD) ]
+Aug 18 19:35:57 ubuntu-cgw charon[39618]: 02[ENC] generating INFORMATIONAL_V1 request 2514751917 [ HASH N(DPD_ACK) ]
+Aug 18 19:36:07 ubuntu-cgw charon[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 3171744678 [ HASH N(DPD) ]
+Aug 18 19:36:07 ubuntu-cgw charon[39618]: 16[ENC] generating INFORMATIONAL_V1 request 2738197557 [ HASH N(DPD_ACK) ]
+Aug 18 19:36:17 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 3024064810 [ HASH N(DPD) ]
+Aug 18 19:36:17 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 3276969671 [ HASH N(DPD_ACK) ]
+Aug 18 19:36:27 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 3562465460 [ HASH N(DPD) ]
+Aug 18 19:36:27 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 3400861843 [ HASH N(DPD_ACK) ]
+Aug 18 19:36:37 ubuntu-cgw charon[39618]: 02[ENC] parsed INFORMATIONAL_V1 request 1756087736 [ HASH N(DPD) ]
+Aug 18 19:36:37 ubuntu-cgw charon[39618]: 02[ENC] generating INFORMATIONAL_V1 request 487697887 [ HASH N(DPD_ACK) ]
+Aug 18 19:36:47 ubuntu-cgw charon[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 4253830961 [ HASH N(DPD) ]
+Aug 18 19:36:47 ubuntu-cgw charon[39618]: 16[ENC] generating INFORMATIONAL_V1 request 1525293878 [ HASH N(DPD_ACK) ]
+Aug 18 19:36:57 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1694390667 [ HASH N(DPD) ]
+Aug 18 19:36:57 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 213927111 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:07 ubuntu-cgw charon[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 1234817448 [ HASH N(DPD) ]
+Aug 18 19:37:07 ubuntu-cgw charon[39618]: 08[ENC] generating INFORMATIONAL_V1 request 3862739323 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:17 ubuntu-cgw charon[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 123048903 [ HASH N(DPD) ]
+Aug 18 19:37:17 ubuntu-cgw charon[39618]: 06[ENC] generating INFORMATIONAL_V1 request 3062027506 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:27 ubuntu-cgw charon[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 4198652684 [ HASH N(DPD) ]
+Aug 18 19:37:27 ubuntu-cgw charon[39618]: 11[ENC] generating INFORMATIONAL_V1 request 2986326221 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1001648635 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 1716075804 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 3018388386 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 13[ENC] generating INFORMATIONAL_V1 request 2328874316 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 02[ENC] parsed INFORMATIONAL_V1 request 729946877 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 02[ENC] generating INFORMATIONAL_V1 request 2514751917 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 3171744678 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 16[ENC] generating INFORMATIONAL_V1 request 2738197557 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 3024064810 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 3276969671 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 3562465460 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 3400861843 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw charon[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 319284320 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 02[ENC] parsed INFORMATIONAL_V1 request 1756087736 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 02[ENC] generating INFORMATIONAL_V1 request 487697887 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 4253830961 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 16[ENC] generating INFORMATIONAL_V1 request 1525293878 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1694390667 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 213927111 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 1234817448 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 08[ENC] generating INFORMATIONAL_V1 request 3862739323 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 123048903 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 06[ENC] generating INFORMATIONAL_V1 request 3062027506 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 4198652684 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 11[ENC] generating INFORMATIONAL_V1 request 2986326221 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 319284320 [ HASH N(DPD) ]
+Aug 18 19:37:37 ubuntu-cgw charon[39618]: 12[ENC] generating INFORMATIONAL_V1 request 3926298093 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:37 ubuntu-cgw ipsec[39618]: 12[ENC] generating INFORMATIONAL_V1 request 3926298093 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:47 ubuntu-cgw charon[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 1304495012 [ HASH N(DPD) ]
+Aug 18 19:37:47 ubuntu-cgw charon[39618]: 09[ENC] generating INFORMATIONAL_V1 request 2633426076 [ HASH N(DPD_ACK) ]
+Aug 18 19:37:57 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 2385468643 [ HASH N(DPD) ]
+Aug 18 19:37:57 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 544022414 [ HASH N(DPD_ACK) ]
+Aug 18 19:38:07 ubuntu-cgw charon[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 1166707757 [ HASH N(DPD) ]
+Aug 18 19:38:07 ubuntu-cgw charon[39618]: 04[ENC] generating INFORMATIONAL_V1 request 2088060624 [ HASH N(DPD_ACK) ]
+Aug 18 19:38:17 ubuntu-cgw charon[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 709694910 [ HASH N(DPD) ]
+Aug 18 19:38:17 ubuntu-cgw charon[39618]: 16[ENC] generating INFORMATIONAL_V1 request 1601113100 [ HASH N(DPD_ACK) ]
+Aug 18 19:38:27 ubuntu-cgw charon[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 3581969300 [ HASH N(DPD) ]
+Aug 18 19:38:27 ubuntu-cgw charon[39618]: 12[ENC] generating INFORMATIONAL_V1 request 3859707486 [ HASH N(DPD_ACK) ]
+Aug 18 19:38:37 ubuntu-cgw charon[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 3656738877 [ HASH N(DPD) ]
+Aug 18 19:38:37 ubuntu-cgw charon[39618]: 08[ENC] generating INFORMATIONAL_V1 request 3898733138 [ HASH N(DPD_ACK) ]
+Aug 18 19:38:47 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 2323210521 [ HASH N(DPD) ]
+Aug 18 19:38:47 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 3867114911 [ HASH N(DPD_ACK) ]
+Aug 18 19:38:57 ubuntu-cgw charon[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 1744724939 [ HASH N(DPD) ]
+Aug 18 19:38:57 ubuntu-cgw charon[39618]: 12[ENC] generating INFORMATIONAL_V1 request 2247797324 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:07 ubuntu-cgw charon[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 2499822874 [ HASH N(DPD) ]
+Aug 18 19:39:07 ubuntu-cgw charon[39618]: 14[ENC] generating INFORMATIONAL_V1 request 1984137064 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:17 ubuntu-cgw charon[39618]: 02[ENC] parsed INFORMATIONAL_V1 request 1772580286 [ HASH N(DPD) ]
+Aug 18 19:39:17 ubuntu-cgw charon[39618]: 02[ENC] generating INFORMATIONAL_V1 request 586580656 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:27 ubuntu-cgw charon[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 1023381163 [ HASH N(DPD) ]
+Aug 18 19:39:27 ubuntu-cgw charon[39618]: 16[ENC] generating INFORMATIONAL_V1 request 926314662 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:37 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1968107530 [ HASH N(DPD) ]
+Aug 18 19:39:37 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 1982322674 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw charon[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 3361113533 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 09[ENC] parsed INFORMATIONAL_V1 request 1304495012 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 09[ENC] generating INFORMATIONAL_V1 request 2633426076 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 2385468643 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 544022414 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 1166707757 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 04[ENC] generating INFORMATIONAL_V1 request 2088060624 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 709694910 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 16[ENC] generating INFORMATIONAL_V1 request 1601113100 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 3581969300 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 12[ENC] generating INFORMATIONAL_V1 request 3859707486 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 3656738877 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 08[ENC] generating INFORMATIONAL_V1 request 3898733138 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw charon[39618]: 08[ENC] generating INFORMATIONAL_V1 request 3031821086 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 2323210521 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 3867114911 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 1744724939 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 12[ENC] generating INFORMATIONAL_V1 request 2247797324 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 14[ENC] parsed INFORMATIONAL_V1 request 2499822874 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 14[ENC] generating INFORMATIONAL_V1 request 1984137064 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 02[ENC] parsed INFORMATIONAL_V1 request 1772580286 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 02[ENC] generating INFORMATIONAL_V1 request 586580656 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 16[ENC] parsed INFORMATIONAL_V1 request 1023381163 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 16[ENC] generating INFORMATIONAL_V1 request 926314662 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 1968107530 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 07[ENC] generating INFORMATIONAL_V1 request 1982322674 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 3361113533 [ HASH N(DPD) ]
+Aug 18 19:39:47 ubuntu-cgw ipsec[39618]: 08[ENC] generating INFORMATIONAL_V1 request 3031821086 [ HASH N(DPD_ACK) ]
+Aug 18 19:39:57 ubuntu-cgw charon[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 1101587667 [ HASH N(DPD) ]
+Aug 18 19:39:57 ubuntu-cgw charon[39618]: 06[ENC] generating INFORMATIONAL_V1 request 1530987965 [ HASH N(DPD_ACK) ]
+Aug 18 19:40:07 ubuntu-cgw charon[39618]: 02[ENC] parsed INFORMATIONAL_V1 request 1070499982 [ HASH N(DPD) ]
+Aug 18 19:40:07 ubuntu-cgw charon[39618]: 02[ENC] generating INFORMATIONAL_V1 request 592256346 [ HASH N(DPD_ACK) ]
+Aug 18 19:40:17 ubuntu-cgw charon[39618]: 10[ENC] parsed INFORMATIONAL_V1 request 4094293479 [ HASH N(DPD) ]
+Aug 18 19:40:17 ubuntu-cgw charon[39618]: 10[ENC] generating INFORMATIONAL_V1 request 2766316785 [ HASH N(DPD_ACK) ]
+Aug 18 19:40:27 ubuntu-cgw charon[39618]: 07[ENC] parsed INFORMATIONAL_V1 request 3321898086 [ HASH N(DPD) ]
+Aug 18 19:40:27 ubuntu-cgw charon[39618]: 07[ENC] generating INFORMATIONAL_V1 request 2770193171 [ HASH N(DPD_ACK) ]
+Aug 18 19:40:37 ubuntu-cgw charon[39618]: 13[ENC] parsed INFORMATIONAL_V1 request 2658701406 [ HASH N(DPD) ]
+Aug 18 19:40:37 ubuntu-cgw charon[39618]: 13[ENC] generating INFORMATIONAL_V1 request 3093358341 [ HASH N(DPD_ACK) ]
+Aug 18 19:40:47 ubuntu-cgw charon[39618]: 06[ENC] parsed INFORMATIONAL_V1 request 1466213151 [ HASH N(DPD) ]
+Aug 18 19:40:47 ubuntu-cgw charon[39618]: 06[ENC] generating INFORMATIONAL_V1 request 3061247423 [ HASH N(DPD_ACK) ]
+Aug 18 19:40:57 ubuntu-cgw charon[39618]: 11[ENC] parsed INFORMATIONAL_V1 request 1387781601 [ HASH N(DPD) ]
+Aug 18 19:40:57 ubuntu-cgw charon[39618]: 11[ENC] generating INFORMATIONAL_V1 request 2197019911 [ HASH N(DPD_ACK) ]
+Aug 18 19:41:07 ubuntu-cgw charon[39618]: 12[ENC] parsed INFORMATIONAL_V1 request 244352836 [ HASH N(DPD) ]
+Aug 18 19:41:07 ubuntu-cgw charon[39618]: 12[ENC] generating INFORMATIONAL_V1 request 714377184 [ HASH N(DPD_ACK) ]
+Aug 18 19:41:17 ubuntu-cgw charon[39618]: 08[ENC] parsed INFORMATIONAL_V1 request 1594525097 [ HASH N(DPD) ]
+Aug 18 19:41:17 ubuntu-cgw charon[39618]: 08[ENC] generating INFORMATIONAL_V1 request 3310494004 [ HASH N(DPD_ACK) ]
+Aug 18 19:41:27 ubuntu-cgw charon[39618]: 04[ENC] parsed INFORMATIONAL_V1 request 975214319 [ HASH N(DPD) ]
+Aug 18 19:41:27 ubuntu-cgw charon[39618]: 04[ENC] generating INFORMATIONAL_V1 request 312129261 [ HASH N(DPD_ACK) ]
