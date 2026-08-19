@@ -1,0 +1,73 @@
+============================================================
+AWS Hybrid Connectivity Dissertation
+Sprint 7 - FINAL EVIDENCE SNAPSHOT
+Automated VPN Failover and Failback
+============================================================
+Wed Aug 19 08:11:16 PM UTC 2026
+
+--- Host ---
+ubuntu-cgw
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.200.128/24 fe80::20c:29ff:fe54:e474/64 
+ip_vti0@NONE     DOWN           
+Tunnel1@NONE     UNKNOWN        169.254.94.170 peer 169.254.94.169/30 fe80::5efe:c0a8:c880/64 
+Tunnel2@NONE     UNKNOWN        169.254.210.230 peer 169.254.210.229/30 fe80::5efe:c0a8:c880/64 
+
+--- strongSwan Service ---
+active
+
+--- Dual Tunnel State ---
+     Tunnel2[15]: ESTABLISHED 2 hours ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+     Tunnel2{68}:  INSTALLED, TUNNEL, reqid 2, ESP in UDP SPIs: c45b9a97_i cb6f0523_o
+     Tunnel1[14]: ESTABLISHED 6 hours ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+     Tunnel1{67}:  INSTALLED, TUNNEL, reqid 1, ESP in UDP SPIs: c75f8f61_i c1718cd8_o
+
+--- Resilient Routes ---
+10.10.0.0/16 dev Tunnel1 scope link metric 100 
+10.10.0.0/16 dev Tunnel2 scope link metric 200 
+
+--- Preferred Path ---
+10.10.2.188 from 192.168.200.128 dev Tunnel1 uid 1000 
+    cache 
+
+--- Automated Failover Configuration ---
+8:conn Tunnel1
+34:    mark=100
+35:    leftupdown="/etc/ipsec.d/aws-updown.sh -ln Tunnel1 -ll 169.254.94.170/30 -lr 169.254.94.169/30 -m 100 -r 10.10.0.0/16"
+37:conn Tunnel2
+64:    mark=200
+65:    leftupdown="/etc/ipsec.d/aws-updown.sh -ln Tunnel2 -ll 169.254.210.230/30 -lr 169.254.210.229/30 -m 200 -r 10.10.0.0/16"
+
+--- aws-updown Script ---
+-rwxr--r-- 1 root root 2157 Aug 18 19:24 /etc/ipsec.d/aws-updown.sh
+PASS - script syntax valid
+
+--- Connectivity Validation ---
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+64 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=5.11 ms
+64 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=3.58 ms
+64 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=3.84 ms
+64 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=5.02 ms
+64 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=4.04 ms
+64 bytes from 10.10.2.188: icmp_seq=6 ttl=127 time=3.06 ms
+64 bytes from 10.10.2.188: icmp_seq=7 ttl=127 time=3.66 ms
+64 bytes from 10.10.2.188: icmp_seq=8 ttl=127 time=3.97 ms
+64 bytes from 10.10.2.188: icmp_seq=9 ttl=127 time=3.82 ms
+64 bytes from 10.10.2.188: icmp_seq=10 ttl=127 time=4.39 ms
+
+--- 10.10.2.188 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9015ms
+rtt min/avg/max/mdev = 3.060/4.047/5.109/0.602 ms
+
+============================================================
+SPRINT 7 RESULT
+============================================================
+Dual AWS VPN tunnels          : VERIFIED
+Primary route via Tunnel1     : VERIFIED
+Secondary route via Tunnel2   : VERIFIED
+Automatic route withdrawal    : VERIFIED
+Automatic failover            : VERIFIED
+Automatic failback            : VERIFIED
+Repeated tests                : 5
+Result                        : PASS
+============================================================
