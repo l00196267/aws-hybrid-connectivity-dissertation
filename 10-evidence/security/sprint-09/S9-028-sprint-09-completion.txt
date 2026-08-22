@@ -1,0 +1,112 @@
+﻿============================================================
+AWS Hybrid Connectivity Dissertation - Sprint 9 COMPLETE
+Network Security, MTU and Traffic-Path Validation
+============================================================
+
+1. AWS Network Security Baseline
+--------------------------------
+EC2 ENI:
+eni-0bec7fdae4a49e440
+
+Private EC2:
+10.10.2.188
+
+Security Group:
+hybrid-vpn-dissertation-lab-baseline-sg
+
+Inbound:
+- TCP/22 from 192.168.200.0/24
+- ICMP from 192.168.200.0/24
+
+Private subnet NACL:
+- Default allow rules observed.
+
+AWS route:
+192.168.200.0/24 -> Virtual Private Gateway
+
+2. MTU Validation
+-----------------
+VTI MTU:
+1419 bytes
+
+Observed:
+- Payloads within effective MTU succeeded.
+- Packet above the MTU boundary failed locally with:
+  message too long, mtu=1419
+
+This validated the tunnel MTU constraint.
+
+3. TCP Source Address Finding
+-----------------------------
+TCP/22 without an explicitly bound source:
+169.254.94.170 -> 10.10.2.188
+Result:
+TIMEOUT
+
+TCP/22 explicitly sourced from:
+192.168.200.128 -> 10.10.2.188
+Result:
+SUCCESS
+
+Packet capture confirmed:
+SYN ->
+SYN-ACK <-
+ACK ->
+
+The private EC2 also returned:
+SSH-2.0-OpenSSH_9.9
+
+4. AWS VPC Flow Log Correlation
+-------------------------------
+Flow Log:
+fl-08c6115b24ad6a821
+
+Resource:
+eni-0bec7fdae4a49e440
+
+Status:
+ACTIVE
+
+Delivery:
+SUCCESS
+
+VTI source test:
+169.254.94.170 -> 10.10.2.188:22
+AWS action:
+REJECT
+
+Simulated on-premises source:
+192.168.200.128 -> 10.10.2.188:22
+AWS action:
+ACCEPT
+
+Return traffic:
+10.10.2.188 -> 192.168.200.128
+AWS action:
+ACCEPT
+
+5. Key Finding
+--------------
+The VPN tunnel and routing path were operational during both tests.
+
+The TCP failure was caused by source-address selection on the Linux
+customer gateway interacting with AWS security policy.
+
+Traffic using the VTI link-local source address was rejected, while
+traffic using the authorised simulated on-premises source address was
+accepted.
+
+This demonstrates that hybrid VPN validation requires analysis across:
+- IPsec tunnel state
+- Linux routing
+- Source-address selection
+- MTU
+- AWS Security Groups
+- NACLs
+- VPC routing
+- Packet capture
+- AWS VPC Flow Logs
+
+Sprint 9 status:
+COMPLETE
+============================================================
