@@ -1,0 +1,39 @@
+============================================================
+AWS Hybrid Connectivity Dissertation - Sprint 8
+VPN Observability Validation
+============================================================
+
+Date: 2026-08-19 21:10:19
+Region: eu-west-1
+VPN Connection: [REDACTED-AWS-VPN-ID]
+
+CloudWatch Log Group:
+/aws/vendedlogs/vpn/[REDACTED-AWS-VPN-ID]
+
+------------------------------------------------------------
+VPN TUNNEL STATE
+------------------------------------------------------------
+
+------------------------------------------------------------
+CLOUDWATCH LOGGING CONFIGURATION
+------------------------------------------------------------
+
+------------------------------------------------------------
+CLOUDWATCH LOG STREAMS
+------------------------------------------------------------
+
+============================================================
+RESULT
+============================================================
+Tunnel 1: UP
+Tunnel 2: UP
+CloudWatch VPN logging: ENABLED for Tunnel 1
+Log format: JSON
+IKE Phase 1 logging: VERIFIED
+IPsec Phase 2 logging: VERIFIED
+NAT-T detection: VERIFIED
+DPD monitoring: VERIFIED
+DPD acknowledgement: VERIFIED
+
+RESULT: PASS
+============================================================

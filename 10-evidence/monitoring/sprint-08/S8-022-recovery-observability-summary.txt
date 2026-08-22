@@ -1,0 +1,82 @@
+============================================================
+AWS Hybrid Connectivity Dissertation - Sprint 8
+Tunnel 1 Recovery Observability Summary
+============================================================
+
+Generated:
+2026-08-22 20:53:59 +01:00
+
+VPN Connection:
+[REDACTED-AWS-VPN-ID]
+
+Region:
+eu-west-1
+
+Tunnel 1 Outside IP:
+[AWS-TUNNEL-1-PUBLIC-IP]
+
+CloudWatch Log Group:
+/aws/vendedlogs/vpn/[REDACTED-AWS-VPN-ID]
+
+------------------------------------------------------------
+CLOUDWATCH RECOVERY OBSERVATIONS
+------------------------------------------------------------
+
+Total JSON events:
+200
+
+Events reporting IKE Phase 1 established:
+200
+
+Events reporting IKE Phase 2 established:
+200
+
+DPD request events:
+57
+
+DPD acknowledgement events:
+29
+
+Events with NAT-T detected:
+200
+
+First parsed event:
+2026-08-22 18:50:12.499Z
+
+Last parsed event:
+2026-08-22 18:59:04.537Z
+
+------------------------------------------------------------
+CORRELATED RECOVERY RESULT
+------------------------------------------------------------
+
+AWS control plane:
+Both VPN tunnels reported UP.
+
+CloudWatch:
+Tunnel 1 produced continuous IKE/DPD telemetry after recovery.
+IKE Phase 1 and Phase 2 were reported as established.
+DPD request/acknowledgement exchanges demonstrated active peer
+liveness monitoring.
+NAT-T was detected for the customer gateway connection.
+
+Customer Gateway:
+Both Tunnel1 and Tunnel2 security associations were ESTABLISHED
+and INSTALLED.
+
+Routing:
+Tunnel1 restored preferred route metric 100.
+Tunnel2 remained available with metric 200.
+
+Connectivity:
+20 packets transmitted.
+20 packets received.
+0% packet loss.
+
+Conclusion:
+Tunnel 1 recovery was independently observable at the AWS
+control plane, AWS CloudWatch VPN logging layer, and the
+strongSwan customer gateway. The preferred route automatically
+returned to Tunnel1 while Tunnel2 remained available as the
+secondary path.
+============================================================

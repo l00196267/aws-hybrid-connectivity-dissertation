@@ -1,0 +1,59 @@
+============================================================
+AWS Hybrid Connectivity Dissertation
+Sprint 8 - Monitoring and Observability COMPLETE
+============================================================
+
+Date:
+2026-08-22 20:54:24 +01:00
+
+VPN:
+[REDACTED-AWS-VPN-ID]
+
+Region:
+eu-west-1
+
+------------------------------------------------------------
+VALIDATED
+------------------------------------------------------------
+
+[PASS] AWS Site-to-Site VPN logging configured
+[PASS] CloudWatch VPN log group configured
+[PASS] 30-day retention configured
+[PASS] Tunnel 1 VPN logging enabled
+[PASS] AWS VPN telemetry collected
+[PASS] Tunnel failure observable
+[PASS] Tunnel recovery observable
+[PASS] DPD activity observable
+[PASS] IKE Phase 1 established observable
+[PASS] IKE Phase 2 established observable
+[PASS] NAT-T observable
+[PASS] Local strongSwan recovery validated
+[PASS] Preferred route restored to Tunnel1
+[PASS] Secondary Tunnel2 remained available
+[PASS] Post-recovery connectivity achieved with 0% packet loss
+
+------------------------------------------------------------
+KEY EVIDENCE
+------------------------------------------------------------
+
+S8-019-tunnel1-recovery-aws-state.txt
+S8-020-tunnel1-recovery-cloudwatch-events.json
+S8-021-tunnel1-recovery-local-validation.txt
+S8-022-recovery-observability-summary.txt
+
+------------------------------------------------------------
+SPRINT 8 RESULT
+------------------------------------------------------------
+
+The hybrid VPN environment demonstrated observability across
+three independent layers:
+
+1. AWS VPN control-plane tunnel telemetry
+2. CloudWatch VPN tunnel logs
+3. strongSwan customer-gateway state and routing
+
+Tunnel1 recovery restored the preferred route while Tunnel2
+remained available as the resilient secondary path.
+
+Sprint 8 status: COMPLETE
+============================================================

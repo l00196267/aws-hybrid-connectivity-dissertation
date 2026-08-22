@@ -1,0 +1,9 @@
+{
+  "LogOptions": {
+    "CloudWatchLogOptions": {
+      "LogEnabled": true,
+      "LogGroupArn": "arn:aws:logs:eu-west-1:[REDACTED-AWS-ACCOUNT-ID]:log-group:/aws/vendedlogs/vpn/[REDACTED-AWS-VPN-ID]",
+      "LogOutputFormat": "json"
+    }
+  }
+}

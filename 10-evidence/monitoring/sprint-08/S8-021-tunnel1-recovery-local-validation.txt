@@ -1,0 +1,45 @@
+============================================================
+Sprint 8 - Tunnel1 Recovery Observability
+============================================================
+Sat Aug 22 06:25:29 PM UTC 2026
+
+--- Dual Tunnel State ---
+     Tunnel2[2]: ESTABLISHED 16 minutes ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+     Tunnel2{2}:  INSTALLED, TUNNEL, reqid 2, ESP in UDP SPIs: c265ac27_i cd48a181_o
+     Tunnel1[1]: ESTABLISHED 16 minutes ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+     Tunnel1{3}:  INSTALLED, TUNNEL, reqid 1, ESP in UDP SPIs: c66089f2_i c1ab1a7e_o
+
+--- VPN Routes ---
+10.10.0.0/16 dev Tunnel1 scope link metric 100 
+10.10.0.0/16 dev Tunnel2 scope link metric 200 
+
+--- Preferred Path ---
+10.10.2.188 from 192.168.200.128 dev Tunnel1 uid 1000 
+    cache 
+
+--- Connectivity ---
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+64 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=3.94 ms
+64 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=3.41 ms
+64 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=3.77 ms
+64 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=4.26 ms
+64 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=4.14 ms
+64 bytes from 10.10.2.188: icmp_seq=6 ttl=127 time=3.96 ms
+64 bytes from 10.10.2.188: icmp_seq=7 ttl=127 time=3.34 ms
+64 bytes from 10.10.2.188: icmp_seq=8 ttl=127 time=4.26 ms
+64 bytes from 10.10.2.188: icmp_seq=9 ttl=127 time=27.1 ms
+64 bytes from 10.10.2.188: icmp_seq=10 ttl=127 time=21.7 ms
+64 bytes from 10.10.2.188: icmp_seq=11 ttl=127 time=15.2 ms
+64 bytes from 10.10.2.188: icmp_seq=12 ttl=127 time=4.48 ms
+64 bytes from 10.10.2.188: icmp_seq=13 ttl=127 time=3.83 ms
+64 bytes from 10.10.2.188: icmp_seq=14 ttl=127 time=3.97 ms
+64 bytes from 10.10.2.188: icmp_seq=15 ttl=127 time=4.00 ms
+64 bytes from 10.10.2.188: icmp_seq=16 ttl=127 time=4.31 ms
+64 bytes from 10.10.2.188: icmp_seq=17 ttl=127 time=4.22 ms
+64 bytes from 10.10.2.188: icmp_seq=18 ttl=127 time=3.81 ms
+64 bytes from 10.10.2.188: icmp_seq=19 ttl=127 time=5.73 ms
+64 bytes from 10.10.2.188: icmp_seq=20 ttl=127 time=4.91 ms
+
+--- 10.10.2.188 ping statistics ---
+20 packets transmitted, 20 received, 0% packet loss, time 3830ms
+rtt min/avg/max/mdev = 3.338/6.720/27.136/6.451 ms
