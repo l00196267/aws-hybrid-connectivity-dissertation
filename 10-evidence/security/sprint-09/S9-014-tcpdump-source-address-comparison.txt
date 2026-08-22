@@ -1,0 +1,7 @@
+tcpdump: listening on Tunnel1, link-type RAW (Raw IP), snapshot length 262144 bytes
+2026-08-22 22:42:12.445011 IP (tos 0x0, ttl 64, id 177, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.51682 > 10.10.2.188.22: Flags [S], cksum 0x10bf (correct), seq 4025019507, win 64813, options [mss 1379,sackOK,TS val 3098592749 ecr 0,nop,wscale 9], length 0
+
+1 packet captured
+2 packets received by filter
+0 packets dropped by kernel

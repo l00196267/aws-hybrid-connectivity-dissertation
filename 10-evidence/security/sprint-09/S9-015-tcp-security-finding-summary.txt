@@ -1,0 +1,41 @@
+============================================================
+Sprint 9 - TCP Security Finding Summary
+============================================================
+
+Target EC2:
+10.10.2.188
+
+Observed behaviour:
+
+1. ICMP sourced from 192.168.200.128 succeeded across Tunnel1.
+
+2. TCP/22 without an explicitly selected source address timed out.
+
+3. Packet capture showed those failed TCP SYN packets originated from:
+   169.254.94.170
+
+4. The EC2 Security Group permits TCP/22 only from:
+   192.168.200.0/24
+
+5. TCP/22 explicitly sourced from:
+   192.168.200.128
+   succeeded.
+
+6. tcpdump confirmed:
+   SYN ->
+   SYN-ACK <-
+   ACK ->
+
+7. The remote host also returned:
+   SSH-2.0-OpenSSH_9.9
+
+Conclusion:
+The Site-to-Site VPN, routing path, NACL and EC2 SSH service were
+functional. The original TCP timeout was caused by Linux source-address
+selection using the VTI link-local address, which was outside the CIDR
+authorised by the EC2 Security Group.
+
+Security implication:
+Application-level connectivity across route-based VPN interfaces depends
+not only on tunnel availability and routing, but also on the source address
+presented to AWS security controls.

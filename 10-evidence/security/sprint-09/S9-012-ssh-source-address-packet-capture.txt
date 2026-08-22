@@ -1,0 +1,61 @@
+2026-08-22 22:27:12.578932 IP (tos 0x0, ttl 64, id 22474, offset 0, flags [DF], proto TCP (6), length 60)
+    192.168.200.128.39341 > 10.10.2.188.22: Flags [S], cksum 0xd59d (correct), seq 2990137515, win 64813, options [mss 1379,sackOK,TS val 136686278 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:27:12.582243 IP (tos 0x0, ttl 127, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.2.188.22 > 192.168.200.128.39341: Flags [S.], cksum 0x7fba (correct), seq 1205726117, ack 2990137516, win 62643, options [mss 1375,sackOK,TS val 2669972394 ecr 136686278,nop,wscale 7], length 0
+2026-08-22 22:27:12.582291 IP (tos 0x0, ttl 64, id 22475, offset 0, flags [DF], proto TCP (6), length 52)
+    192.168.200.128.39341 > 10.10.2.188.22: Flags [.], cksum 0xa263 (correct), seq 1, ack 1, win 127, options [nop,nop,TS val 136686281 ecr 2669972394], length 0
+2026-08-22 22:27:12.582449 IP (tos 0x0, ttl 64, id 22476, offset 0, flags [DF], proto TCP (6), length 52)
+    192.168.200.128.39341 > 10.10.2.188.22: Flags [F.], cksum 0xa261 (correct), seq 1, ack 1, win 127, options [nop,nop,TS val 136686282 ecr 2669972394], length 0
+2026-08-22 22:27:12.596017 IP (tos 0x0, ttl 127, id 22823, offset 0, flags [DF], proto TCP (6), length 52)
+    10.10.2.188.22 > 192.168.200.128.39341: Flags [.], cksum 0xa0e8 (correct), seq 1, ack 2, win 490, options [nop,nop,TS val 2669972408 ecr 136686282], length 0
+2026-08-22 22:27:12.603279 IP (tos 0x0, ttl 127, id 22824, offset 0, flags [DF], proto TCP (6), length 73)
+    10.10.2.188.22 > 192.168.200.128.39341: Flags [P.], cksum 0xd61c (correct), seq 1:22, ack 2, win 490, options [nop,nop,TS val 2669972414 ecr 136686282], length 21: SSH: SSH-2.0-OpenSSH_9.9
+2026-08-22 22:27:12.603308 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    192.168.200.128.39341 > 10.10.2.188.22: Flags [R], cksum 0xed46 (correct), seq 2990137517, win 0, length 0
+2026-08-22 22:27:12.603545 IP (tos 0x0, ttl 127, id 22825, offset 0, flags [DF], proto TCP (6), length 52)
+    10.10.2.188.22 > 192.168.200.128.39341: Flags [F.], cksum 0xa0cb (correct), seq 22, ack 2, win 490, options [nop,nop,TS val 2669972415 ecr 136686282], length 0
+2026-08-22 22:27:12.603554 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    192.168.200.128.39341 > 10.10.2.188.22: Flags [R], cksum 0xed46 (correct), seq 2990137517, win 0, length 0
+2026-08-22 22:28:11.581974 IP (tos 0x0, ttl 64, id 2521, offset 0, flags [DF], proto TCP (6), length 60)
+    192.168.200.128.49795 > 10.10.2.188.22: Flags [S], cksum 0xe822 (correct), seq 4195671439, win 64813, options [mss 1379,sackOK,TS val 91041124 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:28:11.585054 IP (tos 0x0, ttl 127, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.10.2.188.22 > 192.168.200.128.49795: Flags [S.], cksum 0x10a9 (correct), seq 3554736823, ack 4195671440, win 62643, options [mss 1375,sackOK,TS val 2670031402 ecr 91041124,nop,wscale 7], length 0
+2026-08-22 22:28:11.585088 IP (tos 0x0, ttl 64, id 2522, offset 0, flags [DF], proto TCP (6), length 52)
+    192.168.200.128.49795 > 10.10.2.188.22: Flags [.], cksum 0x3352 (correct), seq 1, ack 1, win 127, options [nop,nop,TS val 91041127 ecr 2670031402], length 0
+2026-08-22 22:28:11.585977 IP (tos 0x0, ttl 64, id 2523, offset 0, flags [DF], proto TCP (6), length 52)
+    192.168.200.128.49795 > 10.10.2.188.22: Flags [F.], cksum 0x3350 (correct), seq 1, ack 1, win 127, options [nop,nop,TS val 91041128 ecr 2670031402], length 0
+2026-08-22 22:28:11.591036 IP (tos 0x0, ttl 127, id 37644, offset 0, flags [DF], proto TCP (6), length 52)
+    10.10.2.188.22 > 192.168.200.128.49795: Flags [.], cksum 0x31df (correct), seq 1, ack 2, win 490, options [nop,nop,TS val 2670031408 ecr 91041128], length 0
+2026-08-22 22:28:11.594702 IP (tos 0x0, ttl 127, id 37645, offset 0, flags [DF], proto TCP (6), length 73)
+    10.10.2.188.22 > 192.168.200.128.49795: Flags [P.], cksum 0x6716 (correct), seq 1:22, ack 2, win 490, options [nop,nop,TS val 2670031411 ecr 91041128], length 21: SSH: SSH-2.0-OpenSSH_9.9
+2026-08-22 22:28:11.594725 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    192.168.200.128.49795 > 10.10.2.188.22: Flags [R], cksum 0x7fb1 (correct), seq 4195671441, win 0, length 0
+2026-08-22 22:28:11.594811 IP (tos 0x0, ttl 127, id 37646, offset 0, flags [DF], proto TCP (6), length 52)
+    10.10.2.188.22 > 192.168.200.128.49795: Flags [F.], cksum 0x31c6 (correct), seq 22, ack 2, win 490, options [nop,nop,TS val 2670031411 ecr 91041128], length 0
+2026-08-22 22:28:11.594821 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 40)
+    192.168.200.128.49795 > 10.10.2.188.22: Flags [R], cksum 0x7fb1 (correct), seq 4195671441, win 0, length 0
+2026-08-22 22:29:39.678793 IP (tos 0x0, ttl 64, id 46405, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.53784 > 10.10.2.188.22: Flags [S], cksum 0x3fc6 (correct), seq 2254973056, win 64813, options [mss 1379,sackOK,TS val 929840489 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:29:40.737415 IP (tos 0x0, ttl 64, id 46406, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.53784 > 10.10.2.188.22: Flags [S], cksum 0x3ba3 (correct), seq 2254973056, win 64813, options [mss 1379,sackOK,TS val 929841548 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:29:41.761496 IP (tos 0x0, ttl 64, id 46407, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.53784 > 10.10.2.188.22: Flags [S], cksum 0x37a3 (correct), seq 2254973056, win 64813, options [mss 1379,sackOK,TS val 929842572 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:29:42.785445 IP (tos 0x0, ttl 64, id 46408, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.53784 > 10.10.2.188.22: Flags [S], cksum 0x33a3 (correct), seq 2254973056, win 64813, options [mss 1379,sackOK,TS val 929843596 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:29:43.809449 IP (tos 0x0, ttl 64, id 46409, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.53784 > 10.10.2.188.22: Flags [S], cksum 0x2fa3 (correct), seq 2254973056, win 64813, options [mss 1379,sackOK,TS val 929844620 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:29:44.833495 IP (tos 0x0, ttl 64, id 46410, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.53784 > 10.10.2.188.22: Flags [S], cksum 0x2ba3 (correct), seq 2254973056, win 64813, options [mss 1379,sackOK,TS val 929845644 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:29:46.881466 IP (tos 0x0, ttl 64, id 46411, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.53784 > 10.10.2.188.22: Flags [S], cksum 0x23a3 (correct), seq 2254973056, win 64813, options [mss 1379,sackOK,TS val 929847692 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:29:50.913529 IP (tos 0x0, ttl 64, id 46412, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.53784 > 10.10.2.188.22: Flags [S], cksum 0x13e3 (correct), seq 2254973056, win 64813, options [mss 1379,sackOK,TS val 929851724 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:29:59.361482 IP (tos 0x0, ttl 64, id 46413, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.53784 > 10.10.2.188.22: Flags [S], cksum 0xf2e2 (correct), seq 2254973056, win 64813, options [mss 1379,sackOK,TS val 929860172 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:30:07.831934 IP (tos 0x0, ttl 64, id 26538, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.60348 > 10.10.2.188.22: Flags [S], cksum 0x8157 (correct), seq 2866953572, win 64813, options [mss 1379,sackOK,TS val 1311937039 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:30:08.833510 IP (tos 0x0, ttl 64, id 26539, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.60348 > 10.10.2.188.22: Flags [S], cksum 0x7d6d (correct), seq 2866953572, win 64813, options [mss 1379,sackOK,TS val 1311938041 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:30:09.857649 IP (tos 0x0, ttl 64, id 26540, offset 0, flags [DF], proto TCP (6), length 60)
+    169.254.94.170.60348 > 10.10.2.188.22: Flags [S], cksum 0x796d (correct), seq 2866953572, win 64813, options [mss 1379,sackOK,TS val 1311939065 ecr 0,nop,wscale 9], length 0
+2026-08-22 22:3

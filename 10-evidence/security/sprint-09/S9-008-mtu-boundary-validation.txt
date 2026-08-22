@@ -1,0 +1,65 @@
+
+============================================================
+Payload: 1388 bytes
+============================================================
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 1388(1416) bytes of data.
+1396 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=7.81 ms
+1396 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=4.23 ms
+1396 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=4.77 ms
+1396 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=4.25 ms
+1396 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=7.53 ms
+
+--- 10.10.2.188 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4007ms
+rtt min/avg/max/mdev = 4.226/5.715/7.806/1.609 ms
+
+============================================================
+Payload: 1389 bytes
+============================================================
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 1389(1417) bytes of data.
+1397 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=7.25 ms
+1397 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=3.77 ms
+1397 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=5.10 ms
+1397 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=6.00 ms
+1397 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=3.73 ms
+
+--- 10.10.2.188 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4006ms
+rtt min/avg/max/mdev = 3.729/5.169/7.252/1.345 ms
+
+============================================================
+Payload: 1390 bytes
+============================================================
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 1390(1418) bytes of data.
+1398 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=4.02 ms
+1398 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=5.30 ms
+1398 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=3.18 ms
+1398 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=4.04 ms
+1398 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=4.11 ms
+
+--- 10.10.2.188 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4006ms
+rtt min/avg/max/mdev = 3.180/4.130/5.302/0.677 ms
+
+============================================================
+Payload: 1391 bytes
+============================================================
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 1391(1419) bytes of data.
+1399 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=3.93 ms
+1399 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=3.34 ms
+1399 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=3.67 ms
+1399 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=3.63 ms
+1399 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=7.98 ms
+
+--- 10.10.2.188 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4008ms
+rtt min/avg/max/mdev = 3.335/4.506/7.977/1.745 ms
+
+============================================================
+Payload: 1392 bytes
+============================================================
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 1392(1420) bytes of data.
+
+--- 10.10.2.188 ping statistics ---
+5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4079ms
+

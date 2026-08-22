@@ -1,0 +1,26 @@
+============================================================
+Sprint 9 - TCP Source Address and Security Group Validation
+============================================================
+Sat Aug 22 09:30:03 PM UTC 2026
+
+--- Route with simulated on-premises source ---
+10.10.2.188 from 192.168.200.128 dev Tunnel1 uid 1000 
+    cache 
+
+--- ICMP control ---
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+64 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=6.64 ms
+64 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=4.49 ms
+64 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=4.58 ms
+64 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=10.7 ms
+64 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=5.17 ms
+
+--- 10.10.2.188 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4003ms
+rtt min/avg/max/mdev = 4.492/6.315/10.685/2.316 ms
+
+--- TCP/22 WITHOUT explicit source ---
+nc: connect to 10.10.2.188 port 22 (tcp) timed out: Operation now in progress
+
+--- TCP/22 WITH simulated on-premises source ---
+Connection to 10.10.2.188 22 port [tcp/ssh] succeeded!
