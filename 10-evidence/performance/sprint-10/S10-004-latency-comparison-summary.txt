@@ -1,0 +1,70 @@
+============================================================
+Sprint 10 - Tunnel Latency Comparison Summary
+============================================================
+
+Tunnel1
+-------
+Runs: 5
+Probes per run: 100
+Total probes: 500
+Packet loss: 0%
+
+Run average RTTs:
+6.078 ms
+22.476 ms
+33.496 ms
+5.855 ms
+5.433 ms
+
+Mean of run-average RTTs:
+14.668 ms
+
+Median run-average RTT:
+6.078 ms
+
+Maximum RTT observed:
+339.970 ms
+
+
+Tunnel2
+-------
+Runs: 5
+Probes per run: 100
+Total probes: 500
+Packet loss: 0%
+
+Run average RTTs:
+12.153 ms
+13.137 ms
+5.910 ms
+3.977 ms
+3.823 ms
+
+Mean of run-average RTTs:
+7.800 ms
+
+Median run-average RTT:
+5.910 ms
+
+Maximum RTT observed:
+132.728 ms
+
+
+Interpretation
+--------------
+Both AWS VPN tunnels successfully delivered all 500 ICMP probes with
+zero packet loss.
+
+Tunnel2 demonstrated a lower mean run-average RTT and a lower maximum
+observed RTT during this experiment.
+
+Tunnel1 exhibited greater transient latency variation, including a
+339.970 ms outlier.
+
+These results indicate that both tunnels were reliable for packet
+delivery, while latency performance varied between tunnel endpoints
+during the observation period.
+
+The results should be interpreted as experimental observations rather
+than a general claim that one AWS VPN tunnel is inherently superior.
+============================================================

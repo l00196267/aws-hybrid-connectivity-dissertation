@@ -1,0 +1,41 @@
+============================================================
+Sprint 10 - AWS Private EC2 Performance Host Baseline
+============================================================
+Mon Aug 24 01:22:10 UTC 2026
+
+--- Hostname ---
+ip-10-10-2-188.eu-west-1.compute.internal
+
+--- Operating System ---
+NAME="Amazon Linux"
+VERSION="2023"
+ID="amzn"
+ID_LIKE="fedora"
+VERSION_ID="2023"
+PLATFORM_ID="platform:al2023"
+PRETTY_NAME="Amazon Linux 2023.12.20260803"
+ANSI_COLOR="0;33"
+CPE_NAME="cpe:2.3:o:amazon:amazon_linux:2023"
+HOME_URL="https://aws.amazon.com/linux/amazon-linux-2023/"
+DOCUMENTATION_URL="https://docs.aws.amazon.com/linux/"
+SUPPORT_URL="https://aws.amazon.com/premiumsupport/"
+BUG_REPORT_URL="https://github.com/amazonlinux/amazon-linux-2023"
+VENDOR_NAME="AWS"
+VENDOR_URL="https://aws.amazon.com/"
+SUPPORT_END="2029-06-30"
+
+--- Network ---
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens5             UP             10.10.2.188/24 metric 512 fe80::4da:12ff:fe49:4f03/64 
+
+--- Routes ---
+default via 10.10.2.1 dev ens5 proto dhcp src 10.10.2.188 metric 512 
+10.10.0.2 via 10.10.2.1 dev ens5 proto dhcp src 10.10.2.188 metric 512 
+10.10.2.0/24 dev ens5 proto kernel scope link src 10.10.2.188 metric 512 
+10.10.2.1 dev ens5 proto dhcp scope link src 10.10.2.188 metric 512 
+
+--- Kernel ---
+Linux ip-10-10-2-188.eu-west-1.compute.internal 6.1.177-224.371.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Jul 27 20:28:29 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+--- iperf3 availability ---
+iperf3 NOT INSTALLED

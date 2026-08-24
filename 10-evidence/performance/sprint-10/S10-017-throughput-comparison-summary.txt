@@ -1,0 +1,76 @@
+============================================================
+Sprint 10 - TCP Throughput Comparison Summary
+============================================================
+
+Test methodology
+----------------
+Source:      192.168.200.128
+Destination: 10.10.2.188
+Protocol:    TCP
+Port:        5201
+Payload/run: 64 MiB
+Runs/tunnel: 5
+
+Tunnel1
+-------
+Run 1:  98.32 Mbps
+Run 2: 113.68 Mbps
+Run 3: 113.31 Mbps
+Run 4: 110.40 Mbps
+Run 5: 103.83 Mbps
+
+Mean:   107.91 Mbps
+Median: 110.40 Mbps
+Minimum: 98.32 Mbps
+Maximum: 113.68 Mbps
+
+
+Tunnel2
+-------
+Run 1: 103.99 Mbps
+Run 2: 109.20 Mbps
+Run 3: 116.65 Mbps
+Run 4: 111.83 Mbps
+Run 5:  98.10 Mbps
+
+Mean:   107.95 Mbps
+Median: 109.20 Mbps
+Minimum: 98.10 Mbps
+Maximum: 116.65 Mbps
+
+
+Comparison
+----------
+Mean difference: approximately 0.05 Mbps.
+
+Observed mean throughput was effectively equivalent between the two
+AWS Site-to-Site VPN tunnels during the experiment.
+
+Tunnel2 produced a slightly higher maximum result, while Tunnel1 had
+a slightly higher median result. Neither difference was large enough
+to indicate a meaningful throughput advantage.
+
+All transfers completed successfully.
+
+Interpretation
+--------------
+The experiment indicates that both VPN tunnels provided comparable
+TCP throughput under the tested conditions.
+
+Earlier latency testing showed transient RTT variation between tunnel
+endpoints. However, those latency variations did not produce a
+material difference in sustained TCP throughput during this experiment.
+
+The results represent observations from this laboratory environment
+and should not be interpreted as evidence that either AWS VPN tunnel
+is inherently faster.
+
+Measurement limitation
+----------------------
+iperf3 could not be installed on the private Amazon Linux EC2 instance
+because the private subnet did not provide general Internet egress.
+
+A dependency-free Python TCP sender/receiver was therefore used while
+preserving the existing laboratory architecture.
+
+============================================================

@@ -1,0 +1,75 @@
+============================================================
+Sprint 10 - 256 MiB Sustained Throughput Comparison
+============================================================
+
+Method
+------
+Source:      192.168.200.128
+Destination: 10.10.2.188
+Protocol:    TCP
+Port:        5201
+Payload:     256 MiB per run
+Runs:        3 per tunnel
+
+Tunnel1
+-------
+Run 1:  56.85 Mbps
+Run 2:  91.71 Mbps
+Run 3: 107.42 Mbps
+
+Mean:    85.33 Mbps
+Median:  91.71 Mbps
+Minimum: 56.85 Mbps
+Maximum: 107.42 Mbps
+
+Tunnel2
+-------
+Run 1:  86.96 Mbps
+Run 2: 105.92 Mbps
+Run 3: 105.57 Mbps
+
+Mean:    99.48 Mbps
+Median: 105.57 Mbps
+Minimum: 86.96 Mbps
+Maximum: 105.92 Mbps
+
+Comparison
+----------
+Tunnel2 mean throughput exceeded Tunnel1 by approximately 14.16 Mbps
+during the sustained-transfer experiment.
+
+This corresponds to approximately 16.6% higher mean throughput relative
+to the Tunnel1 mean.
+
+However, the difference was strongly influenced by the first Tunnel1 run,
+which measured 56.85 Mbps. Subsequent Tunnel1 runs increased to 91.71 Mbps
+and 107.42 Mbps.
+
+Interpretation
+--------------
+All six 256 MiB transfers completed successfully.
+
+The sustained-transfer experiment showed greater throughput variability
+than the earlier 64 MiB experiment.
+
+The earlier 64 MiB tests produced almost equivalent mean throughput
+between Tunnel1 and Tunnel2, while the longer 256 MiB tests exposed more
+pronounced temporal variation.
+
+Therefore, these measurements should not be interpreted as evidence that
+Tunnel2 is inherently faster. Instead, they demonstrate that throughput
+over the Site-to-Site VPN was generally capable of approximately
+90-110 Mbps during stable periods, while transient performance variation
+could materially affect individual longer-duration transfers.
+
+Client and server measurements were closely aligned, providing
+cross-validation that the complete payload was transferred and received.
+
+Limitation
+----------
+Only three sustained-transfer runs were conducted per tunnel, and the
+laboratory used an Internet-based AWS Site-to-Site VPN from a simulated
+on-premises environment. External network conditions may therefore have
+contributed to observed variability.
+
+============================================================

@@ -1,0 +1,62 @@
+============================================================
+Sprint 10 - Tunnel2 Repeated Latency Tests
+============================================================
+Sat Aug 22 10:47:00 PM UTC 2026
+
+--- Route verification ---
+10.10.2.188 from 192.168.200.128 dev Tunnel2 uid 1000 
+    cache 
+
+--- Tunnel2 state ---
+     Tunnel2[2]: ESTABLISHED 4 hours ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+     Tunnel2{14}:  INSTALLED, TUNNEL, reqid 2, ESP in UDP SPIs: c165902d_i cce5da3f_o
+
+============================================================
+RUN 1
+============================================================
+Sat Aug 22 10:47:00 PM UTC 2026
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+
+--- 10.10.2.188 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 19999ms
+rtt min/avg/max/mdev = 3.392/12.153/95.593/16.177 ms
+
+============================================================
+RUN 2
+============================================================
+Sat Aug 22 10:47:23 PM UTC 2026
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+
+--- 10.10.2.188 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 19968ms
+rtt min/avg/max/mdev = 3.147/13.137/132.728/21.531 ms
+
+============================================================
+RUN 3
+============================================================
+Sat Aug 22 10:47:46 PM UTC 2026
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+
+--- 10.10.2.188 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 19901ms
+rtt min/avg/max/mdev = 3.229/5.910/58.428/6.528 ms
+
+============================================================
+RUN 4
+============================================================
+Sat Aug 22 10:48:09 PM UTC 2026
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+
+--- 10.10.2.188 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 19887ms
+rtt min/avg/max/mdev = 3.097/3.977/6.325/0.573 ms
+
+============================================================
+RUN 5
+============================================================
+Sat Aug 22 10:48:32 PM UTC 2026
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+
+--- 10.10.2.188 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 19892ms
+rtt min/avg/max/mdev = 3.004/3.823/7.411/0.634 ms

@@ -1,0 +1,153 @@
+============================================================
+Sprint 10 - Performance Baseline
+============================================================
+Sat Aug 22 10:36:11 PM UTC 2026
+
+--- Current route ---
+10.10.2.188 from 192.168.200.128 dev Tunnel1 uid 1000 
+    cache 
+
+--- Tunnel interfaces ---
+Tunnel1@NONE     UNKNOWN        169.254.94.170 peer 169.254.94.169/30 fe80::5efe:c0a8:c880/64 
+Tunnel2@NONE     UNKNOWN        169.254.210.230 peer 169.254.210.229/30 fe80::5efe:c0a8:c880/64 
+
+--- XFRM state ---
+src 192.168.200.128 dst [AWS-TUNNEL-1-PUBLIC-IP]
+	proto esp spi 0xcc0e09b8 reqid 1 mode tunnel
+	replay-window 0 flag af-unspec
+	mark 0x64/0xffffffff 
+	auth-trunc hmac(sha1) 0xb21c36a8214aac506119092a752cbf38f2cc129c 96
+	enc cbc(aes) 0xea260fbd55533e4cb590fa87103fd7d5
+	encap type espinudp sport 4500 dport 4500 addr 0.0.0.0
+	lastused 2026-08-22 23:07:28
+	anti-replay context: seq 0x0, oseq 0xa, bitmap 0x00000000
+src [AWS-TUNNEL-1-PUBLIC-IP] dst 192.168.200.128
+	proto esp spi 0xc75675cd reqid 1 mode tunnel
+	replay-window 32 flag af-unspec
+	auth-trunc hmac(sha1) 0x0f04e1c45aad2a2c7eb5b8c86303faa720ec5f0a 96
+	enc cbc(aes) 0x4237e61b19048c25b642cba9d453fe90
+	encap type espinudp sport 4500 dport 4500 addr 0.0.0.0
+	lastused 2026-08-22 23:07:28
+	anti-replay context: seq 0x4, oseq 0x0, bitmap 0x0000000f
+src 192.168.200.128 dst [AWS-TUNNEL-2-PUBLIC-IP]
+	proto esp spi 0xcc1f9c72 reqid 2 mode tunnel
+	replay-window 0 flag af-unspec
+	mark 0xc8/0xffffffff 
+	auth-trunc hmac(sha1) 0xb935400e57a16227573e0190d0774783f636ef1e 96
+	enc cbc(aes) 0x39bc4fc107e7760bf1efd040ee0fc489
+	encap type espinudp sport 4500 dport 4500 addr 0.0.0.0
+	anti-replay context: seq 0x0, oseq 0x0, bitmap 0x00000000
+src [AWS-TUNNEL-2-PUBLIC-IP] dst 192.168.200.128
+	proto esp spi 0xc4b56efa reqid 2 mode tunnel
+	replay-window 32 flag af-unspec
+	auth-trunc hmac(sha1) 0x0faea0b18b60d6dbbe05eef0ff258026af844c4c 96
+	enc cbc(aes) 0xe21b9cd32a26cd31ef96a07081753820
+	encap type espinudp sport 4500 dport 4500 addr 0.0.0.0
+	anti-replay context: seq 0x0, oseq 0x0, bitmap 0x00000000
+
+--- 100-packet latency and packet-loss test ---
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+64 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=3.37 ms
+64 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=3.56 ms
+64 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=3.43 ms
+64 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=3.67 ms
+64 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=4.09 ms
+64 bytes from 10.10.2.188: icmp_seq=6 ttl=127 time=3.53 ms
+64 bytes from 10.10.2.188: icmp_seq=7 ttl=127 time=3.87 ms
+64 bytes from 10.10.2.188: icmp_seq=8 ttl=127 time=3.89 ms
+64 bytes from 10.10.2.188: icmp_seq=9 ttl=127 time=3.47 ms
+64 bytes from 10.10.2.188: icmp_seq=10 ttl=127 time=3.72 ms
+64 bytes from 10.10.2.188: icmp_seq=11 ttl=127 time=4.22 ms
+64 bytes from 10.10.2.188: icmp_seq=12 ttl=127 time=3.58 ms
+64 bytes from 10.10.2.188: icmp_seq=13 ttl=127 time=3.82 ms
+64 bytes from 10.10.2.188: icmp_seq=14 ttl=127 time=3.26 ms
+64 bytes from 10.10.2.188: icmp_seq=15 ttl=127 time=3.56 ms
+64 bytes from 10.10.2.188: icmp_seq=16 ttl=127 time=3.25 ms
+64 bytes from 10.10.2.188: icmp_seq=17 ttl=127 time=3.56 ms
+64 bytes from 10.10.2.188: icmp_seq=18 ttl=127 time=3.63 ms
+64 bytes from 10.10.2.188: icmp_seq=19 ttl=127 time=4.37 ms
+64 bytes from 10.10.2.188: icmp_seq=20 ttl=127 time=3.82 ms
+64 bytes from 10.10.2.188: icmp_seq=21 ttl=127 time=4.28 ms
+64 bytes from 10.10.2.188: icmp_seq=22 ttl=127 time=4.16 ms
+64 bytes from 10.10.2.188: icmp_seq=23 ttl=127 time=16.6 ms
+64 bytes from 10.10.2.188: icmp_seq=24 ttl=127 time=4.05 ms
+64 bytes from 10.10.2.188: icmp_seq=25 ttl=127 time=3.51 ms
+64 bytes from 10.10.2.188: icmp_seq=26 ttl=127 time=3.71 ms
+64 bytes from 10.10.2.188: icmp_seq=27 ttl=127 time=3.84 ms
+64 bytes from 10.10.2.188: icmp_seq=28 ttl=127 time=27.9 ms
+64 bytes from 10.10.2.188: icmp_seq=29 ttl=127 time=12.0 ms
+64 bytes from 10.10.2.188: icmp_seq=30 ttl=127 time=4.14 ms
+64 bytes from 10.10.2.188: icmp_seq=31 ttl=127 time=4.92 ms
+64 bytes from 10.10.2.188: icmp_seq=32 ttl=127 time=3.64 ms
+64 bytes from 10.10.2.188: icmp_seq=33 ttl=127 time=3.44 ms
+64 bytes from 10.10.2.188: icmp_seq=34 ttl=127 time=3.49 ms
+64 bytes from 10.10.2.188: icmp_seq=35 ttl=127 time=4.47 ms
+64 bytes from 10.10.2.188: icmp_seq=36 ttl=127 time=4.06 ms
+64 bytes from 10.10.2.188: icmp_seq=37 ttl=127 time=3.35 ms
+64 bytes from 10.10.2.188: icmp_seq=38 ttl=127 time=3.61 ms
+64 bytes from 10.10.2.188: icmp_seq=39 ttl=127 time=3.61 ms
+64 bytes from 10.10.2.188: icmp_seq=40 ttl=127 time=3.65 ms
+64 bytes from 10.10.2.188: icmp_seq=41 ttl=127 time=4.21 ms
+64 bytes from 10.10.2.188: icmp_seq=42 ttl=127 time=3.37 ms
+64 bytes from 10.10.2.188: icmp_seq=43 ttl=127 time=4.64 ms
+64 bytes from 10.10.2.188: icmp_seq=44 ttl=127 time=3.23 ms
+64 bytes from 10.10.2.188: icmp_seq=45 ttl=127 time=3.33 ms
+64 bytes from 10.10.2.188: icmp_seq=46 ttl=127 time=3.63 ms
+64 bytes from 10.10.2.188: icmp_seq=47 ttl=127 time=4.08 ms
+64 bytes from 10.10.2.188: icmp_seq=48 ttl=127 time=3.48 ms
+64 bytes from 10.10.2.188: icmp_seq=49 ttl=127 time=3.58 ms
+64 bytes from 10.10.2.188: icmp_seq=50 ttl=127 time=3.33 ms
+64 bytes from 10.10.2.188: icmp_seq=51 ttl=127 time=3.51 ms
+64 bytes from 10.10.2.188: icmp_seq=52 ttl=127 time=3.50 ms
+64 bytes from 10.10.2.188: icmp_seq=53 ttl=127 time=3.84 ms
+64 bytes from 10.10.2.188: icmp_seq=54 ttl=127 time=3.99 ms
+64 bytes from 10.10.2.188: icmp_seq=55 ttl=127 time=3.52 ms
+64 bytes from 10.10.2.188: icmp_seq=56 ttl=127 time=3.64 ms
+64 bytes from 10.10.2.188: icmp_seq=57 ttl=127 time=4.83 ms
+64 bytes from 10.10.2.188: icmp_seq=58 ttl=127 time=4.01 ms
+64 bytes from 10.10.2.188: icmp_seq=59 ttl=127 time=3.27 ms
+64 bytes from 10.10.2.188: icmp_seq=60 ttl=127 time=3.25 ms
+64 bytes from 10.10.2.188: icmp_seq=61 ttl=127 time=3.61 ms
+64 bytes from 10.10.2.188: icmp_seq=62 ttl=127 time=3.26 ms
+64 bytes from 10.10.2.188: icmp_seq=63 ttl=127 time=3.32 ms
+64 bytes from 10.10.2.188: icmp_seq=64 ttl=127 time=3.52 ms
+64 bytes from 10.10.2.188: icmp_seq=65 ttl=127 time=3.54 ms
+64 bytes from 10.10.2.188: icmp_seq=66 ttl=127 time=3.46 ms
+64 bytes from 10.10.2.188: icmp_seq=67 ttl=127 time=3.13 ms
+64 bytes from 10.10.2.188: icmp_seq=68 ttl=127 time=3.68 ms
+64 bytes from 10.10.2.188: icmp_seq=69 ttl=127 time=3.37 ms
+64 bytes from 10.10.2.188: icmp_seq=70 ttl=127 time=3.73 ms
+64 bytes from 10.10.2.188: icmp_seq=71 ttl=127 time=3.37 ms
+64 bytes from 10.10.2.188: icmp_seq=72 ttl=127 time=3.69 ms
+64 bytes from 10.10.2.188: icmp_seq=73 ttl=127 time=3.53 ms
+64 bytes from 10.10.2.188: icmp_seq=74 ttl=127 time=3.40 ms
+64 bytes from 10.10.2.188: icmp_seq=75 ttl=127 time=3.60 ms
+64 bytes from 10.10.2.188: icmp_seq=76 ttl=127 time=3.54 ms
+64 bytes from 10.10.2.188: icmp_seq=77 ttl=127 time=4.17 ms
+64 bytes from 10.10.2.188: icmp_seq=78 ttl=127 time=3.49 ms
+64 bytes from 10.10.2.188: icmp_seq=79 ttl=127 time=3.42 ms
+64 bytes from 10.10.2.188: icmp_seq=80 ttl=127 time=38.4 ms
+64 bytes from 10.10.2.188: icmp_seq=81 ttl=127 time=3.73 ms
+64 bytes from 10.10.2.188: icmp_seq=82 ttl=127 time=3.61 ms
+64 bytes from 10.10.2.188: icmp_seq=83 ttl=127 time=4.11 ms
+64 bytes from 10.10.2.188: icmp_seq=84 ttl=127 time=3.48 ms
+64 bytes from 10.10.2.188: icmp_seq=85 ttl=127 time=3.30 ms
+64 bytes from 10.10.2.188: icmp_seq=86 ttl=127 time=3.75 ms
+64 bytes from 10.10.2.188: icmp_seq=87 ttl=127 time=3.43 ms
+64 bytes from 10.10.2.188: icmp_seq=88 ttl=127 time=4.08 ms
+64 bytes from 10.10.2.188: icmp_seq=89 ttl=127 time=3.94 ms
+64 bytes from 10.10.2.188: icmp_seq=90 ttl=127 time=3.90 ms
+64 bytes from 10.10.2.188: icmp_seq=91 ttl=127 time=4.20 ms
+64 bytes from 10.10.2.188: icmp_seq=92 ttl=127 time=3.85 ms
+64 bytes from 10.10.2.188: icmp_seq=93 ttl=127 time=4.10 ms
+64 bytes from 10.10.2.188: icmp_seq=94 ttl=127 time=4.67 ms
+64 bytes from 10.10.2.188: icmp_seq=95 ttl=127 time=5.55 ms
+64 bytes from 10.10.2.188: icmp_seq=96 ttl=127 time=4.12 ms
+64 bytes from 10.10.2.188: icmp_seq=97 ttl=127 time=4.25 ms
+64 bytes from 10.10.2.188: icmp_seq=98 ttl=127 time=4.37 ms
+64 bytes from 10.10.2.188: icmp_seq=99 ttl=127 time=3.49 ms
+64 bytes from 10.10.2.188: icmp_seq=100 ttl=127 time=4.74 ms
+
+--- 10.10.2.188 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 19911ms
+rtt min/avg/max/mdev = 3.131/4.561/38.395/4.434 ms
