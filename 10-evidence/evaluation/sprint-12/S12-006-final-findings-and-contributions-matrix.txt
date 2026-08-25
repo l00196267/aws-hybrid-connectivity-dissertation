@@ -1,0 +1,579 @@
+============================================================
+Sprint 12 - Final Findings and Contributions Matrix
+============================================================
+
+Purpose
+-------
+Separate the major experimental findings into:
+- expected findings;
+- unexpected findings;
+- practical contribution;
+- academic significance;
+- limitations; and
+- recommended future improvement.
+
+The objective is to identify what the dissertation contributes beyond
+simply proving that AWS Site-to-Site VPN connectivity can be established.
+
+
+FINDING 1
+---------
+Area:
+Hybrid connectivity implementation
+
+Expected finding:
+A correctly configured AWS Site-to-Site VPN should provide private
+connectivity between the simulated on-premises environment and the AWS
+VPC.
+
+Observed result:
+Private connectivity was successfully established between
+192.168.200.0/24 and 10.10.0.0/16.
+
+The EC2 test endpoint at 10.10.2.188 remained privately addressed and
+was reachable through the VPN.
+
+Evidence:
+- S6-005-vpn-foundation-apply.txt
+- S6-011-dual-vpn-final-validation.txt
+- S6-012-aws-dual-vpn-tunnels-up.png
+
+Type of finding:
+EXPECTED
+
+Practical contribution:
+Demonstrates a reproducible small-scale architecture for modelling
+on-premises-to-AWS hybrid connectivity without requiring physical
+enterprise networking hardware.
+
+Academic significance:
+Provides the experimental foundation required for the later security,
+performance, resilience and operational evaluations.
+
+Limitation:
+The on-premises environment was simulated using Ubuntu strongSwan rather
+than a commercial enterprise VPN appliance.
+
+
+FINDING 2
+---------
+Area:
+Dual-tunnel resilience
+
+Expected finding:
+AWS Site-to-Site VPN provides two tunnels to improve availability.
+
+Observed result:
+Both tunnels were operational and could carry traffic.
+
+Tunnel1 was preferred with metric 100 and Tunnel2 remained available
+with metric 200.
+
+Controlled failure and recovery tests demonstrated that connectivity
+could continue or recover through the dual-tunnel design.
+
+Evidence:
+- S7-005-automated-failover-ping.txt
+- S7-006-automated-failover-state.txt
+- S7-009-automated-failover-timing.txt
+- S7-010-controlled-failover-final-state.txt
+
+Type of finding:
+EXPECTED, EXPERIMENTALLY VALIDATED
+
+Practical contribution:
+Demonstrates how Linux route metrics can be used to represent primary
+and secondary tunnel preference in a route-based VPN laboratory.
+
+Academic significance:
+Provides measurable evidence of resilience rather than relying only on
+the theoretical availability benefits of dual VPN tunnels.
+
+Limitation:
+The experiment did not include multiple ISPs, multiple Customer Gateway
+devices or separate physical failure domains.
+
+
+FINDING 3
+---------
+Area:
+Control-plane versus data-plane recovery
+
+Expected finding:
+Restarting the strongSwan service should temporarily interrupt VPN
+connectivity while tunnels are reconstructed.
+
+Observed result:
+Both tunnels were fully ESTABLISHED approximately seven seconds after
+the controlled strongSwan restart was initiated.
+
+However, continuous 200 ms ICMP monitoring observed only three missing
+probes.
+
+The approximate observed data-plane interruption was therefore
+approximately 0.6 seconds.
+
+Evidence:
+- S11-010-restart-connectivity-monitor.txt
+- S11-011-strongswan-restart-recovery.txt
+- S11-012-strongswan-recovery-analysis.txt
+
+Type of finding:
+UNEXPECTED / HIGH-VALUE FINDING
+
+Practical contribution:
+Shows that infrastructure recovery time and application-visible outage
+duration should be measured separately.
+
+Academic significance:
+Demonstrates that control-plane recovery cannot be assumed to equal
+user-visible service interruption.
+
+This distinction provides a stronger reliability analysis than simply
+reporting tunnel establishment timestamps.
+
+Limitation:
+The outage duration was inferred from discrete 200 ms ICMP sampling and
+is therefore an observed estimate rather than an exact measurement.
+
+
+FINDING 4
+---------
+Area:
+Source-address selection and security enforcement
+
+Expected finding:
+Traffic originating from the authorised simulated on-premises CIDR
+should be permitted by the EC2 Security Group.
+
+Observed result:
+TCP/22 without explicit source binding timed out.
+
+Packet capture showed that the traffic used the VTI link-local source:
+169.254.94.170.
+
+The EC2 Security Group authorised TCP/22 only from:
+192.168.200.0/24.
+
+When TCP traffic was explicitly sourced from:
+192.168.200.128
+
+the connection succeeded.
+
+Evidence:
+- S9-009-ec2-security-group-rules.json
+- S9-012-ssh-source-address-packet-capture.txt
+- S9-013-tcp-source-address-security-validation.txt
+- S9-026-vti-source-flow-log.json
+- S9-027-onprem-source-flow-log.json
+
+Type of finding:
+UNEXPECTED / HIGH-VALUE FINDING
+
+Practical contribution:
+Provides a practical troubleshooting example showing that tunnel
+availability alone does not guarantee application-layer connectivity.
+
+Academic significance:
+Demonstrates the interaction between Linux source-address selection,
+route-based VPN interfaces and cloud security-policy enforcement.
+
+This finding strengthens the dissertation by exposing a real operational
+dependency that would not be visible from AWS tunnel status alone.
+
+Limitation:
+The behaviour is specific to the tested Linux VTI configuration and
+should not automatically be generalised to every VPN implementation.
+
+
+FINDING 5
+---------
+Area:
+MTU behaviour
+
+Expected finding:
+IPsec encapsulation introduces packet overhead and may reduce the
+effective usable MTU.
+
+Observed result:
+ICMP payload sizes up to 1380 bytes succeeded.
+
+A 1400-byte payload with the Don't Fragment requirement generated:
+message too long, mtu=1419.
+
+Evidence:
+- S9-008-mtu-boundary-validation.txt
+
+Type of finding:
+EXPECTED TECHNICAL CONSTRAINT, EMPIRICALLY MEASURED
+
+Practical contribution:
+Provides an experimentally derived MTU boundary for the implemented
+laboratory environment.
+
+Academic significance:
+Demonstrates that successful tunnel establishment is insufficient to
+fully characterise network behaviour; packet-size constraints also
+affect application suitability.
+
+Limitation:
+The measured MTU is specific to the tested configuration and network
+path.
+
+
+FINDING 6
+---------
+Area:
+Latency
+
+Expected finding:
+An Internet-based Site-to-Site VPN should exhibit some latency
+variation.
+
+Observed result:
+Both tunnels delivered all 500 repeated ICMP probes with zero packet
+loss.
+
+Tunnel1 mean of run-average RTTs:
+approximately 14.67 ms.
+
+Tunnel2 mean of run-average RTTs:
+approximately 7.80 ms.
+
+Significant transient spikes occurred, including:
+Tunnel1 maximum: 339.970 ms
+Tunnel2 maximum: 132.728 ms
+
+Evidence:
+- S10-002-tunnel1-repeated-latency.txt
+- S10-003-tunnel2-repeated-latency.txt
+- S10-004-latency-comparison-summary.txt
+
+Type of finding:
+EXPECTED WITH SIGNIFICANT VARIABILITY
+
+Practical contribution:
+Provides real measured latency characteristics of the implemented VPN
+rather than relying on vendor expectations.
+
+Academic significance:
+Shows that packet delivery reliability and latency stability are
+different performance characteristics.
+
+Zero packet loss did not imply consistent response time.
+
+Limitation:
+The test duration was limited and measurements were influenced by the
+public Internet path used by the simulated on-premises environment.
+
+
+FINDING 7
+---------
+Area:
+TCP throughput
+
+Expected finding:
+Both AWS VPN tunnels should be capable of carrying sustained TCP traffic.
+
+Observed result:
+Repeated shorter transfers generally achieved approximately
+98-117 Mbps.
+
+During 256 MiB sustained transfers:
+
+Tunnel1:
+56.85 Mbps
+91.71 Mbps
+107.42 Mbps
+
+Mean:
+85.33 Mbps
+
+Tunnel2:
+86.96 Mbps
+105.92 Mbps
+105.57 Mbps
+
+Mean:
+99.48 Mbps
+
+Evidence:
+- S10-015-tunnel1-repeated-throughput.txt
+- S10-016-tunnel2-repeated-throughput.txt
+- S10-019-tunnel1-256mb-throughput.txt
+- S10-020-tunnel2-256mb-throughput.txt
+- S10-021-256mb-throughput-comparison-summary.txt
+
+Type of finding:
+EXPECTED CAPABILITY WITH TEMPORAL VARIABILITY
+
+Practical contribution:
+Demonstrates application-level throughput over both encrypted tunnels.
+
+Academic significance:
+Shows that performance comparison should account for repeated
+measurement and temporal variation.
+
+The experiments do not support a conclusion that Tunnel2 is inherently
+faster than Tunnel1.
+
+Limitation:
+Only three long-duration transfer runs were conducted per tunnel.
+
+
+FINDING 8
+---------
+Area:
+Monitoring and observability
+
+Expected finding:
+CloudWatch should provide visibility into AWS VPN tunnel state.
+
+Observed result:
+CloudWatch metrics and VPN logs captured tunnel conditions.
+
+VPC Flow Logs provided network-flow evidence.
+
+Linux tooling provided packet, route, IPsec and source-address
+information.
+
+Evidence:
+- S8-001-cloudwatch-vpn-metrics.json
+- S8-018-tunnel1-down-cloudwatch-events.json
+- S8-020-tunnel1-recovery-cloudwatch-events.json
+- S8-022-recovery-observability-summary.txt
+- S9-025-ec2-flow-log-events.json
+
+Type of finding:
+EXPECTED, WITH IMPORTANT OPERATIONAL INSIGHT
+
+Practical contribution:
+Demonstrates a layered troubleshooting methodology combining AWS-native
+observability with host-level diagnostics.
+
+Academic significance:
+Shows that no single telemetry source exposed the complete behaviour of
+the hybrid environment.
+
+Cloud and host evidence were complementary.
+
+Limitation:
+The laboratory did not implement a full centralised SIEM or long-term
+observability platform.
+
+
+FINDING 9
+---------
+Area:
+Infrastructure reproducibility
+
+Expected finding:
+Terraform should improve reproducibility by defining the AWS
+infrastructure as code.
+
+Observed result:
+Terraform validation and formatting checks succeeded.
+
+However, a later normal Terraform plan proposed replacement of the
+private EC2 endpoint.
+
+Running EC2 AMI:
+ami-062a8901a5ddcf280
+
+Current SSM 'latest' AMI:
+ami-01a47a61359451e7d
+
+The Terraform plan proposed:
+1 to add
+0 to change
+1 to destroy
+
+Evidence:
+- S11-005-terraform-configuration-drift-plan.txt
+- S11-006-ami-reproducibility-investigation.txt
+- S11-007-ec2-ami-selection-iac.txt
+- S11-008-terraform-reproducibility-finding-summary.txt
+
+Type of finding:
+UNEXPECTED / HIGH-VALUE FINDING
+
+Practical contribution:
+Identifies mutable IaC dependencies as a reproducibility risk.
+
+Academic significance:
+Demonstrates that Infrastructure as Code does not automatically imply
+deterministic infrastructure reproduction.
+
+The behaviour of external dependencies must also be controlled.
+
+Limitation:
+The study identified the problem but deliberately did not replace the
+active EC2 instance because that would have altered the established
+experimental environment.
+
+
+FINDING 10
+----------
+Area:
+Cost governance
+
+Expected finding:
+Persistent AWS connectivity resources would generate ongoing charges.
+
+Observed result:
+The dissertation billing alarm exceeded its configured threshold.
+
+Cost analysis showed Amazon Virtual Private Cloud as the largest
+technical service category during the measured billing period.
+
+VPN-related hourly charges represented a significant portion of the
+laboratory cost.
+
+Evidence:
+- S11-013-billing-alarm-state.json
+- S11-015-august-cost-by-service.json
+- S11-016-august-cost-by-service-summary.txt
+- S11-017-vpc-cost-by-usage-type.json
+- S11-018-vpc-cost-breakdown-summary.txt
+- S11-019-aws-cost-investigation-finding-summary.txt
+
+Type of finding:
+EXPECTED, QUANTIFIED THROUGH OPERATIONAL DATA
+
+Practical contribution:
+Demonstrates that cost monitoring should be integrated into experimental
+cloud infrastructure.
+
+Academic significance:
+Shows that hybrid connectivity creates persistent cost even when traffic
+volume is low.
+
+This creates a trade-off between continuous availability and operating
+cost.
+
+Limitation:
+The measured expenditure represents a short laboratory period and
+should not be interpreted as a production cost forecast.
+
+
+OVERALL CONTRIBUTIONS
+---------------------
+
+Contribution 1:
+A reproducible experimental architecture for evaluating AWS
+Site-to-Site VPN hybrid connectivity using AWS, Terraform and
+strongSwan.
+
+Contribution 2:
+An evidence-based comparison of the two AWS VPN tunnels across
+connectivity, latency and throughput behaviour.
+
+Contribution 3:
+Experimental measurement of controlled failure and recovery behaviour.
+
+Contribution 4:
+Identification of a distinction between full control-plane recovery
+and observable application-level interruption.
+
+Contribution 5:
+Identification and validation of Linux VTI source-address behaviour as
+a factor in AWS Security Group enforcement.
+
+Contribution 6:
+Measurement of MTU constraints across the encrypted VPN path.
+
+Contribution 7:
+A layered observability approach combining CloudWatch, VPN logs,
+VPC Flow Logs and Linux packet-level diagnostics.
+
+Contribution 8:
+Identification of mutable 'latest' AMI resolution as a deterministic
+Infrastructure as Code reproducibility risk.
+
+Contribution 9:
+Quantification of the operational cost trade-off associated with
+persistent AWS hybrid-connectivity infrastructure.
+
+
+OVERALL ACADEMIC VALUE
+----------------------
+
+The principal value of the experimental work is not simply that an AWS
+Site-to-Site VPN was successfully deployed.
+
+The stronger contribution is the systematic evaluation of how the
+architecture behaved under realistic operational conditions.
+
+The experiments exposed interactions between:
+- routing;
+- security enforcement;
+- source-address selection;
+- tunnel recovery;
+- application-visible interruption;
+- latency;
+- throughput;
+- MTU;
+- monitoring;
+- infrastructure reproducibility; and
+- cost.
+
+Several of the most useful findings were discovered through testing
+rather than assumed during the original design.
+
+This supports a critical evaluation of hybrid AWS connectivity and
+provides a basis for discussing both the strengths and limitations of
+the architecture.
+
+
+FINAL LIMITATIONS
+-----------------
+
+The study should acknowledge the following limitations:
+
+1. The on-premises environment was simulated rather than based on a
+   physical enterprise data centre.
+
+2. A single Internet connection was used for the Customer Gateway.
+
+3. The study used one AWS Region.
+
+4. The workload consisted primarily of network-focused test traffic
+   rather than a production application.
+
+5. Performance tests were conducted over limited observation periods.
+
+6. The sustained 256 MiB throughput experiment contained only three
+   runs per tunnel.
+
+7. Internet conditions outside AWS could influence latency and
+   throughput.
+
+8. Sustainability was not directly measured.
+
+9. The architecture did not evaluate AWS Direct Connect.
+
+10. The architecture did not evaluate multi-region or multi-site
+    connectivity.
+
+
+FINAL INTERPRETATION
+--------------------
+
+The experimental results support the conclusion that AWS Site-to-Site
+VPN can provide secure and resilient hybrid connectivity for the tested
+architecture.
+
+However, successful hybrid-cloud operation depends on more than tunnel
+availability.
+
+Security-policy behaviour, source-address selection, MTU, performance
+variation, observability, recovery behaviour, deterministic
+infrastructure configuration and operating cost all materially affect
+the quality of the resulting architecture.
+
+These findings provide the basis for the dissertation's Results,
+Analysis and Discussion chapters.
+
+Generated:
+2026-08-25 21:18:37 +01:00
+============================================================

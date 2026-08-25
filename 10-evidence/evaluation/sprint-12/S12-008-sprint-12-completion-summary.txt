@@ -1,0 +1,59 @@
+============================================================
+Sprint 12 - Completion Summary
+============================================================
+
+Purpose
+-------
+Sprint 12 consolidated the experimental evidence from the AWS hybrid
+connectivity laboratory into the final evidence-based technical
+evaluation.
+
+Completed evaluation areas:
+- Hybrid connectivity and routing
+- Security and MTU behaviour
+- Latency and TCP throughput
+- Resilience and recovery
+- Monitoring and observability
+- Infrastructure reproducibility
+- Cost governance
+- AWS Well-Architected assessment
+- Research-objective traceability
+- Final findings and technical conclusions
+
+Research objective status:
+Objective 1 - Hybrid connectivity: ACHIEVED
+Objective 2 - Routing and resilience: ACHIEVED
+Objective 3 - Security: ACHIEVED WITH OPERATIONAL FINDING
+Objective 4 - Performance: ACHIEVED
+Objective 5 - Monitoring and observability: ACHIEVED
+Objective 6 - Infrastructure reproducibility: PARTIALLY ACHIEVED
+Objective 7 - Cost governance: ACHIEVED
+
+Overall outcome:
+The technical laboratory is substantially complete.
+
+The AWS Site-to-Site VPN architecture successfully demonstrated secure,
+private, dual-tunnel hybrid connectivity between the simulated
+on-premises environment and AWS.
+
+Testing also identified important operational findings involving:
+- Linux VTI source-address selection;
+- MTU constraints;
+- latency and throughput variability;
+- control-plane versus data-plane recovery;
+- multi-layer observability;
+- mutable AMI reproducibility risk; and
+- persistent AWS connectivity cost.
+
+No additional AWS infrastructure is required unless a specific evidence
+gap is identified during dissertation writing.
+
+Next phase:
+Sprint 13 - Results and Analysis Consolidation
+
+Status:
+SPRINT 12 COMPLETE
+
+Generated:
+2026-08-25 21:37:06 +01:00
+============================================================

@@ -1,0 +1,370 @@
+============================================================
+Sprint 12 - Research Objectives Traceability Matrix
+============================================================
+
+Purpose
+-------
+Demonstrate how the dissertation research objectives were evaluated
+through implementation, experimental testing and collected evidence.
+
+The matrix connects:
+Research Objective -> Method -> Evidence -> Result -> Evaluation
+
+
+OBJECTIVE 1
+-----------
+Research objective:
+Design and implement secure hybrid connectivity between a simulated
+on-premises environment and an AWS VPC using AWS Site-to-Site VPN.
+
+Method:
+- Terraform-based AWS infrastructure deployment
+- Private AWS VPC and subnet deployment
+- Private EC2 test endpoint
+- Ubuntu strongSwan Customer Gateway
+- AWS Site-to-Site VPN configuration
+- Two IPsec VPN tunnels
+
+Primary evidence:
+- S4-011-vpc-foundation-apply.txt
+- S5-005-private-ec2-apply.txt
+- S6-005-vpn-foundation-apply.txt
+- S6-011-dual-vpn-final-validation.txt
+- S6-012-aws-dual-vpn-tunnels-up.png
+
+Observed result:
+- AWS VPC 10.10.0.0/16 was successfully created.
+- The private EC2 workload endpoint was reachable at 10.10.2.188.
+- Simulated on-premises network 192.168.200.0/24 successfully exchanged
+  traffic with AWS.
+- Both AWS VPN tunnels reached an operational state.
+- The EC2 endpoint did not require a public IP address.
+
+Evaluation:
+ACHIEVED
+
+Research implication:
+The implementation demonstrated that secure routed hybrid connectivity
+could be established between the simulated on-premises environment and
+a private AWS workload using AWS Site-to-Site VPN.
+
+
+OBJECTIVE 2
+-----------
+Research objective:
+Evaluate the routing and resilience behaviour of the dual-tunnel VPN
+architecture under controlled failure and recovery conditions.
+
+Method:
+- Route metric inspection
+- Controlled tunnel-path changes
+- Continuous ICMP monitoring
+- Tunnel failure observation
+- Tunnel recovery observation
+- Controlled strongSwan service restart
+
+Primary evidence:
+- S7-005-automated-failover-ping.txt
+- S7-006-automated-failover-state.txt
+- S7-009-automated-failover-timing.txt
+- S7-010-controlled-failover-final-state.txt
+- S11-010-restart-connectivity-monitor.txt
+- S11-011-strongswan-restart-recovery.txt
+- S11-012-strongswan-recovery-analysis.txt
+
+Observed result:
+- Tunnel1 was normally preferred using route metric 100.
+- Tunnel2 was configured as the secondary route using metric 200.
+- Traffic could be moved to the secondary tunnel.
+- strongSwan automatically reconstructed both tunnels after a
+  controlled service restart.
+- Both tunnels were established approximately seven seconds after the
+  restart was initiated.
+- Continuous 200 ms monitoring observed three missing ICMP probes,
+  representing approximately 0.6 seconds of observable interruption.
+
+Evaluation:
+ACHIEVED
+
+Research implication:
+The architecture demonstrated automatic recovery within the experimental
+scope and showed that control-plane recovery time can differ from the
+duration of application-visible connectivity interruption.
+
+
+OBJECTIVE 3
+-----------
+Research objective:
+Evaluate security controls applied to hybrid traffic between the
+simulated on-premises network and AWS.
+
+Method:
+- Security Group inspection
+- Network ACL inspection
+- Private endpoint validation
+- ICMP testing
+- TCP port testing
+- Source-address controlled testing
+- tcpdump packet capture
+- VPC Flow Log correlation
+
+Primary evidence:
+- S9-001-security-groups.json
+- S9-002-network-acls.json
+- S9-009-ec2-security-group-rules.json
+- S9-010-security-group-inbound-summary.txt
+- S9-012-ssh-source-address-packet-capture.txt
+- S9-013-tcp-source-address-security-validation.txt
+- S9-026-vti-source-flow-log.json
+- S9-027-onprem-source-flow-log.json
+
+Observed result:
+- TCP/22 and ICMP were authorised from 192.168.200.0/24.
+- TCP/22 without explicit source selection timed out.
+- Packet capture showed that the failed traffic used VTI link-local
+  address 169.254.94.170.
+- TCP/22 explicitly sourced from 192.168.200.128 succeeded.
+- The successful TCP three-way handshake was observed in tcpdump.
+- VPC Flow Logs provided AWS-side corroborating network evidence.
+
+Evaluation:
+ACHIEVED WITH OPERATIONAL FINDING
+
+Research implication:
+The experiment demonstrated that AWS Security Group enforcement worked
+as configured, while also identifying Linux source-address selection as
+an important factor in route-based VPN application connectivity.
+
+
+OBJECTIVE 4
+-----------
+Research objective:
+Measure the performance characteristics of the AWS Site-to-Site VPN
+architecture.
+
+Method:
+- Repeated ICMP latency measurements
+- Packet-loss measurement
+- MTU boundary testing
+- Repeated TCP throughput transfers
+- Longer sustained TCP transfer tests
+- Tunnel1 and Tunnel2 comparison
+
+Primary evidence:
+- S9-008-mtu-boundary-validation.txt
+- S10-001-tunnel1-performance-baseline.txt
+- S10-002-tunnel1-repeated-latency.txt
+- S10-003-tunnel2-repeated-latency.txt
+- S10-004-latency-comparison-summary.txt
+- S10-015-tunnel1-repeated-throughput.txt
+- S10-016-tunnel2-repeated-throughput.txt
+- S10-019-tunnel1-256mb-throughput.txt
+- S10-020-tunnel2-256mb-throughput.txt
+- S10-021-256mb-throughput-comparison-summary.txt
+
+Observed result:
+- 500 ICMP probes per tunnel completed with 0% packet loss during the
+  repeated latency experiment.
+- Tunnel1 mean run-average RTT was approximately 14.67 ms.
+- Tunnel2 mean run-average RTT was approximately 7.80 ms.
+- Transient latency spikes were observed.
+- Stable TCP throughput was generally approximately 90-110 Mbps.
+- Longer transfers demonstrated temporal throughput variation.
+- VPN encapsulation introduced an observable MTU constraint.
+
+Evaluation:
+ACHIEVED
+
+Research implication:
+The VPN delivered reliable packet transport during the measured periods,
+but performance was not constant. Internet-path conditions, latency
+variation and MTU constraints remain important considerations for
+hybrid-cloud workload design.
+
+
+OBJECTIVE 5
+-----------
+Research objective:
+Evaluate monitoring and observability mechanisms for detecting and
+diagnosing VPN behaviour.
+
+Method:
+- CloudWatch VPN metrics
+- AWS VPN tunnel logging
+- CloudWatch log analysis
+- VPC Flow Logs
+- AWS CLI state inspection
+- Linux ipsec, ip route, ping and tcpdump diagnostics
+
+Primary evidence:
+- S8-001-cloudwatch-vpn-metrics.json
+- S8-009-tunnel1-cloudwatch-events.json
+- S8-017-tunnel1-down-aws-state.txt
+- S8-018-tunnel1-down-cloudwatch-events.json
+- S8-020-tunnel1-recovery-cloudwatch-events.json
+- S8-022-recovery-observability-summary.txt
+- S9-025-ec2-flow-log-events.json
+- S9-026-vti-source-flow-log.json
+- S9-027-onprem-source-flow-log.json
+
+Observed result:
+- AWS-native telemetry exposed VPN tunnel state and events.
+- Failure and recovery could be observed from AWS.
+- VPC Flow Logs exposed network-flow behaviour.
+- Host-level Linux tools provided packet, route and source-address
+  visibility not available from a single AWS telemetry source.
+
+Evaluation:
+ACHIEVED
+
+Research implication:
+A multi-layer observability approach provided stronger diagnostic
+capability than relying exclusively on either cloud-native or
+host-level monitoring.
+
+
+OBJECTIVE 6
+-----------
+Research objective:
+Assess the reproducibility of the experimental infrastructure using
+Infrastructure as Code.
+
+Method:
+- Terraform configuration
+- terraform validate
+- terraform fmt -check
+- refresh-only plan
+- normal Terraform drift plan
+- AMI comparison against AWS SSM Parameter Store
+
+Primary evidence:
+- S11-001-terraform-environment-baseline.txt
+- S11-002-terraform-validation.txt
+- S11-003-terraform-format-validation.txt
+- S11-004-terraform-refresh-only-plan.txt
+- S11-005-terraform-configuration-drift-plan.txt
+- S11-006-ami-reproducibility-investigation.txt
+- S11-007-ec2-ami-selection-iac.txt
+- S11-008-terraform-reproducibility-finding-summary.txt
+
+Observed result:
+- Terraform configuration validated successfully.
+- Formatting checks passed.
+- The infrastructure could be represented and reviewed as code.
+- A normal plan proposed replacement of the EC2 test endpoint.
+- The deployed EC2 AMI differed from the current value returned by the
+  mutable Amazon Linux 'latest' SSM parameter.
+- Terraform proposed:
+  1 to add, 0 to change, 1 to destroy.
+
+Evaluation:
+PARTIALLY ACHIEVED
+
+Research implication:
+Infrastructure as Code substantially improved repeatability, but strict
+experimental reproducibility was reduced by dependence on a mutable
+external AMI reference.
+
+Recommended improvement:
+Pin an immutable AMI identifier or explicitly controlled release when
+deterministic reproduction is required.
+
+
+OBJECTIVE 7
+-----------
+Research objective:
+Evaluate operational cost awareness and cost-governance mechanisms for
+the hybrid AWS laboratory.
+
+Method:
+- AWS billing alarm
+- CloudWatch EstimatedCharges
+- AWS Cost Explorer
+- Cost-by-service analysis
+- VPC usage-type analysis
+
+Primary evidence:
+- S11-013-billing-alarm-state.json
+- S11-014-estimated-charges-history.json
+- S11-015-august-cost-by-service.json
+- S11-016-august-cost-by-service-summary.txt
+- S11-017-vpc-cost-by-usage-type.json
+- S11-018-vpc-cost-breakdown-summary.txt
+- S11-019-aws-cost-investigation-finding-summary.txt
+- sprint-11-billing-alarm.png
+- sprint-11-billing-cost-summary.png
+
+Observed result:
+- The configured AWS billing threshold was exceeded.
+- The notification mechanism operated successfully.
+- VPC-related services represented the largest technical cost category.
+- Persistent connectivity infrastructure generated cost independently
+  of traffic volume.
+
+Evaluation:
+ACHIEVED
+
+Research implication:
+Cost governance is an operational characteristic of hybrid
+connectivity rather than an administrative afterthought. Persistent
+Site-to-Site VPN resources can generate ongoing costs even when
+application traffic is limited.
+
+
+OVERALL RESEARCH OBJECTIVE ASSESSMENT
+-------------------------------------
+
+Objective 1 - Hybrid connectivity implementation:
+ACHIEVED
+
+Objective 2 - Routing, failover and resilience:
+ACHIEVED
+
+Objective 3 - Security evaluation:
+ACHIEVED WITH OPERATIONAL FINDING
+
+Objective 4 - Performance evaluation:
+ACHIEVED
+
+Objective 5 - Monitoring and observability:
+ACHIEVED
+
+Objective 6 - Infrastructure reproducibility:
+PARTIALLY ACHIEVED
+
+Objective 7 - Cost governance:
+ACHIEVED
+
+
+FINAL SYNTHESIS
+---------------
+
+The experimental programme produced evidence addressing all major
+technical evaluation areas defined for the hybrid-connectivity
+laboratory.
+
+The architecture successfully provided private AWS hybrid connectivity
+through two IPsec tunnels and demonstrated measurable resilience,
+security enforcement, monitoring capability and application-level
+performance.
+
+Importantly, the evaluation also produced findings that prevented the
+study from becoming a simple implementation demonstration.
+
+These included:
+- Linux VTI source-address behaviour affecting Security Group matching;
+- measurable VPN MTU constraints;
+- transient latency and throughput variation;
+- a distinction between control-plane recovery and application-visible
+  interruption;
+- mutable AMI selection reducing deterministic Terraform
+  reproducibility; and
+- persistent VPN operating cost despite limited traffic.
+
+The presence of these limitations and trade-offs provides the basis for
+critical analysis of the architecture rather than merely confirming
+that the VPN was operational.
+
+Generated:
+2026-08-25 21:11:26 +01:00
+============================================================

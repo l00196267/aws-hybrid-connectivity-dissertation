@@ -1,0 +1,434 @@
+============================================================
+Sprint 12 - Final Technical Conclusion
+============================================================
+
+Purpose
+-------
+Provide the final evidence-based technical conclusion of the AWS hybrid
+connectivity experiment.
+
+This conclusion synthesises the implementation, testing and evaluation
+completed across the dissertation laboratory.
+
+
+1. TECHNICAL QUESTION
+---------------------
+
+The experiment evaluated whether a secure, observable and resilient
+hybrid connection could be implemented between a simulated on-premises
+environment and a private AWS VPC using AWS Site-to-Site VPN, while also
+examining routing, performance, security, recovery, reproducibility and
+operational cost.
+
+
+2. IMPLEMENTATION OUTCOME
+-------------------------
+
+The architecture was successfully implemented.
+
+The environment consisted of:
+
+AWS network:
+10.10.0.0/16
+
+Simulated on-premises network:
+192.168.200.0/24
+
+Customer Gateway:
+Ubuntu Linux running strongSwan
+
+AWS connectivity:
+AWS Site-to-Site VPN
+
+VPN design:
+Two IPsec tunnels
+
+AWS workload:
+Private EC2 endpoint at 10.10.2.188
+
+Infrastructure definition:
+Terraform
+
+Monitoring and diagnostics:
+CloudWatch, AWS VPN logging, VPC Flow Logs, AWS CLI and Linux network
+tools.
+
+The EC2 endpoint remained privately addressed and was reachable from
+the simulated on-premises environment through the VPN.
+
+
+3. CONNECTIVITY AND ROUTING CONCLUSION
+--------------------------------------
+
+Both AWS VPN tunnels were successfully established and capable of
+carrying traffic.
+
+The routing configuration used:
+
+Tunnel1 metric 100
+Tunnel2 metric 200
+
+This created a deterministic primary and secondary path.
+
+Controlled route and failure experiments demonstrated that traffic
+could move between the two VPN tunnels and that the intended primary
+path could be restored following recovery.
+
+Conclusion:
+The dual-tunnel route-based VPN design provided functional and
+controllable hybrid connectivity within the laboratory scope.
+
+
+4. SECURITY CONCLUSION
+----------------------
+
+The AWS workload was protected using private addressing and AWS
+Security Group controls.
+
+SSH and ICMP access were restricted to the simulated on-premises
+network.
+
+Testing identified an important operational dependency.
+
+When TCP traffic was generated without explicit source binding, Linux
+selected the VTI link-local address:
+
+169.254.94.170
+
+This address did not match the CIDR authorised by the EC2 Security
+Group.
+
+The resulting TCP connection timed out.
+
+When the connection was explicitly sourced from:
+
+192.168.200.128
+
+TCP/22 succeeded.
+
+Packet capture and AWS-side Flow Log evidence supported this finding.
+
+Conclusion:
+The AWS security controls operated as configured, but successful
+application connectivity depended on the actual packet source address
+presented to the cloud security policy.
+
+This demonstrates that VPN tunnel status alone is insufficient for
+validating secure application connectivity.
+
+
+5. PERFORMANCE CONCLUSION
+-------------------------
+
+Repeated ICMP testing demonstrated reliable packet delivery during the
+measured test periods.
+
+For the repeated latency experiment:
+
+Tunnel1:
+500 probes
+0% packet loss
+Mean of run-average RTTs approximately 14.67 ms
+
+Tunnel2:
+500 probes
+0% packet loss
+Mean of run-average RTTs approximately 7.80 ms
+
+Despite zero packet loss, transient latency spikes occurred.
+
+Maximum observed RTT:
+
+Tunnel1:
+339.970 ms
+
+Tunnel2:
+132.728 ms
+
+TCP throughput tests demonstrated that the VPN generally supported
+approximately 90-110 Mbps during stable periods.
+
+Longer 256 MiB transfers demonstrated greater temporal variability.
+
+Tunnel1 sustained-transfer mean:
+approximately 85.33 Mbps
+
+Tunnel2 sustained-transfer mean:
+approximately 99.48 Mbps
+
+The experiment does not support a conclusion that Tunnel2 is inherently
+faster than Tunnel1.
+
+Instead, the results demonstrate variable performance over an
+Internet-based encrypted path.
+
+Conclusion:
+The Site-to-Site VPN provided usable and reliable performance for the
+tested environment, but latency and throughput were not constant.
+
+
+6. MTU CONCLUSION
+-----------------
+
+MTU testing demonstrated an effective packet-size constraint across the
+encrypted VPN path.
+
+ICMP payloads through 1380 bytes succeeded.
+
+A 1400-byte payload with fragmentation prohibited generated:
+
+message too long, mtu=1419
+
+Conclusion:
+VPN encapsulation introduced an effective MTU constraint that must be
+considered during application design and troubleshooting.
+
+
+7. RESILIENCE CONCLUSION
+------------------------
+
+The architecture demonstrated automatic VPN recovery.
+
+During a controlled strongSwan service restart:
+
+- strongSwan restarted successfully;
+- both VPN tunnels automatically reconstructed;
+- both tunnels were ESTABLISHED approximately seven seconds after the
+  restart was initiated;
+- no manual tunnel reconstruction was required.
+
+Continuous ICMP monitoring at approximately 200 ms intervals recorded:
+
+150 packets transmitted
+147 packets received
+3 packets lost
+
+This corresponded to approximately 0.6 seconds of observable
+data-plane interruption.
+
+Conclusion:
+The experiment demonstrated a significant distinction between complete
+control-plane recovery and application-visible interruption.
+
+Full tunnel reconstruction required approximately seven seconds, while
+the observed interruption to continuously monitored traffic was much
+shorter.
+
+
+8. OBSERVABILITY CONCLUSION
+---------------------------
+
+AWS-native monitoring provided useful visibility into VPN state,
+failure and recovery.
+
+CloudWatch provided VPN metrics and logs.
+
+VPC Flow Logs provided network-flow evidence.
+
+Linux tools including:
+
+ipsec
+ip route
+ping
+tcpdump
+
+provided local packet, routing and source-address evidence.
+
+Conclusion:
+The strongest troubleshooting capability resulted from correlating
+multiple observability layers.
+
+No single monitoring source provided complete visibility into the
+behaviour of the hybrid connection.
+
+
+9. REPRODUCIBILITY CONCLUSION
+-----------------------------
+
+Terraform successfully represented the AWS infrastructure as code.
+
+The configuration passed:
+
+terraform validate
+
+and:
+
+terraform fmt -check
+
+However, later evaluation identified a reproducibility issue.
+
+The EC2 AMI was resolved using the mutable AWS SSM parameter:
+
+/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+Running EC2 AMI:
+ami-062a8901a5ddcf280
+
+Later SSM-resolved AMI:
+ami-01a47a61359451e7d
+
+The resulting Terraform plan proposed:
+
+1 to add
+0 to change
+1 to destroy
+
+Conclusion:
+Infrastructure as Code improved repeatability but did not guarantee
+deterministic reproduction because an external mutable dependency was
+used.
+
+The experimental environment would be more reproducible if the AMI
+were pinned to an immutable identifier or controlled version.
+
+
+10. COST CONCLUSION
+-------------------
+
+AWS cost monitoring successfully detected laboratory expenditure.
+
+The configured billing alarm exceeded its threshold.
+
+Cost analysis identified Amazon Virtual Private Cloud as the largest
+technical service category during the measured billing period.
+
+The experiment showed that hybrid connectivity infrastructure can
+generate persistent cost even when traffic volume is low.
+
+Conclusion:
+Cost governance should be considered part of hybrid-cloud architecture
+and operations rather than treated only as a post-deployment financial
+activity.
+
+
+11. OVERALL TECHNICAL FINDING
+-----------------------------
+
+The laboratory successfully demonstrated that AWS Site-to-Site VPN can
+provide secure private connectivity between a simulated on-premises
+environment and AWS while supporting:
+
+- dual encrypted VPN tunnels;
+- deterministic routing preference;
+- automatic recovery;
+- private workload connectivity;
+- cloud and host-level monitoring;
+- security-policy enforcement;
+- measurable application-level performance; and
+- Infrastructure as Code deployment.
+
+However, the experiments also demonstrated that successful VPN
+deployment does not automatically imply an operationally complete
+hybrid architecture.
+
+Important technical considerations identified during the evaluation
+included:
+
+- source-address selection;
+- Security Group policy matching;
+- MTU constraints;
+- latency variability;
+- throughput variability;
+- control-plane versus data-plane recovery;
+- observability across multiple layers;
+- mutable Infrastructure as Code dependencies; and
+- persistent operating cost.
+
+
+12. FINAL ANSWER
+----------------
+
+Within the scope of this dissertation laboratory, the AWS Site-to-Site
+VPN architecture successfully met the primary objective of providing
+secure and resilient hybrid connectivity between the simulated
+on-premises environment and a private AWS VPC.
+
+The experiments demonstrated that the architecture was technically
+functional, recoverable and observable.
+
+At the same time, the evaluation identified measurable limitations and
+operational trade-offs.
+
+The most significant conclusion is therefore not simply that the VPN
+worked.
+
+The stronger conclusion is that the quality of hybrid-cloud
+connectivity must be evaluated across multiple dimensions:
+
+security,
+routing,
+resilience,
+performance,
+MTU behaviour,
+observability,
+reproducibility,
+and cost.
+
+The dissertation evidence shows that these dimensions interact with one
+another and can materially affect application behaviour even when the
+underlying IPsec tunnels report an operational state.
+
+
+13. SCOPE OF THE CONCLUSION
+---------------------------
+
+These findings apply to the experimental architecture evaluated in this
+study.
+
+They should not be interpreted as universal performance guarantees for
+AWS Site-to-Site VPN.
+
+The laboratory used:
+
+- a simulated on-premises Customer Gateway;
+- one Internet connection;
+- one AWS Region;
+- one private test workload; and
+- limited-duration performance measurements.
+
+Future work could extend the evaluation through:
+
+- multiple Internet service providers;
+- physical enterprise Customer Gateway appliances;
+- dynamic routing;
+- Direct Connect comparison;
+- multi-region testing;
+- longer-duration performance measurements; and
+- application-specific workloads.
+
+
+FINAL TECHNICAL ASSESSMENT
+--------------------------
+
+IMPLEMENTATION:
+SUCCESSFUL
+
+CONNECTIVITY:
+SUCCESSFUL
+
+SECURITY:
+SUCCESSFUL WITH SOURCE-ADDRESS OPERATIONAL CONSIDERATION
+
+RELIABILITY:
+SUCCESSFUL WITH MEASURABLE RECOVERY
+
+PERFORMANCE:
+SUCCESSFUL WITH TEMPORAL VARIABILITY
+
+OBSERVABILITY:
+SUCCESSFUL
+
+INFRASTRUCTURE REPRODUCIBILITY:
+PARTIALLY SUCCESSFUL
+
+COST GOVERNANCE:
+SUCCESSFUL
+
+OVERALL:
+THE CORE TECHNICAL OBJECTIVES OF THE AWS HYBRID CONNECTIVITY
+EXPERIMENT WERE ACHIEVED, WHILE THE TESTING IDENTIFIED PRACTICAL
+LIMITATIONS AND TRADE-OFFS SUITABLE FOR CRITICAL DISSERTATION ANALYSIS.
+
+Generated:
+2026-08-25 21:30:58 +01:00
+============================================================

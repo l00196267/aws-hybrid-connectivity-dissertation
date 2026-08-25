@@ -1,0 +1,287 @@
+============================================================
+Sprint 12 - AWS Well-Architected Framework Mapping
+============================================================
+
+Purpose
+-------
+Map the experimentally observed characteristics of the hybrid
+connectivity architecture to relevant AWS Well-Architected Framework
+pillars.
+
+This assessment is based only on evidence collected during the
+dissertation laboratory. It is not intended to represent a complete
+formal AWS Well-Architected Review.
+
+
+1. OPERATIONAL EXCELLENCE
+-------------------------
+
+Relevant experimental evidence:
+- Terraform-based infrastructure deployment
+- Terraform validation and formatting checks
+- CloudWatch VPN logging
+- VPC Flow Logs
+- Linux route and packet-level diagnostics
+- Controlled strongSwan restart testing
+- Cost and billing monitoring
+
+Strengths observed:
+- Infrastructure configuration was represented as code.
+- Operational state could be inspected using AWS CLI and Linux tools.
+- VPN tunnel failures and recoveries were observable.
+- Controlled failure testing produced repeatable evidence.
+- Billing alarms provided operational awareness of unexpected cost.
+
+Operational finding:
+The combination of Infrastructure as Code, monitoring, structured
+evidence collection and controlled recovery testing improved the
+ability to understand and operate the hybrid environment.
+
+Improvement identified:
+Operational procedures should avoid mutable external dependencies such
+as a continuously changing 'latest' AMI when deterministic laboratory
+reproduction is required.
+
+Assessment:
+PARTIALLY ALIGNED / IMPROVEMENT IDENTIFIED
+
+
+2. SECURITY
+-----------
+
+Relevant experimental evidence:
+- Private EC2 endpoint without public addressing
+- Security Group restrictions
+- Network ACL inspection
+- SSH source-address validation
+- VPC Flow Logs
+- IPsec Site-to-Site VPN encryption
+- Packet-capture validation
+
+Strengths observed:
+- The AWS workload endpoint was deployed privately.
+- Access was restricted to the simulated on-premises address space.
+- AWS Security Groups enforced source-based policy.
+- IPsec provided encrypted connectivity between environments.
+- Flow Logs and packet captures provided evidence of traffic behaviour.
+
+Security finding:
+A TCP connection sourced from the VTI link-local address failed while
+the same connection explicitly sourced from 192.168.200.128 succeeded.
+
+This demonstrated that security-policy effectiveness depends on the
+actual source identity presented to AWS controls, not only on the
+existence of a valid VPN tunnel.
+
+Improvement identified:
+Production designs should explicitly validate routing and source-address
+behaviour so that intended security boundaries are consistently
+enforced.
+
+Assessment:
+ALIGNED WITH OPERATIONAL CONSIDERATION
+
+
+3. RELIABILITY
+--------------
+
+Relevant experimental evidence:
+- Dual AWS Site-to-Site VPN tunnels
+- Primary and secondary route metrics
+- Controlled failover testing
+- Repeated connectivity tests
+- strongSwan service restart test
+- Automatic tunnel reconstruction
+
+Strengths observed:
+- Two independent AWS VPN tunnel endpoints were available.
+- Route metrics provided deterministic path preference.
+- Connectivity survived controlled tunnel changes.
+- Both tunnels automatically re-established after strongSwan restart.
+- Manual tunnel reconstruction was not required.
+
+Measured recovery observation:
+- Full dual-tunnel control-plane recovery occurred in approximately
+  seven seconds following strongSwan restart.
+- Continuous ICMP monitoring observed three missing 200 ms probes.
+- Approximate observed data-plane interruption was 0.6 seconds.
+
+Reliability finding:
+The experiment demonstrated that control-plane recovery duration and
+application-visible disruption can differ significantly.
+
+Improvement identified:
+A production implementation should include automated route-health
+detection, formal availability objectives and broader failure-domain
+testing.
+
+Assessment:
+STRONGLY ALIGNED FOR THE EXPERIMENTAL SCOPE
+
+
+4. PERFORMANCE EFFICIENCY
+-------------------------
+
+Relevant experimental evidence:
+- Repeated latency testing
+- Packet-loss measurement
+- MTU boundary testing
+- Repeated TCP throughput testing
+- Longer 256 MiB sustained transfers
+- Comparison between Tunnel1 and Tunnel2
+
+Strengths observed:
+- Both tunnels delivered 500 latency probes without packet loss during
+  the repeated performance experiment.
+- TCP throughput generally reached approximately 90-110 Mbps during
+  stable periods.
+- Both VPN tunnels were capable of carrying sustained application
+  traffic.
+
+Performance findings:
+- Transient latency spikes occurred.
+- Throughput varied between test runs.
+- MTU constraints were observable across the encrypted path.
+- Tunnel-to-tunnel performance differences were not consistent enough
+  to establish inherent superiority of either tunnel.
+
+Improvement identified:
+Production evaluation would require longer observation periods,
+different workload profiles and measurements from more than one
+Internet access path.
+
+Assessment:
+ALIGNED WITH MEASURED LIMITATIONS
+
+
+5. COST OPTIMIZATION
+--------------------
+
+Relevant experimental evidence:
+- AWS billing alarm
+- EstimatedCharges CloudWatch metric
+- Cost Explorer service breakdown
+- VPC usage-type analysis
+- Billing screenshots
+
+Strengths observed:
+- Cost monitoring was configured before the experiment was complete.
+- A billing threshold triggered successfully.
+- Service-level cost analysis identified the main cost contributors.
+- VPN infrastructure cost was distinguishable from traffic cost.
+
+Cost finding:
+Persistent VPC/VPN infrastructure represented a significant proportion
+of the laboratory cost despite relatively small traffic volumes.
+
+This demonstrated that availability-oriented hybrid infrastructure can
+incur ongoing cost independently of workload utilisation.
+
+Improvement identified:
+Laboratory and production environments should consider scheduled
+resource lifecycle management, tagging, budget thresholds and deliberate
+retention of continuously billed connectivity resources.
+
+Assessment:
+ALIGNED WITH COST TRADE-OFF IDENTIFIED
+
+
+6. SUSTAINABILITY
+-----------------
+
+Relevant experimental evidence:
+- Limited-duration laboratory environment
+- Resource-cost investigation
+- Private EC2 test endpoint
+- Controlled experimental workload
+
+Observation:
+The experiment did not directly measure energy consumption or carbon
+impact.
+
+However, cost analysis demonstrated that resources could continue to
+consume cloud capacity and incur cost even during periods of low
+traffic.
+
+Improvement identified:
+Temporary research environments should be decommissioned when testing
+is complete, and production architectures should avoid continuously
+running unnecessary resources.
+
+Assessment:
+LIMITED EVIDENCE / INDIRECTLY ASSESSED
+
+
+7. WELL-ARCHITECTED SYNTHESIS
+-----------------------------
+
+Operational Excellence:
+The environment was observable, testable and largely defined through
+Infrastructure as Code, although mutable AMI resolution reduced strict
+reproducibility.
+
+Security:
+Private addressing, IPsec encryption, Security Groups and traffic
+logging provided layered security controls, while source-address testing
+identified an important operational dependency.
+
+Reliability:
+Dual tunnels, route preference and automatic strongSwan recovery
+provided strong resilience within the experimental scope.
+
+Performance Efficiency:
+The VPN provided reliable packet delivery and usable TCP throughput,
+although latency, throughput and MTU behaviour demonstrated normal
+Internet-based VPN constraints.
+
+Cost Optimization:
+Billing alarms and detailed cost analysis successfully identified the
+ongoing cost implications of maintaining hybrid connectivity.
+
+Sustainability:
+The project provided limited direct sustainability evidence but
+highlighted the importance of removing unnecessary persistent
+laboratory resources.
+
+
+8. OVERALL WELL-ARCHITECTED ASSESSMENT
+--------------------------------------
+
+The experimental architecture demonstrated meaningful alignment with
+the AWS Well-Architected principles of security, reliability,
+operational visibility, performance evaluation and cost awareness.
+
+The project did not demonstrate that the architecture was universally
+Well-Architected or production-ready.
+
+Instead, the experiments identified both strengths and measurable
+limitations.
+
+The strongest characteristics were:
+- private encrypted connectivity;
+- dual-tunnel resilience;
+- automatic tunnel recovery;
+- layered observability;
+- controlled access enforcement; and
+- evidence-driven performance evaluation.
+
+The most significant improvement areas were:
+- deterministic Infrastructure as Code dependencies;
+- Internet-path performance variability;
+- MTU awareness;
+- source-address behaviour;
+- persistent VPN operating cost; and
+- broader production-scale reliability testing.
+
+Academic interpretation:
+The Well-Architected assessment demonstrates that successful hybrid
+connectivity cannot be evaluated solely by whether an IPsec tunnel
+reaches the UP state.
+
+A meaningful evaluation must also consider security enforcement,
+resilience behaviour, measurable performance, observability,
+reproducibility and operational cost.
+
+Generated:
+2026-08-25 21:07:46 +01:00
+============================================================

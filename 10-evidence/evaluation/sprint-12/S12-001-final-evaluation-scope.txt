@@ -1,0 +1,37 @@
+============================================================
+Sprint 12 - Final Evaluation and Dissertation Synthesis
+============================================================
+
+Purpose:
+Consolidate experimental evidence from the AWS hybrid connectivity
+laboratory into a structured final evaluation.
+
+Evaluation areas:
+
+1. Security
+2. Connectivity and routing
+3. Performance
+4. Resilience and recovery
+5. Monitoring and observability
+6. Infrastructure reproducibility
+7. Cost governance
+
+Research environment:
+AWS VPC:             10.10.0.0/16
+Simulated on-prem:   192.168.200.0/24
+Customer Gateway:    Ubuntu strongSwan
+VPN architecture:    AWS Site-to-Site VPN
+VPN tunnels:         Two IPsec tunnels
+Infrastructure:      Terraform
+Monitoring:          CloudWatch / AWS CLI / Linux tooling
+
+Sprint 12 objective:
+Produce a final evidence-based assessment of the hybrid architecture
+using measurements collected during the dissertation experiments.
+
+No new result should be introduced without supporting experimental
+evidence.
+
+Created:
+2026-08-25 20:58:52 +01:00
+============================================================

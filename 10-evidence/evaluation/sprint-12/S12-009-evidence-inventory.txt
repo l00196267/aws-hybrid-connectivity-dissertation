@@ -1,0 +1,14 @@
+
+Name                                                Length LastWriteTime      
+----                                                ------ -------------      
+S12-001-final-evaluation-scope.txt                    1127 25/08/2026 20:58:52
+S12-002-complete-evidence-inventory.txt              42108 25/08/2026 20:59:27
+S12-003-final-experimental-evaluation-matrix.txt      7615 25/08/2026 21:05:06
+S12-004-aws-well-architected-mapping.txt              9300 25/08/2026 21:07:46
+S12-005-research-objectives-traceability-matrix.txt  11435 25/08/2026 21:11:26
+S12-006-final-findings-and-contributions-matrix.txt  15295 25/08/2026 21:18:37
+S12-007-final-technical-conclusion.txt               10844 25/08/2026 21:30:58
+S12-008-sprint-12-completion-summary.txt              1885 25/08/2026 21:37:06
+
+
+

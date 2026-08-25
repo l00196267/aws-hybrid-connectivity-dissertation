@@ -1,0 +1,253 @@
+============================================================
+Sprint 12 - Final Experimental Evaluation Matrix
+============================================================
+
+1. CONNECTIVITY AND ROUTING
+---------------------------
+Evidence:
+- S6-011 dual VPN final validation
+- Sprint 7 failover and repeated tests
+- S11-009/S11-012 operational recovery evidence
+
+Observed result:
+- Both AWS Site-to-Site VPN tunnels established successfully.
+- 10.10.0.0/16 was reachable from simulated on-premises 192.168.200.0/24.
+- Tunnel1 operated as the preferred path using metric 100.
+- Tunnel2 remained available as the secondary path using metric 200.
+- Traffic could be deliberately moved between tunnels.
+
+Assessment:
+PASS
+
+Interpretation:
+The implementation demonstrated functional route-based hybrid
+connectivity with two usable IPsec paths and deterministic route
+preference.
+
+
+2. SECURITY
+-----------
+Evidence:
+- S9-001 security groups
+- S9-002 network ACLs
+- S9-009/S9-010 SG rule validation
+- S9-012/S9-013 packet/source-address validation
+- S9-026/S9-027 VPC Flow Log correlation
+
+Observed result:
+- Private EC2 had no public IP.
+- SSH and ICMP were restricted to the simulated on-premises CIDR.
+- TCP/22 failed when Linux selected the VTI link-local source address.
+- TCP/22 succeeded when explicitly sourced from 192.168.200.128.
+- Packet capture and VPC Flow Logs corroborated the behaviour.
+
+Assessment:
+PASS WITH OPERATIONAL FINDING
+
+Interpretation:
+AWS security controls functioned as configured, while the experiment
+demonstrated that source-address selection on route-based VPN interfaces
+can directly affect application connectivity and security-policy
+matching.
+
+
+3. MTU AND PACKET SIZE
+----------------------
+Evidence:
+- S9-008 MTU boundary validation
+
+Observed result:
+- Payload sizes through 1380 bytes succeeded.
+- A 1400-byte ICMP payload failed locally with:
+  message too long, mtu=1419.
+
+Assessment:
+PASS WITH DESIGN CONSTRAINT
+
+Interpretation:
+The VPN introduced an effective MTU constraint that should be considered
+for application traffic and troubleshooting of fragmentation-related
+issues.
+
+
+4. LATENCY AND PACKET DELIVERY
+------------------------------
+Evidence:
+- S10-001 baseline
+- S10-002 Tunnel1 repeated latency
+- S10-003 Tunnel2 repeated latency
+- S10-004 comparison summary
+
+Observed result:
+- 500 probes per tunnel completed with 0% packet loss.
+- Tunnel1 mean of run-average RTTs: approximately 14.67 ms.
+- Tunnel2 mean of run-average RTTs: approximately 7.80 ms.
+- Significant transient latency variation occurred.
+- Maximum observed Tunnel1 RTT: 339.970 ms.
+- Maximum observed Tunnel2 RTT: 132.728 ms.
+
+Assessment:
+PASS WITH PERFORMANCE VARIABILITY
+
+Interpretation:
+Packet delivery was reliable during the test period, but Internet-based
+VPN latency was variable and susceptible to transient spikes.
+
+
+5. TCP THROUGHPUT
+-----------------
+Evidence:
+- S10-014 through S10-021
+
+Observed result:
+- Repeated 64 MiB transfers generally achieved approximately
+  98-117 Mbps.
+- 256 MiB Tunnel1 runs:
+  56.85, 91.71, 107.42 Mbps.
+- 256 MiB Tunnel2 runs:
+  86.96, 105.92, 105.57 Mbps.
+- Tunnel1 sustained mean: approximately 85.33 Mbps.
+- Tunnel2 sustained mean: approximately 99.48 Mbps.
+
+Assessment:
+PASS WITH TEMPORAL VARIABILITY
+
+Interpretation:
+The VPN supported approximately 90-110 Mbps during stable periods.
+Differences between tunnels should be interpreted as experimental
+observations rather than evidence that one AWS tunnel is inherently
+faster.
+
+
+6. RESILIENCE AND RECOVERY
+--------------------------
+Evidence:
+- Sprint 7 controlled failover evidence
+- S11-010 connectivity monitor
+- S11-011 strongSwan restart recovery
+- S11-012 recovery analysis
+
+Observed result:
+- strongSwan automatically reconstructed both AWS VPN tunnels.
+- Both tunnels were ESTABLISHED approximately seven seconds after
+  controlled service restart began.
+- Continuous 200 ms ICMP monitoring recorded three missing probes.
+- Approximate observable data-plane interruption: 0.6 seconds.
+- Manual tunnel reconstruction was not required.
+
+Assessment:
+PASS
+
+Interpretation:
+The architecture demonstrated automatic recovery and highlighted the
+difference between full control-plane recovery time and application-
+visible data-plane interruption.
+
+
+7. MONITORING AND OBSERVABILITY
+-------------------------------
+Evidence:
+- Sprint 8 CloudWatch VPN metrics and VPN logs
+- Sprint 8 failure/recovery log evidence
+- Sprint 9 VPC Flow Logs
+
+Observed result:
+- AWS VPN metrics were available in CloudWatch.
+- VPN logging captured tunnel events.
+- Failure and recovery states were observable from AWS.
+- VPC Flow Logs provided network-level ACCEPT/REJECT evidence.
+- Local Linux tools provided packet-level and route-level validation.
+
+Assessment:
+PASS
+
+Interpretation:
+Combining AWS-native telemetry with host-level tools produced stronger
+diagnostic evidence than either visibility layer alone.
+
+
+8. INFRASTRUCTURE REPRODUCIBILITY
+---------------------------------
+Evidence:
+- S11-001 through S11-008
+
+Observed result:
+- terraform validate succeeded.
+- terraform fmt -check succeeded.
+- A normal Terraform plan proposed EC2 replacement.
+- Running AMI:
+  ami-062a8901a5ddcf280
+- Current SSM 'latest' AMI:
+  ami-01a47a61359451e7d
+- Plan:
+  1 to add, 0 to change, 1 to destroy.
+
+Assessment:
+PARTIAL / IMPROVEMENT REQUIRED
+
+Interpretation:
+Infrastructure as Code improved repeatability, but use of a mutable
+'latest' AMI reference reduced deterministic reproducibility.
+Experimental environments should pin immutable versions where stable
+reproduction is required.
+
+
+9. COST GOVERNANCE
+------------------
+Evidence:
+- S11-013 billing alarm
+- S11-014 estimated charges
+- S11-015/S11-016 cost-by-service
+- S11-017/S11-018 VPC cost breakdown
+- S11-019 cost finding summary
+- Billing screenshots
+
+Observed result:
+- Billing alarm threshold was exceeded.
+- VPC-related charges formed the largest technical cost category.
+- Persistent Site-to-Site VPN infrastructure cost was materially more
+  significant than traffic-transfer cost during the experiment.
+- Cost monitoring successfully alerted the researcher.
+
+Assessment:
+PASS WITH COST TRADE-OFF
+
+Interpretation:
+The laboratory demonstrated that hybrid connectivity has persistent
+availability-related costs even when traffic volume is low. Cost
+monitoring should therefore be treated as part of operational design.
+
+
+10. OVERALL TECHNICAL ASSESSMENT
+--------------------------------
+The experimental environment successfully demonstrated secure hybrid
+connectivity between a simulated on-premises network and a private AWS
+VPC using dual AWS Site-to-Site VPN tunnels.
+
+The principal strengths observed were:
+- private routed connectivity;
+- dual-tunnel availability;
+- automatic recovery;
+- AWS and host-level observability;
+- security-policy enforcement;
+- Terraform-based infrastructure definition; and
+- measurable performance and cost characteristics.
+
+The principal limitations and trade-offs observed were:
+- Internet-path latency variability;
+- VPN MTU constraints;
+- dependence on correct Linux source-address selection;
+- mutable external IaC dependencies affecting reproducibility;
+- persistent VPN cost despite low data-transfer volume; and
+- the use of a simulated rather than physical enterprise on-premises
+  environment.
+
+Overall assessment:
+THE ARCHITECTURE MET THE CORE TECHNICAL OBJECTIVES OF THE EXPERIMENT,
+WHILE THE TESTING IDENTIFIED PRACTICAL SECURITY, PERFORMANCE,
+REPRODUCIBILITY AND COST TRADE-OFFS RELEVANT TO REAL HYBRID-CLOUD
+DEPLOYMENTS.
+
+Generated:
+2026-08-25 21:05:06 +01:00
+============================================================
