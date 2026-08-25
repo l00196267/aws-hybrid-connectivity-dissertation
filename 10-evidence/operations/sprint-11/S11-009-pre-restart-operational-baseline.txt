@@ -1,0 +1,69 @@
+============================================================
+Sprint 11 - Pre-Restart Operational Baseline
+============================================================
+Mon Aug 24 09:05:35 PM UTC 2026
+
+--- strongSwan service state ---
+active
+● strongswan-starter.service - strongSwan IPsec IKEv1/IKEv2 daemon using ipsec.conf
+     Loaded: loaded (/usr/lib/systemd/system/strongswan-starter.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-08-22 19:09:23 IST; 2 days ago
+   Main PID: 1626 (starter)
+      Tasks: 18 (limit: 1867)
+     Memory: 9.3M (peak: 11.0M)
+        CPU: 59.314s
+     CGroup: /system.slice/strongswan-starter.service
+             ├─1626 /usr/lib/ipsec/starter --daemon charon --nofork
+             └─1667 /usr/lib/ipsec/charon
+
+Aug 24 22:05:22 ubuntu-cgw ipsec[1667]: 11[NET] received packet: from [AWS-TUNNEL-1-PUBLIC-IP][4500] to 192.168.200.128[4500] (92 bytes)
+Aug 24 22:05:22 ubuntu-cgw ipsec[1667]: 11[ENC] parsed INFORMATIONAL_V1 request 794394415 [ HASH N(DPD) ]
+Aug 24 22:05:22 ubuntu-cgw ipsec[1667]: 11[ENC] generating INFORMATIONAL_V1 request 3949508061 [ HASH N(DPD_ACK) ]
+Aug 24 22:05:22 ubuntu-cgw ipsec[1667]: 11[NET] sending packet: from 192.168.200.128[4500] to [AWS-TUNNEL-1-PUBLIC-IP][4500] (92 bytes)
+Aug 24 22:05:22 ubuntu-cgw ipsec[1667]: 04[NET] received packet: from [AWS-TUNNEL-2-PUBLIC-IP][4500] to 192.168.200.128[4500] (92 bytes)
+Aug 24 22:05:22 ubuntu-cgw ipsec[1667]: 04[ENC] parsed INFORMATIONAL_V1 request 3617989803 [ HASH N(DPD) ]
+Aug 24 22:05:22 ubuntu-cgw ipsec[1667]: 04[ENC] generating INFORMATIONAL_V1 request 43856630 [ HASH N(DPD_ACK) ]
+Aug 24 22:05:22 ubuntu-cgw charon[1667]: 04[NET] sending packet: from 192.168.200.128[4500] to [AWS-TUNNEL-2-PUBLIC-IP][4500] (92 bytes)
+Aug 24 22:05:23 ubuntu-cgw charon[1667]: 09[NET] received packet: from [AWS-TUNNEL-1-PUBLIC-IP][4500] to 192.168.200.128[4500] (92 bytes)
+Aug 24 22:05:23 ubuntu-cgw charon[1667]: 09[ENC] parsed INFORMATIONAL_V1 request 474428877 [ HASH N(DPD) ]
+Aug 24 22:05:23 ubuntu-cgw charon[1667]: 09[ENC] generating INFORMATIONAL_V1 request 2189085996 [ HASH N(DPD_ACK) ]
+Aug 24 22:05:23 ubuntu-cgw charon[1667]: 09[NET] sending packet: from 192.168.200.128[4500] to [AWS-TUNNEL-1-PUBLIC-IP][4500] (92 bytes)
+Aug 24 22:05:32 ubuntu-cgw charon[1667]: 06[NET] received packet: from [AWS-TUNNEL-2-PUBLIC-IP][4500] to 192.168.200.128[4500] (92 bytes)
+Aug 24 22:05:32 ubuntu-cgw charon[1667]: 06[ENC] parsed INFORMATIONAL_V1 request 2445918857 [ HASH N(DPD) ]
+Aug 24 22:05:32 ubuntu-cgw charon[1667]: 06[ENC] generating INFORMATIONAL_V1 request 3135810375 [ HASH N(DPD_ACK) ]
+Aug 24 22:05:32 ubuntu-cgw charon[1667]: 06[NET] sending packet: from 192.168.200.128[4500] to [AWS-TUNNEL-2-PUBLIC-IP][4500] (92 bytes)
+Aug 24 22:05:33 ubuntu-cgw charon[1667]: 04[NET] received packet: from [AWS-TUNNEL-1-PUBLIC-IP][4500] to 192.168.200.128[4500] (92 bytes)
+Aug 24 22:05:33 ubuntu-cgw charon[1667]: 04[ENC] parsed INFORMATIONAL_V1 request 463982291 [ HASH N(DPD) ]
+Aug 24 22:05:33 ubuntu-cgw charon[1667]: 04[ENC] generating INFORMATIONAL_V1 request 2281105688 [ HASH N(DPD_ACK) ]
+Aug 24 22:05:33 ubuntu-cgw charon[1667]: 04[NET] sending packet: from 192.168.200.128[4500] to [AWS-TUNNEL-1-PUBLIC-IP][4500] (92 bytes)
+
+--- VPN tunnel state ---
+     Tunnel1[14]: ESTABLISHED 4 hours ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+     Tunnel1{136}:  INSTALLED, TUNNEL, reqid 1, ESP in UDP SPIs: c380a5e1_i c866fdfd_o
+     Tunnel2[13]: ESTABLISHED 4 hours ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+     Tunnel2{137}:  INSTALLED, TUNNEL, reqid 2, ESP in UDP SPIs: ccc23c5c_i c3d2b504_o
+
+--- VPN routes ---
+10.10.0.0/16 dev Tunnel1 scope link metric 100 
+10.10.0.0/16 dev Tunnel2 scope link metric 200 
+
+--- Preferred path ---
+10.10.2.188 from 192.168.200.128 dev Tunnel1 uid 1000 
+    cache 
+
+--- Connectivity ---
+PING 10.10.2.188 (10.10.2.188) from 192.168.200.128 : 56(84) bytes of data.
+64 bytes from 10.10.2.188: icmp_seq=1 ttl=127 time=3.89 ms
+64 bytes from 10.10.2.188: icmp_seq=2 ttl=127 time=3.27 ms
+64 bytes from 10.10.2.188: icmp_seq=3 ttl=127 time=3.61 ms
+64 bytes from 10.10.2.188: icmp_seq=4 ttl=127 time=4.68 ms
+64 bytes from 10.10.2.188: icmp_seq=5 ttl=127 time=3.38 ms
+64 bytes from 10.10.2.188: icmp_seq=6 ttl=127 time=3.47 ms
+64 bytes from 10.10.2.188: icmp_seq=7 ttl=127 time=4.31 ms
+64 bytes from 10.10.2.188: icmp_seq=8 ttl=127 time=4.39 ms
+64 bytes from 10.10.2.188: icmp_seq=9 ttl=127 time=3.46 ms
+64 bytes from 10.10.2.188: icmp_seq=10 ttl=127 time=3.46 ms
+
+--- 10.10.2.188 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9015ms
+rtt min/avg/max/mdev = 3.273/3.791/4.678/0.470 ms

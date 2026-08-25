@@ -1,0 +1,38 @@
+============================================================
+Sprint 11 - Controlled strongSwan Restart
+============================================================
+
+--- Before restart ---
+Tue Aug 25 05:21:50 PM UTC 2026
+active
+
+--- Restart initiated ---
+Tue Aug 25 05:21:50 PM UTC 2026
+
+--- systemctl restart returned ---
+Tue Aug 25 05:21:56 PM UTC 2026
+active
+
+--- Waiting for both tunnels ---
+2026-08-25T17:21:56.081Z attempt=1 Tunnel1=0 Tunnel2=0
+2026-08-25T17:21:57.153Z attempt=2 Tunnel1=1 Tunnel2=1
+
+BOTH TUNNELS ESTABLISHED
+Tue Aug 25 05:21:57 PM UTC 2026
+
+--- Final tunnel state ---
+     Tunnel2[2]: ESTABLISHED 1 second ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-2-PUBLIC-IP][[AWS-TUNNEL-2-PUBLIC-IP]]
+     Tunnel2{2}:  INSTALLED, TUNNEL, reqid 2, ESP in UDP SPIs: c6f71713_i c069cadb_o
+     Tunnel1[1]: ESTABLISHED 1 second ago, 192.168.200.128[[REDACTED-CGW-PUBLIC-IP]]...[AWS-TUNNEL-1-PUBLIC-IP][[AWS-TUNNEL-1-PUBLIC-IP]]
+     Tunnel1{1}:  INSTALLED, TUNNEL, reqid 1, ESP in UDP SPIs: cc3d0b72_i c510b51f_o
+
+--- Final routes ---
+10.10.0.0/16 dev Tunnel1 scope link metric 100 
+10.10.0.0/16 dev Tunnel2 scope link metric 200 
+
+--- Preferred path ---
+10.10.2.188 from 192.168.200.128 dev Tunnel1 uid 1000 
+    cache 
+
+--- Final timestamp ---
+Tue Aug 25 05:21:57 PM UTC 2026

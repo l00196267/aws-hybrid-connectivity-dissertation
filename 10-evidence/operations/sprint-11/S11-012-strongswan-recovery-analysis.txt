@@ -1,0 +1,82 @@
+============================================================
+Sprint 11 - strongSwan Restart Recovery Analysis
+============================================================
+
+Test:
+Controlled restart of the simulated on-premises strongSwan
+Customer Gateway while continuously monitoring connectivity
+to the private AWS EC2 endpoint.
+
+Source:
+192.168.200.128
+
+Destination:
+10.10.2.188
+
+Probe interval:
+200 ms
+
+Monitoring results:
+150 packets transmitted
+147 packets received
+3 packets lost
+2% packet loss
+
+Missing ICMP sequence numbers:
+94
+95
+96
+
+Approximate observable data-plane interruption:
+3 consecutive probes x 200 ms = approximately 600 ms
+
+Control-plane timeline:
+Restart initiated:            17:21:50 UTC
+systemctl restart returned:   17:21:56 UTC
+Both tunnels established:     17:21:57 UTC
+
+Approximate service restart duration:
+6 seconds
+
+Approximate complete dual-tunnel recovery:
+7 seconds from restart initiation.
+
+After the service restart returned, both tunnels were confirmed
+ESTABLISHED within approximately one additional second.
+
+Post-recovery state:
+Tunnel1 ESTABLISHED and INSTALLED
+Tunnel2 ESTABLISHED and INSTALLED
+
+Routes:
+10.10.0.0/16 via Tunnel1 metric 100
+10.10.0.0/16 via Tunnel2 metric 200
+
+Preferred path:
+Tunnel1
+
+Manual tunnel intervention:
+Not required.
+
+Finding:
+The strongSwan Customer Gateway automatically reconstructed both
+AWS Site-to-Site VPN tunnels following a controlled service restart.
+
+Although full control-plane recovery required approximately seven
+seconds, the continuously monitored data path experienced only three
+missing 200 ms ICMP probes, corresponding to an observable interruption
+of approximately 0.6 seconds.
+
+This demonstrates a distinction between control-plane recovery time
+and application-visible data-plane interruption.
+
+The experiment also confirmed that the intended resilient routing
+configuration was restored automatically, with Tunnel1 returning as
+the preferred route and Tunnel2 remaining available as the secondary
+path.
+
+Limitation:
+The approximately 0.6 second interruption is derived from discrete
+200 ms ICMP sampling and should therefore be reported as an observed
+measurement rather than an exact outage duration.
+============================================================

@@ -1,0 +1,28 @@
+
+Name                                                  Length LastWriteTime      
+----                                                  ------ -------------      
+S11-001-terraform-environment-baseline.txt              2474 24/08/2026 21:04:02
+S11-002-terraform-validation.txt                         576 24/08/2026 21:04:38
+S11-003-terraform-format-validation.txt                  606 24/08/2026 21:13:32
+S11-004-terraform-refresh-only-plan.txt                16068 24/08/2026 21:21:43
+S11-005-terraform-configuration-drift-plan.txt         18262 24/08/2026 21:56:37
+S11-006-ami-reproducibility-investigation.txt            678 24/08/2026 21:58:27
+S11-007-ec2-ami-selection-iac.txt                       2454 24/08/2026 21:59:12
+S11-008-terraform-reproducibility-finding-summary.txt   2982 24/08/2026 22:03:16
+S11-009-pre-restart-operational-baseline.txt            4605 25/08/2026 20:46:47
+S11-010-restart-connectivity-monitor.txt               12344 25/08/2026 20:46:54
+S11-011-strongswan-restart-recovery.txt                 1234 25/08/2026 20:47:01
+S11-012-strongswan-recovery-analysis.txt                2256 25/08/2026 20:47:11
+S11-013-billing-alarm-state.json                        4046 25/08/2026 19:58:47
+S11-014-estimated-charges-history.json                  6148 25/08/2026 20:00:49
+S11-015-august-cost-by-service.json                    10286 25/08/2026 20:01:44
+S11-016-august-cost-by-service-summary.txt               990 25/08/2026 20:06:30
+S11-017-vpc-cost-by-usage-type.json                    24130 25/08/2026 20:19:40
+S11-018-vpc-cost-breakdown-summary.txt                  1494 25/08/2026 20:20:31
+S11-019-aws-cost-investigation-finding-summary.txt      4280 25/08/2026 20:28:22
+S11-020-sprint-11-completion-summary.txt                8890 25/08/2026 20:32:25
+S11-021-evidence-inventory.txt                          3462 25/08/2026 20:32:55
+vpc-cost-filter.json                                     237 25/08/2026 20:13:18
+
+
+
