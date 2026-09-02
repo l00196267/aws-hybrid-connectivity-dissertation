@@ -1,0 +1,2 @@
+experiment,packets_transmitted,packets_received,packets_lost,packet_loss_pct,probe_interval_ms,observed_data_plane_interruption_s,complete_dual_tunnel_recovery_s
+strongSwan controlled restart,150,147,3,2.0,200,0.6,7.0

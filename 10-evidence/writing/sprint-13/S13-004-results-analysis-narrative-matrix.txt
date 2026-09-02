@@ -1,0 +1,310 @@
+============================================================
+Sprint 13 - Results and Analysis Narrative Matrix
+============================================================
+
+Purpose
+-------
+Translate the experimental measurements into evidence-based analytical
+statements suitable for development into the dissertation Results and
+Analysis chapter.
+
+The distinction maintained throughout this matrix is:
+
+RESULT = what was experimentally observed.
+ANALYSIS = what the observation means in relation to the architecture,
+research objectives and limitations.
+
+------------------------------------------------------------
+1. HYBRID CONNECTIVITY AND ROUTING
+------------------------------------------------------------
+
+RESULT:
+Private connectivity was successfully established between the simulated
+on-premises network (192.168.200.0/24) and the AWS VPC
+(10.10.0.0/16) using AWS Site-to-Site VPN and strongSwan.
+
+Two IPsec tunnels were established and routing metrics were used to
+maintain Tunnel 1 as the preferred path and Tunnel 2 as the secondary
+path.
+
+ANALYSIS:
+The results demonstrate that the laboratory architecture achieved the
+fundamental hybrid-connectivity objective without exposing the private
+EC2 workload directly to the public Internet.
+
+The use of two VPN tunnels also provided a basis for resilience testing
+rather than evaluating connectivity only under normal operating
+conditions.
+
+------------------------------------------------------------
+2. VPN LATENCY
+------------------------------------------------------------
+
+RESULT:
+Tunnel 1:
+Mean run-average RTT = 14.668 ms
+Median run-average RTT = 6.078 ms
+Maximum observed RTT = 339.970 ms
+Packet loss = 0%
+
+Tunnel 2:
+Mean run-average RTT = 7.800 ms
+Median run-average RTT = 5.910 ms
+Maximum observed RTT = 132.728 ms
+Packet loss = 0%
+
+ANALYSIS:
+Both tunnels maintained successful packet delivery during stable
+repeated testing.
+
+Tunnel 2 showed a lower measured mean RTT and lower maximum RTT in this
+experiment. However, the relatively similar medians, combined with
+larger maximum values, indicate that transient latency variation had
+a substantial influence on the arithmetic means.
+
+Therefore, the measurements support a finding of variable
+Internet-based VPN latency rather than a conclusion that one AWS
+tunnel is inherently faster than the other.
+
+------------------------------------------------------------
+3. TCP THROUGHPUT
+------------------------------------------------------------
+
+RESULT:
+During the repeated 64 MiB experiment:
+
+Tunnel 1 mean = 107.91 Mbps
+Tunnel 2 mean = 107.95 Mbps
+
+Difference = approximately 0.05 Mbps.
+
+During the 256 MiB experiment:
+
+Tunnel 1 mean = 85.33 Mbps
+Tunnel 2 mean = 99.48 Mbps
+
+Tunnel 2 was approximately 16.6% higher relative to the Tunnel 1 mean.
+
+ANALYSIS:
+The repeated 64 MiB experiment produced effectively equivalent mean
+throughput between the two VPN tunnels.
+
+The larger 256 MiB test produced a greater difference. However,
+Tunnel 1 ranged from 56.85 Mbps to 107.42 Mbps, demonstrating
+substantial run-to-run variation.
+
+Considering both experiments together provides stronger evidence than
+selecting the 256 MiB result in isolation. The results indicate that
+the laboratory generally achieved approximately 90-110 Mbps during
+stable periods, while transient conditions could materially affect
+individual measurements.
+
+The experiment therefore demonstrates the importance of repeated
+measurements when evaluating VPN performance.
+
+------------------------------------------------------------
+4. MTU BEHAVIOUR
+------------------------------------------------------------
+
+RESULT:
+ICMP payloads from 1388 through 1391 bytes were successfully delivered
+with 0% packet loss.
+
+At a 1392-byte payload, all five probes failed, producing 100% packet
+loss.
+
+ANALYSIS:
+The abrupt transition between successful delivery at 1391 bytes and
+failure at 1392 bytes demonstrates a measurable packet-size boundary
+on the tested VPN path.
+
+This finding is operationally important because applications may
+experience connectivity problems even while ordinary small-packet
+tests remain successful.
+
+The result therefore demonstrates why MTU-aware validation is an
+important component of hybrid VPN testing rather than relying solely
+on basic reachability.
+
+------------------------------------------------------------
+5. RESILIENCE AND RECOVERY
+------------------------------------------------------------
+
+RESULT:
+During the controlled strongSwan restart:
+
+150 probes transmitted
+147 probes received
+3 probes lost
+2% observed packet loss
+
+Probe interval = 200 ms.
+
+Three consecutive probes were lost, corresponding to approximately
+600 ms of observable data-plane interruption.
+
+The strongSwan service restart returned after approximately six
+seconds.
+
+Both VPN tunnels were established approximately seven seconds after
+restart initiation.
+
+No manual tunnel intervention was required.
+
+ANALYSIS:
+The experiment demonstrated automatic reconstruction of the dual-tunnel
+VPN following failure of the simulated Customer Gateway service.
+
+An important result is the difference between approximately seven
+seconds of complete control-plane recovery and approximately 0.6
+seconds of observed application-visible interruption.
+
+This demonstrates that infrastructure recovery time and data-plane
+service interruption are not necessarily equivalent.
+
+The measured 0.6-second value must nevertheless be interpreted as an
+observed approximation because connectivity was sampled at 200 ms
+intervals.
+
+------------------------------------------------------------
+6. SECURITY
+------------------------------------------------------------
+
+RESULT:
+The AWS workload remained in a private subnet and communication from
+the simulated on-premises environment traversed the encrypted
+Site-to-Site VPN.
+
+Security-group, network ACL, routing, packet-capture and VPC Flow Log
+evidence was collected during the security evaluation.
+
+The experiments also identified Linux VTI source-address behaviour as
+an operational security consideration.
+
+ANALYSIS:
+The architecture demonstrated layered network controls rather than
+depending solely on IPsec encryption.
+
+The security experiments showed that hybrid-cloud security depends not
+only on encryption but also on correct routing, source-address
+selection, security-group rules, network ACL behaviour and
+observability.
+
+The VTI source-address finding is particularly useful because it
+demonstrates how host-level networking behaviour can affect assumptions
+made when designing cloud-side access controls.
+
+------------------------------------------------------------
+7. MONITORING AND OBSERVABILITY
+------------------------------------------------------------
+
+RESULT:
+VPN state and recovery behaviour were observed using multiple sources,
+including:
+
+- AWS VPN tunnel state;
+- CloudWatch VPN metrics;
+- CloudWatch VPN logs;
+- VPC Flow Logs;
+- Linux strongSwan state;
+- routing information; and
+- active connectivity probes.
+
+ANALYSIS:
+No single monitoring source provided a complete representation of
+hybrid VPN behaviour.
+
+Combining AWS control-plane information, CloudWatch telemetry,
+network-flow evidence and host-level observations provided stronger
+diagnostic capability.
+
+This supports a multi-layer observability approach for operational
+hybrid connectivity.
+
+------------------------------------------------------------
+8. INFRASTRUCTURE REPRODUCIBILITY
+------------------------------------------------------------
+
+RESULT:
+Terraform was used to provision and manage the AWS laboratory
+infrastructure.
+
+Terraform validation and drift-related testing were completed.
+
+The reproducibility investigation identified mutable AMI selection as
+a limitation.
+
+ANALYSIS:
+Infrastructure as Code substantially improved repeatability,
+traceability and configuration review.
+
+However, reproducibility was not absolute because infrastructure code
+can remain unchanged while an externally resolved machine image
+changes over time.
+
+The experiment therefore demonstrates that reproducibility requires
+both declarative infrastructure configuration and control of external
+dependencies such as machine-image versions.
+
+------------------------------------------------------------
+9. COST GOVERNANCE
+------------------------------------------------------------
+
+RESULT:
+For the measured August period:
+
+Amazon VPC cost = USD 11.8137029552
+Identified VPN usage cost = USD 9.85
+EC2 Compute = USD 3.021
+EC2 Other = USD 0.2479139892
+Amazon S3 = USD 0.0272632769
+Tax = USD 3.47
+
+ANALYSIS:
+Amazon VPC represented the largest infrastructure service cost in the
+recorded laboratory period, with VPN usage forming the dominant
+identified VPC component.
+
+The result demonstrates that persistent hybrid connectivity creates
+time-based cost even where data-transfer volume and workload usage are
+limited.
+
+Cost monitoring therefore forms part of the operational evaluation of
+the architecture rather than being treated solely as an administrative
+concern.
+
+------------------------------------------------------------
+10. SYNTHESISED ANALYSIS
+------------------------------------------------------------
+
+Taken together, the experiments demonstrate that successful hybrid
+connectivity cannot be evaluated through reachability alone.
+
+The implemented architecture successfully provided private
+Site-to-Site VPN connectivity, dual-tunnel operation, automated
+recovery, monitoring and Infrastructure as Code deployment.
+
+However, the experimental evaluation also exposed practical trade-offs
+and limitations involving:
+
+- transient latency variation;
+- throughput variability;
+- MTU constraints;
+- source-address behaviour;
+- differences between control-plane and data-plane recovery;
+- dependency on multiple observability layers;
+- mutable infrastructure dependencies; and
+- recurring VPN cost.
+
+These findings strengthen the evaluation because they demonstrate both
+the capabilities and limitations of the implemented architecture.
+
+The results therefore support an evidence-based assessment of AWS
+Site-to-Site VPN as a viable mechanism for the tested hybrid-cloud
+scenario while avoiding the assumption that successful tunnel
+establishment alone demonstrates production readiness.
+
+============================================================
+Generated:
+2026-08-25 22:30:42 +01:00
+============================================================

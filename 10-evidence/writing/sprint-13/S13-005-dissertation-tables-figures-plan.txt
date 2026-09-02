@@ -1,0 +1,463 @@
+============================================================
+Sprint 13 - Dissertation Tables and Figures Plan
+============================================================
+
+Purpose
+-------
+Define the tables, figures and supporting evidence that should be used
+in the dissertation Results and Analysis chapter.
+
+The objective is to present the strongest experimental evidence clearly
+without filling the dissertation with unnecessary screenshots or raw
+terminal output.
+
+------------------------------------------------------------
+TABLE 1 - VPN LATENCY COMPARISON
+------------------------------------------------------------
+
+Recommended title:
+VPN Tunnel Latency Comparison
+
+Columns:
+Metric | Tunnel 1 | Tunnel 2
+
+Rows:
+Mean run-average RTT | 14.668 ms | 7.800 ms
+Median run-average RTT | 6.078 ms | 5.910 ms
+Maximum observed RTT | 339.970 ms | 132.728 ms
+Packet loss | 0% | 0%
+
+Purpose:
+Demonstrate stable packet delivery while showing latency variability
+between the two Internet-based VPN paths.
+
+Presentation:
+TABLE
+
+Priority:
+HIGH
+
+------------------------------------------------------------
+FIGURE 1 - REPEATED 64 MiB TCP THROUGHPUT
+------------------------------------------------------------
+
+Recommended title:
+TCP Throughput Across Five Repeated 64 MiB Tests
+
+Data:
+
+Run       Tunnel 1       Tunnel 2
+1          98.32         103.99
+2         113.68         109.20
+3         113.31         116.65
+4         110.40         111.83
+5         103.83          98.10
+
+Mean:
+Tunnel 1 = 107.91 Mbps
+Tunnel 2 = 107.95 Mbps
+
+Purpose:
+Visually demonstrate that mean throughput was effectively equivalent
+despite run-to-run variation.
+
+Presentation:
+LINE CHART or GROUPED COLUMN CHART
+
+X-axis:
+Test run
+
+Y-axis:
+Throughput (Mbps)
+
+Priority:
+HIGH
+
+------------------------------------------------------------
+TABLE 2 - TCP THROUGHPUT SUMMARY
+------------------------------------------------------------
+
+Recommended title:
+Summary of VPN TCP Throughput Experiments
+
+Columns:
+Experiment | Tunnel | Mean | Median | Minimum | Maximum
+
+Rows:
+
+64 MiB | Tunnel 1 | 107.91 | 110.40 | 98.32 | 113.68
+64 MiB | Tunnel 2 | 107.95 | 109.20 | 98.10 | 116.65
+
+256 MiB | Tunnel 1 | 85.33 | 91.71 | 56.85 | 107.42
+256 MiB | Tunnel 2 | 99.48 | 105.57 | 86.96 | 105.92
+
+Units:
+Mbps
+
+Purpose:
+Allow direct comparison between the repeated 64 MiB and larger
+256 MiB experiments.
+
+Priority:
+HIGH
+
+------------------------------------------------------------
+FIGURE 2 - 256 MiB THROUGHPUT VARIABILITY
+------------------------------------------------------------
+
+Recommended title:
+TCP Throughput During 256 MiB Transfer Tests
+
+Data:
+
+Run       Tunnel 1       Tunnel 2
+1          56.85          86.96
+2          91.71         105.92
+3         107.42         105.57
+
+Purpose:
+Show the substantial run-to-run variation observed on Tunnel 1 and
+prevent the mean difference from being interpreted without context.
+
+Presentation:
+LINE CHART or GROUPED COLUMN CHART
+
+Priority:
+MEDIUM-HIGH
+
+------------------------------------------------------------
+TABLE 3 - MTU BOUNDARY TEST
+------------------------------------------------------------
+
+Recommended title:
+VPN Path MTU Boundary Validation
+
+Columns:
+ICMP Payload | Result | Packet Loss
+
+Rows:
+1388 bytes | PASS | 0%
+1389 bytes | PASS | 0%
+1390 bytes | PASS | 0%
+1391 bytes | PASS | 0%
+1392 bytes | FAIL | 100%
+
+Purpose:
+Demonstrate the experimentally identified packet-size boundary.
+
+Priority:
+VERY HIGH
+
+Note:
+This is stronger academically as a concise table than as several
+terminal screenshots.
+
+------------------------------------------------------------
+FIGURE 3 - CUSTOMER GATEWAY RECOVERY TIMELINE
+------------------------------------------------------------
+
+Recommended title:
+Customer Gateway Restart and VPN Recovery Timeline
+
+Key events:
+
+T+0 s
+strongSwan restart initiated
+
+Approximately T+0.6 s observed window
+Three consecutive 200 ms probes lost
+
+Approximately T+6 s
+strongSwan restart command completed
+
+Approximately T+7 s
+Both VPN tunnels confirmed established
+
+Purpose:
+Demonstrate the distinction between observable data-plane interruption
+and complete control-plane recovery.
+
+Presentation:
+TIMELINE DIAGRAM
+
+Priority:
+VERY HIGH
+
+Important limitation:
+The approximately 0.6-second interruption is an observed approximation
+derived from discrete 200 ms ICMP sampling.
+
+------------------------------------------------------------
+TABLE 4 - RESILIENCE TEST RESULTS
+------------------------------------------------------------
+
+Recommended title:
+Customer Gateway Restart and Recovery Results
+
+Rows:
+
+Probe interval | 200 ms
+Packets transmitted | 150
+Packets received | 147
+Packets lost | 3
+Observed packet loss | 2%
+Observed data-plane interruption | approximately 0.6 s
+Service restart duration | approximately 6 s
+Complete dual-tunnel recovery | approximately 7 s
+Manual intervention | Not required
+
+Purpose:
+Provide the numerical evidence supporting the resilience analysis.
+
+Priority:
+VERY HIGH
+
+------------------------------------------------------------
+FIGURE 4 - MULTI-LAYER OBSERVABILITY MODEL
+------------------------------------------------------------
+
+Recommended title:
+Hybrid VPN Observability Layers Used During Evaluation
+
+Suggested layers:
+
+Application / active probes
+        |
+Linux routing and strongSwan
+        |
+VPC Flow Logs
+        |
+CloudWatch VPN logs and metrics
+        |
+AWS VPN tunnel state
+
+Purpose:
+Illustrate why no single monitoring source was sufficient to explain
+all observed VPN behaviour.
+
+Presentation:
+CONCEPTUAL DIAGRAM
+
+Priority:
+MEDIUM-HIGH
+
+------------------------------------------------------------
+TABLE 5 - SECURITY EVIDENCE SUMMARY
+------------------------------------------------------------
+
+Recommended title:
+Hybrid Connectivity Security Evaluation
+
+Suggested rows:
+
+Control / Test | Evidence | Finding
+
+Private EC2 subnet
+VPN routing
+Security groups
+Network ACL
+IPsec encryption
+Packet capture
+VPC Flow Logs
+Linux VTI source-address behaviour
+MTU validation
+
+Purpose:
+Summarise layered security controls and operational security findings
+without reproducing large quantities of raw terminal evidence.
+
+Priority:
+HIGH
+
+------------------------------------------------------------
+TABLE 6 - AWS COST SUMMARY
+------------------------------------------------------------
+
+Recommended title:
+Recorded AWS Laboratory Cost by Service
+
+Rows:
+
+Amazon VPC | USD 11.8137029552
+EC2 Compute | USD 3.021
+EC2 Other | USD 0.2479139892
+Amazon S3 | USD 0.0272632769
+
+Additional identified VPC component:
+VPN usage | USD 9.85
+
+Tax:
+USD 3.47
+
+Purpose:
+Demonstrate the operational cost associated with maintaining persistent
+hybrid connectivity.
+
+Presentation note:
+Round monetary values appropriately in the dissertation while retaining
+the original values in the evidence repository.
+
+Priority:
+MEDIUM-HIGH
+
+------------------------------------------------------------
+FIGURE 5 - AWS SERVICE COST COMPARISON
+------------------------------------------------------------
+
+Recommended title:
+AWS Laboratory Infrastructure Cost by Service
+
+Suggested categories:
+Amazon VPC
+EC2 Compute
+EC2 Other
+Amazon S3
+
+Purpose:
+Visually demonstrate that VPC represented the largest recorded
+infrastructure service cost during the measured period.
+
+Presentation:
+BAR CHART
+
+Priority:
+MEDIUM
+
+Do not add VPN USD 9.85 as a separate bar alongside total VPC cost if
+the VPN amount is already included within the VPC total. Doing so would
+double-count the same cost.
+
+------------------------------------------------------------
+TABLE 7 - RESEARCH OBJECTIVE OUTCOMES
+------------------------------------------------------------
+
+Recommended title:
+Research Objective Evaluation Summary
+
+Rows:
+
+Objective 1 - Hybrid connectivity
+ACHIEVED
+
+Objective 2 - Routing and resilience
+ACHIEVED
+
+Objective 3 - Security
+ACHIEVED WITH OPERATIONAL FINDING
+
+Objective 4 - Performance
+ACHIEVED
+
+Objective 5 - Monitoring and observability
+ACHIEVED
+
+Objective 6 - Infrastructure reproducibility
+PARTIALLY ACHIEVED
+
+Objective 7 - Cost governance
+ACHIEVED
+
+Purpose:
+Provide direct traceability between the experimental results and the
+research objectives.
+
+Priority:
+VERY HIGH
+
+Recommended location:
+End of Results and Analysis chapter or beginning of Conclusion chapter.
+
+------------------------------------------------------------
+FIGURE 6 - FINAL ARCHITECTURE
+------------------------------------------------------------
+
+Recommended title:
+Evaluated AWS Hybrid Connectivity Architecture
+
+Should show:
+
+Simulated on-premises environment
+        |
+Ubuntu strongSwan Customer Gateway
+        |
+Internet
+        |
+AWS Site-to-Site VPN
+   |                |
+Tunnel 1         Tunnel 2
+   |                |
+Virtual Private Gateway
+        |
+AWS VPC 10.10.0.0/16
+        |
+Private subnet
+        |
+Private EC2 workload
+
+Supporting AWS services:
+CloudWatch
+VPC Flow Logs
+Terraform
+
+Purpose:
+Give the reader a final visual reference for the architecture whose
+results are being evaluated.
+
+Priority:
+VERY HIGH
+
+------------------------------------------------------------
+SCREENSHOT POLICY
+------------------------------------------------------------
+
+Screenshots should be used only where they demonstrate something that
+cannot be communicated more clearly through a table, chart or diagram.
+
+Potential useful screenshots:
+
+1. AWS VPN console showing both tunnels UP.
+2. CloudWatch VPN monitoring evidence.
+3. VPC Flow Log ACCEPT/REJECT evidence where analytically relevant.
+4. Terraform plan showing controlled infrastructure state.
+
+Avoid:
+
+- repeated ping screenshots;
+- large terminal dumps;
+- screenshots containing results already represented in tables;
+- screenshots whose text is unreadable at dissertation page size;
+- screenshots included only to demonstrate that a command was executed.
+
+Raw screenshots and command outputs remain available in the evidence
+repository for traceability.
+
+------------------------------------------------------------
+RECOMMENDED CORE SET
+------------------------------------------------------------
+
+The strongest dissertation presentation set is:
+
+FIGURES
+1. Final evaluated hybrid architecture
+2. Repeated 64 MiB throughput comparison
+3. Customer Gateway recovery timeline
+4. Multi-layer observability model
+5. AWS service cost comparison
+
+TABLES
+1. VPN latency comparison
+2. TCP throughput summary
+3. MTU boundary validation
+4. Customer Gateway recovery results
+5. Security evaluation summary
+6. AWS cost summary
+7. Research objective evaluation summary
+
+This provides quantitative evidence, architecture context and
+analytical traceability without overwhelming the dissertation with
+raw laboratory output.
+
+============================================================
+Generated:
+2026-08-25 22:38:20 +01:00
+============================================================

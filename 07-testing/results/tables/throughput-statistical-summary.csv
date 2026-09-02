@@ -1,0 +1,5 @@
+transfer_mib,tunnel,n_runs,mean_throughput_mbps,median_throughput_mbps,std_dev_mbps,min_throughput_mbps,max_throughput_mbps,range_mbps,coefficient_variation_pct
+64,Tunnel1,5,107.908,110.4,6.657,98.32,113.68,15.36,6.169
+64,Tunnel2,5,107.954,109.2,7.159,98.1,116.65,18.55,6.632
+256,Tunnel1,3,85.327,91.71,25.882,56.85,107.42,50.57,30.333
+256,Tunnel2,3,99.483,105.57,10.847,86.96,105.92,18.96,10.903

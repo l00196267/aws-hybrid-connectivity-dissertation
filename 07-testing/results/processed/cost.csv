@@ -1,0 +1,8 @@
+service,cost_usd,unit,period_start,period_end
+AWS CloudShell,2.599e-07,USD,2026-08-01,2026-08-26
+AWS Secrets Manager,5e-05,USD,2026-08-01,2026-08-26
+EC2 - Other,0.2479139892,USD,2026-08-01,2026-08-26
+Amazon Elastic Compute Cloud - Compute,3.021,USD,2026-08-01,2026-08-26
+Amazon Simple Storage Service,0.0272632769,USD,2026-08-01,2026-08-26
+Amazon Virtual Private Cloud,11.8137029552,USD,2026-08-01,2026-08-26
+Tax,3.47,USD,2026-08-01,2026-08-26

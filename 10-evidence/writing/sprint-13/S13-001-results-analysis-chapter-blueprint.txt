@@ -1,0 +1,89 @@
+============================================================
+Sprint 13 - Results and Analysis Consolidation
+============================================================
+
+Purpose
+-------
+Transform the completed experimental evidence into dissertation-ready
+Results and Analysis material.
+
+No new AWS infrastructure or experimental result should be introduced
+unless a specific evidence gap is discovered.
+
+Proposed Results / Analysis Structure
+-------------------------------------
+
+1. Experimental Environment and Validation
+   - AWS VPC and private EC2 endpoint
+   - Simulated on-premises strongSwan Customer Gateway
+   - Dual AWS Site-to-Site VPN tunnels
+   - Terraform-based deployment
+
+2. Connectivity and Routing Results
+   - Dual-tunnel establishment
+   - Primary/secondary route metrics
+   - Controlled tunnel switching
+   - Repeated failover validation
+
+3. Security Results
+   - Private endpoint exposure
+   - Security Group and NACL controls
+   - TCP source-address behaviour
+   - VPC Flow Log ACCEPT/REJECT correlation
+   - MTU constraint
+
+4. Monitoring and Observability Results
+   - CloudWatch VPN metrics
+   - VPN logs
+   - Failure and recovery correlation
+   - VPC Flow Logs
+   - Linux host-level diagnostics
+
+5. Performance Results
+   - Tunnel1 and Tunnel2 latency
+   - Packet loss
+   - TCP throughput
+   - 256 MiB sustained transfer results
+   - Performance variability
+
+6. Resilience and Recovery Results
+   - Controlled tunnel failure
+   - Automated failover
+   - strongSwan restart
+   - Control-plane recovery time
+   - Application-visible interruption
+
+7. Infrastructure Reproducibility Results
+   - Terraform validation
+   - Drift investigation
+   - Mutable SSM AMI issue
+   - Reproducibility limitation
+
+8. Cost Results
+   - Billing alarm
+   - Cost-by-service
+   - VPN and public IPv4 cost
+   - Persistent infrastructure cost
+
+9. Cross-Cutting Analysis
+   - Security versus routing
+   - Reliability versus performance
+   - Observability versus troubleshooting
+   - Reproducibility versus convenience
+   - Availability versus cost
+
+10. Research Objective Evaluation
+    - Objective-by-objective assessment
+    - Achieved / partially achieved
+    - Key findings and limitations
+
+11. Chapter Summary
+    - Main empirical findings
+    - Transition to conclusions/recommendations
+
+Status:
+SPRINT 13 STARTED
+
+Generated:
+2026-08-25 21:42:06 +01:00
+============================================================

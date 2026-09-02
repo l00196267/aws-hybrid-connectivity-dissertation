@@ -1,0 +1,669 @@
+============================================================
+Sprint 13 - Results and Analysis Chapter Structure
+============================================================
+
+Purpose
+-------
+Define the proposed structure of the dissertation Results and Analysis
+chapter and map each section to experimental evidence, tables and
+figures.
+
+The chapter should distinguish clearly between:
+
+RESULT:
+What was directly measured or observed.
+
+ANALYSIS:
+What the result means in relation to the architecture, research
+objectives and evaluation criteria.
+
+No unsupported result should be introduced during dissertation writing.
+
+============================================================
+5.1 INTRODUCTION
+============================================================
+
+Purpose:
+Introduce the chapter and explain how the experimental results are
+organised.
+
+Suggested coverage:
+
+- Results obtained from the implemented AWS hybrid connectivity lab.
+- Evaluation of connectivity, routing, security, performance,
+  resilience, observability, reproducibility and cost.
+- Combination of quantitative measurements and qualitative technical
+  observations.
+- Results are interpreted against the dissertation research objectives.
+
+Do not repeat:
+- Full methodology.
+- Detailed implementation procedure.
+- Literature review.
+
+Recommended length:
+Approximately 250-350 words.
+
+============================================================
+5.2 HYBRID CONNECTIVITY AND ROUTING RESULTS
+============================================================
+
+Research objective:
+Objective 1 - Hybrid connectivity
+Objective 2 - Routing and resilience
+
+RESULTS:
+
+Present evidence that:
+
+- AWS Site-to-Site VPN connectivity was established.
+- Two IPsec tunnels were configured.
+- Private communication between the simulated on-premises environment
+  and AWS was demonstrated.
+- AWS-side and Linux-side routing supported the hybrid path.
+- Repeated connectivity tests demonstrated successful packet delivery.
+
+Primary evidence:
+
+10-evidence\connectivity\sprint-06\S6-011-dual-vpn-final-validation.txt
+10-evidence\connectivity\sprint-07\repeated-tests\
+10-evidence\connectivity\sprint-07\S7-012-final-evidence-snapshot.txt
+
+Recommended figure:
+
+Figure 5.1
+Evaluated AWS Hybrid Connectivity Architecture
+
+ANALYSIS:
+
+Discuss:
+
+- Successful establishment of private hybrid connectivity.
+- Value of dual-tunnel architecture.
+- Relationship between AWS-managed VPN state and Linux routing.
+- Importance of validating the data plane rather than relying only on
+  tunnel status.
+
+Key conclusion:
+
+Objective 1 was achieved.
+
+============================================================
+5.3 SECURITY EVALUATION
+============================================================
+
+Research objective:
+Objective 3 - Security
+
+RESULTS:
+
+Present:
+
+- Security-group configuration.
+- Network ACL configuration.
+- Private subnet design.
+- VPN/IPsec protected path.
+- Packet-capture observations.
+- VPC Flow Log observations.
+- Linux VTI source-address behaviour.
+- MTU boundary validation.
+
+Primary evidence:
+
+10-evidence\security\sprint-09\S9-001-security-groups.json
+10-evidence\security\sprint-09\S9-002-network-acls.json
+10-evidence\security\sprint-09\S9-008-mtu-boundary-validation.txt
+10-evidence\security\sprint-09\S9-013-tcp-source-address-security-validation.txt
+10-evidence\security\sprint-09\S9-015-tcp-security-finding-summary.txt
+10-evidence\security\sprint-09\S9-025-ec2-flow-log-events.json
+10-evidence\security\sprint-09\S9-029-flow-log-security-correlation-summary.txt
+
+Recommended table:
+
+Table 5.1
+Hybrid Connectivity Security Evaluation
+
+Recommended table:
+
+Table 5.2
+VPN Path MTU Boundary Validation
+
+Measured MTU-boundary results:
+
+1388-byte ICMP payload -> PASS
+1389-byte ICMP payload -> PASS
+1390-byte ICMP payload -> PASS
+1391-byte ICMP payload -> PASS
+1392-byte ICMP payload -> FAIL
+
+ANALYSIS:
+
+Discuss:
+
+- Layered security rather than dependence on one control.
+- Private EC2 exposure reduction.
+- Security groups and NACLs serving different functions.
+- Flow Logs as verification evidence.
+- Source-address behaviour as an operational security finding.
+- MTU as an important IPsec operational constraint.
+
+Important wording:
+
+Do not claim that the MTU test established a universal AWS VPN MTU.
+
+It established the experimentally observed boundary for this laboratory
+path and configuration.
+
+Key conclusion:
+
+Objective 3 was achieved with an operational finding.
+
+============================================================
+5.4 PERFORMANCE EVALUATION
+============================================================
+
+Research objective:
+Objective 4 - Performance
+
+------------------------------------------------------------
+5.4.1 Latency
+------------------------------------------------------------
+
+RESULTS:
+
+Tunnel 1:
+Mean run-average RTT = 14.668 ms
+Median run-average RTT = 6.078 ms
+Maximum observed RTT = 339.970 ms
+Packet loss = 0%
+
+Tunnel 2:
+Mean run-average RTT = 7.800 ms
+Median run-average RTT = 5.910 ms
+Maximum observed RTT = 132.728 ms
+Packet loss = 0%
+
+Primary evidence:
+
+10-evidence\performance\sprint-10\S10-002-tunnel1-repeated-latency.txt
+10-evidence\performance\sprint-10\S10-003-tunnel2-repeated-latency.txt
+10-evidence\performance\sprint-10\S10-004-latency-comparison-summary.txt
+
+Recommended table:
+
+Table 5.3
+VPN Tunnel Latency Comparison
+
+ANALYSIS:
+
+Discuss:
+
+- Both tunnels delivered packets successfully during the tests.
+- Tunnel 1 showed a higher mean RTT.
+- Medians were much closer than the means.
+- Maximum values demonstrate transient latency variation.
+- A single mean value would therefore provide an incomplete
+  representation of path behaviour.
+
+Do not claim:
+
+- Tunnel 2 is universally faster.
+- AWS guarantees the measured latency.
+- Results apply to Direct Connect or other hybrid architectures.
+
+------------------------------------------------------------
+5.4.2 TCP Throughput
+------------------------------------------------------------
+
+RESULTS:
+
+Repeated 64 MiB tests:
+
+Tunnel 1 mean = 107.91 Mbps
+Tunnel 2 mean = 107.95 Mbps
+
+256 MiB tests:
+
+Tunnel 1 mean = 85.33 Mbps
+Tunnel 2 mean = 99.48 Mbps
+
+Primary evidence:
+
+10-evidence\performance\sprint-10\S10-015-tunnel1-repeated-throughput.txt
+10-evidence\performance\sprint-10\S10-016-tunnel2-repeated-throughput.txt
+10-evidence\performance\sprint-10\S10-017-throughput-comparison-summary.txt
+10-evidence\performance\sprint-10\S10-019-tunnel1-256mb-throughput.txt
+10-evidence\performance\sprint-10\S10-020-tunnel2-256mb-throughput.txt
+10-evidence\performance\sprint-10\S10-021-256mb-throughput-comparison-summary.txt
+
+Recommended figure:
+
+Figure 5.2
+TCP Throughput Across Five Repeated 64 MiB Tests
+
+Recommended table:
+
+Table 5.4
+Summary of VPN TCP Throughput Experiments
+
+Optional figure:
+
+Figure 5.3
+TCP Throughput During 256 MiB Transfer Tests
+
+ANALYSIS:
+
+Discuss:
+
+- Near-identical mean throughput in the repeated 64 MiB experiment.
+- Run-to-run variation.
+- Greater difference during the 256 MiB experiment.
+- Tunnel 1 variability in the larger transfer experiment.
+- Need for repeated measurements rather than conclusions from one run.
+
+Important limitation:
+
+Do not present the measured throughput as the maximum capacity of AWS
+Site-to-Site VPN.
+
+The experiment measured the performance of this specific laboratory
+environment and path.
+
+Key conclusion:
+
+Objective 4 was achieved.
+
+============================================================
+5.5 RESILIENCE AND RECOVERY
+============================================================
+
+Research objective:
+Objective 2 - Routing and resilience
+
+RESULTS:
+
+Customer Gateway restart experiment:
+
+Probe interval = 200 ms
+Packets transmitted = 150
+Packets received = 147
+Packets lost = 3
+Observed packet loss = 2%
+Observed interruption = approximately 0.6 seconds
+Service restart duration = approximately 6 seconds
+Complete dual-tunnel recovery = approximately 7 seconds
+Manual intervention = not required
+
+Primary evidence:
+
+10-evidence\operations\sprint-11\S11-009-pre-restart-operational-baseline.txt
+10-evidence\operations\sprint-11\S11-010-restart-connectivity-monitor.txt
+10-evidence\operations\sprint-11\S11-011-strongswan-restart-recovery.txt
+10-evidence\operations\sprint-11\S11-012-strongswan-recovery-analysis.txt
+
+Supporting evidence:
+
+10-evidence\connectivity\sprint-07\S7-009-automated-failover-timing.txt
+
+Recommended figure:
+
+Figure 5.4
+Customer Gateway Restart and VPN Recovery Timeline
+
+Recommended table:
+
+Table 5.5
+Customer Gateway Restart and Recovery Results
+
+ANALYSIS:
+
+Discuss the distinction between:
+
+1. Data-plane continuity/recovery.
+2. strongSwan service restart completion.
+3. IPsec control-plane re-establishment.
+4. Complete dual-tunnel recovery.
+
+Important limitation:
+
+The approximately 0.6-second interruption is an observed approximation.
+
+Three consecutive probes were lost while sampling at 200 ms intervals.
+
+It should not be presented as an exact protocol convergence time.
+
+Key finding:
+
+User-visible/data-plane recovery and complete control-plane recovery
+occurred on different timescales.
+
+============================================================
+5.6 MONITORING AND OBSERVABILITY
+============================================================
+
+Research objective:
+Objective 5 - Monitoring and observability
+
+RESULTS:
+
+Monitoring evidence included:
+
+- AWS VPN tunnel state.
+- CloudWatch VPN metrics.
+- CloudWatch VPN logs.
+- Linux strongSwan status.
+- Linux routing state.
+- Active ICMP probes.
+- VPC Flow Logs.
+
+Primary evidence:
+
+10-evidence\monitoring\sprint-08\S8-001-cloudwatch-vpn-metrics.json
+10-evidence\monitoring\sprint-08\S8-015-tunnel1-cloudwatch-events.json
+10-evidence\monitoring\sprint-08\S8-017-tunnel1-down-aws-state.txt
+10-evidence\monitoring\sprint-08\S8-019-tunnel1-recovery-aws-state.txt
+10-evidence\monitoring\sprint-08\S8-022-recovery-observability-summary.txt
+10-evidence\monitoring\sprint-08\S8-024-recovery-cloudwatch-key-events.txt
+
+Recommended figure:
+
+Figure 5.5
+Hybrid VPN Multi-Layer Observability Model
+
+ANALYSIS:
+
+Discuss:
+
+- No single monitoring source explained every observed condition.
+- AWS tunnel state represented the managed-service perspective.
+- Linux tools exposed Customer Gateway state.
+- Active probes measured actual data-plane reachability.
+- VPC Flow Logs provided network-flow evidence.
+- Correlation across layers improved diagnostic confidence.
+
+Key conclusion:
+
+Objective 5 was achieved.
+
+============================================================
+5.7 INFRASTRUCTURE REPRODUCIBILITY
+============================================================
+
+Research objective:
+Objective 6 - Infrastructure reproducibility
+
+RESULTS:
+
+Present:
+
+- Terraform configuration validation.
+- Infrastructure state comparison.
+- Refresh-only planning.
+- Configuration-drift investigation.
+- AMI reproducibility finding.
+
+Primary evidence:
+
+10-evidence\operations\sprint-11\S11-001-terraform-environment-baseline.txt
+10-evidence\operations\sprint-11\S11-002-terraform-validation.txt
+10-evidence\operations\sprint-11\S11-004-terraform-refresh-only-plan.txt
+10-evidence\operations\sprint-11\S11-005-terraform-configuration-drift-plan.txt
+10-evidence\operations\sprint-11\S11-006-ami-reproducibility-investigation.txt
+10-evidence\operations\sprint-11\S11-007-ec2-ami-selection-iac.txt
+10-evidence\operations\sprint-11\S11-008-terraform-reproducibility-finding-summary.txt
+
+ANALYSIS:
+
+Discuss:
+
+- Terraform improved repeatability and auditability.
+- Declarative infrastructure does not automatically guarantee complete
+  reproducibility.
+- Mutable/external dependencies can introduce lifecycle drift.
+- AMI selection represented an identified reproducibility limitation.
+- This is a useful negative finding rather than a failed dissertation
+  experiment.
+
+Key conclusion:
+
+Objective 6 was PARTIALLY ACHIEVED.
+
+This should be stated clearly rather than changing the evidence to make
+every objective appear completely successful.
+
+============================================================
+5.8 COST GOVERNANCE
+============================================================
+
+Research objective:
+Objective 7 - Cost governance
+
+RESULTS:
+
+Recorded August service costs included:
+
+Amazon VPC = USD 11.8137029552
+EC2 Compute = USD 3.021
+EC2 Other = USD 0.2479139892
+Amazon S3 = USD 0.0272632769
+
+Tax = USD 3.47
+
+VPN-related VPC usage identified:
+USD 9.85
+
+Primary evidence:
+
+10-evidence\operations\sprint-11\S11-013-billing-alarm-state.json
+10-evidence\operations\sprint-11\S11-014-estimated-charges-history.json
+10-evidence\operations\sprint-11\S11-015-august-cost-by-service.json
+10-evidence\operations\sprint-11\S11-016-august-cost-by-service-summary.txt
+10-evidence\operations\sprint-11\S11-017-vpc-cost-by-usage-type.json
+10-evidence\operations\sprint-11\S11-018-vpc-cost-breakdown-summary.txt
+10-evidence\operations\sprint-11\S11-019-aws-cost-investigation-finding-summary.txt
+
+Recommended table:
+
+Table 5.6
+Recorded AWS Laboratory Cost by Service
+
+Recommended figure:
+
+Figure 5.6
+AWS Laboratory Infrastructure Cost by Service
+
+ANALYSIS:
+
+Discuss:
+
+- VPC was the largest recorded infrastructure service cost.
+- VPN-related usage represented a substantial component of VPC cost.
+- Connectivity infrastructure can create persistent cost even when
+  workload utilisation is low.
+- Budget alarms and cost inspection form part of operational governance.
+
+Important:
+
+Do not add USD 9.85 to USD 11.8137029552 as if they were independent
+services.
+
+The VPN amount is a component of the VPC service total.
+
+Also distinguish tax from infrastructure service consumption.
+
+Key conclusion:
+
+Objective 7 was achieved.
+
+============================================================
+5.9 SYNTHESIS AGAINST AWS WELL-ARCHITECTED PRINCIPLES
+============================================================
+
+Purpose:
+
+Move beyond isolated technical measurements and evaluate the
+architecture as a complete system.
+
+Use:
+
+10-evidence\evaluation\sprint-12\S12-004-aws-well-architected-mapping.txt
+10-evidence\evaluation\sprint-12\S12-006-final-findings-and-contributions-matrix.txt
+10-evidence\evaluation\sprint-12\S12-007-final-technical-conclusion.txt
+
+Discuss findings under the relevant areas:
+
+Operational Excellence
+- Terraform
+- repeatable testing
+- monitoring
+- evidence capture
+
+Security
+- IPsec
+- private subnet
+- security groups
+- NACLs
+- Flow Logs
+
+Reliability
+- dual VPN tunnels
+- recovery testing
+- resilience observations
+
+Performance Efficiency
+- latency
+- throughput
+- MTU behaviour
+
+Cost Optimisation
+- billing alarm
+- Cost Explorer analysis
+- persistent connectivity cost
+
+Important:
+
+Do not claim that this dissertation constitutes an official AWS
+Well-Architected Review.
+
+The framework is being used as an analytical reference for evaluating
+the implemented laboratory architecture.
+
+============================================================
+5.10 RESEARCH OBJECTIVE EVALUATION
+============================================================
+
+Recommended table:
+
+Table 5.7
+Research Objective Evaluation Summary
+
+Objective 1 - Hybrid connectivity
+ACHIEVED
+
+Objective 2 - Routing and resilience
+ACHIEVED
+
+Objective 3 - Security
+ACHIEVED WITH OPERATIONAL FINDING
+
+Objective 4 - Performance
+ACHIEVED
+
+Objective 5 - Monitoring and observability
+ACHIEVED
+
+Objective 6 - Infrastructure reproducibility
+PARTIALLY ACHIEVED
+
+Objective 7 - Cost governance
+ACHIEVED
+
+Purpose:
+
+Explicitly demonstrate how the experimental work answered the research
+objectives.
+
+This section should synthesise evidence rather than introduce new
+results.
+
+============================================================
+5.11 CHAPTER SUMMARY
+============================================================
+
+Summarise:
+
+- Secure private hybrid connectivity was successfully demonstrated.
+- Dual VPN tunnels provided resilient connectivity.
+- Performance was measurable but variable.
+- MTU constraints were experimentally identified.
+- Recovery testing demonstrated a distinction between data-plane and
+  control-plane recovery.
+- Multi-layer observability was required for complete diagnosis.
+- Terraform improved repeatability but an AMI lifecycle issue limited
+  complete reproducibility.
+- Persistent VPN connectivity introduced measurable operational cost.
+
+Do not introduce new evidence here.
+
+Recommended length:
+Approximately 300-450 words.
+
+============================================================
+PROPOSED CHAPTER FLOW
+============================================================
+
+5.1 Introduction
+
+5.2 Hybrid Connectivity and Routing Results
+
+5.3 Security Evaluation
+
+5.4 Performance Evaluation
+    5.4.1 Latency
+    5.4.2 TCP Throughput
+
+5.5 Resilience and Recovery
+
+5.6 Monitoring and Observability
+
+5.7 Infrastructure Reproducibility
+
+5.8 Cost Governance
+
+5.9 AWS Well-Architected Synthesis
+
+5.10 Research Objective Evaluation
+
+5.11 Chapter Summary
+
+============================================================
+ACADEMIC WRITING RULE
+============================================================
+
+For each experimental section use:
+
+1. Context
+2. Result
+3. Evidence/table/figure
+4. Analysis
+5. Limitation where applicable
+6. Link to research objective
+
+Avoid:
+
+- command-by-command narration;
+- excessive implementation description;
+- unsupported generalisation;
+- treating AWS console state as sufficient proof of data-plane
+  connectivity;
+- presenting approximate measurements as exact values;
+- hiding negative or partial findings.
+
+Negative findings, variability and limitations are part of the
+evaluation and strengthen the critical analysis when interpreted
+appropriately.
+
+============================================================
+Generated:
+2026-08-25 23:01:13 +01:00
+============================================================

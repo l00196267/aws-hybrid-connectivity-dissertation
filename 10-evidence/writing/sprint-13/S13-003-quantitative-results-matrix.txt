@@ -1,0 +1,228 @@
+============================================================
+Sprint 13 - Quantitative Results Matrix
+============================================================
+
+Purpose
+-------
+Summarise the principal quantitative experimental results for use in
+the dissertation Results and Analysis chapter.
+
+All values below are derived from experimental evidence collected
+during the dissertation laboratory.
+
+------------------------------------------------------------
+1. VPN LATENCY
+------------------------------------------------------------
+
+Tunnel 1
+Mean run-average RTT:      14.668 ms
+Median run-average RTT:     6.078 ms
+Maximum observed RTT:     339.970 ms
+Packet loss:                0%
+
+Tunnel 2
+Mean run-average RTT:       7.800 ms
+Median run-average RTT:     5.910 ms
+Maximum observed RTT:     132.728 ms
+Packet loss:                0%
+
+Finding:
+Both tunnels successfully delivered the repeated ICMP probes without
+packet loss. Tunnel 2 produced a lower mean RTT and lower maximum
+observed RTT during this experiment. However, the result represents
+the measured laboratory conditions and does not establish that
+Tunnel 2 is inherently superior.
+
+------------------------------------------------------------
+2. TCP THROUGHPUT - REPEATED 64 MiB TEST
+------------------------------------------------------------
+
+Tunnel 1:
+Run 1:   98.32 Mbps
+Run 2:  113.68 Mbps
+Run 3:  113.31 Mbps
+Run 4:  110.40 Mbps
+Run 5:  103.83 Mbps
+
+Mean:    107.91 Mbps
+Median:  110.40 Mbps
+Minimum:  98.32 Mbps
+Maximum: 113.68 Mbps
+
+Tunnel 2:
+Run 1:  103.99 Mbps
+Run 2:  109.20 Mbps
+Run 3:  116.65 Mbps
+Run 4:  111.83 Mbps
+Run 5:   98.10 Mbps
+
+Mean:    107.95 Mbps
+Median:  109.20 Mbps
+Minimum:  98.10 Mbps
+Maximum: 116.65 Mbps
+
+Mean difference:
+Approximately 0.05 Mbps.
+
+Finding:
+Mean TCP throughput was effectively equivalent between the two VPN
+tunnels during the repeated 64 MiB experiment.
+
+------------------------------------------------------------
+3. TCP THROUGHPUT - 256 MiB TEST
+------------------------------------------------------------
+
+Tunnel 1:
+Run 1:   56.85 Mbps
+Run 2:   91.71 Mbps
+Run 3:  107.42 Mbps
+
+Mean:     85.33 Mbps
+Median:   91.71 Mbps
+Minimum:  56.85 Mbps
+Maximum: 107.42 Mbps
+
+Tunnel 2:
+Run 1:   86.96 Mbps
+Run 2:  105.92 Mbps
+Run 3:  105.57 Mbps
+
+Mean:     99.48 Mbps
+Median:  105.57 Mbps
+Minimum:  86.96 Mbps
+Maximum: 105.92 Mbps
+
+Difference:
+Tunnel 2 mean throughput exceeded Tunnel 1 by approximately
+14.16 Mbps, equivalent to approximately 16.6% relative to the
+Tunnel 1 mean.
+
+Interpretation:
+The difference should not be interpreted as evidence of an inherent
+Tunnel 2 performance advantage. Tunnel 1 exhibited substantial
+run-to-run variation, increasing from 56.85 Mbps to 107.42 Mbps.
+The earlier repeated 64 MiB experiment showed almost identical mean
+throughput between the tunnels.
+
+------------------------------------------------------------
+4. MTU BOUNDARY
+------------------------------------------------------------
+
+ICMP payload 1388 bytes: PASS - 0% packet loss
+ICMP payload 1389 bytes: PASS - 0% packet loss
+ICMP payload 1390 bytes: PASS - 0% packet loss
+ICMP payload 1391 bytes: PASS - 0% packet loss
+ICMP payload 1392 bytes: FAIL - 100% packet loss
+
+Observed payload boundary:
+1391-byte ICMP payload succeeded.
+1392-byte ICMP payload failed.
+
+Finding:
+The experiment identified a clear packet-size boundary across the
+VPN path. This demonstrates the practical effect of VPN encapsulation
+overhead and the importance of MTU-aware configuration and testing
+for hybrid connectivity.
+
+------------------------------------------------------------
+5. CUSTOMER GATEWAY RESTART AND RECOVERY
+------------------------------------------------------------
+
+Probe interval:                  200 ms
+Packets transmitted:            150
+Packets received:               147
+Packets lost:                   3
+Observed packet loss:           2%
+
+Missing sequence numbers:
+94, 95, 96
+
+Observed data-plane interruption:
+Approximately 600 ms
+(3 consecutive missing probes x 200 ms)
+
+Service restart duration:
+Approximately 6 seconds
+
+Complete dual-tunnel recovery:
+Approximately 7 seconds from restart initiation
+
+Manual intervention:
+Not required
+
+Post-recovery:
+Tunnel 1 ESTABLISHED and INSTALLED
+Tunnel 2 ESTABLISHED and INSTALLED
+
+Preferred route:
+Tunnel 1 - metric 100
+
+Secondary route:
+Tunnel 2 - metric 200
+
+Finding:
+The data plane experienced approximately 0.6 seconds of observable
+interruption even though complete control-plane recovery required
+approximately seven seconds. This demonstrates that application-visible
+interruption and control-plane convergence are distinct measurements.
+
+Limitation:
+The 0.6-second interruption is derived from discrete 200 ms ICMP
+sampling and therefore represents an observed approximation rather
+than an exact outage duration.
+
+------------------------------------------------------------
+6. AWS COST
+------------------------------------------------------------
+
+Amazon Virtual Private Cloud:
+USD 11.8137029552
+
+VPN usage:
+EU-VPN-Usage-Hours:ipsec.1
+USD 9.85
+
+EC2 Compute:
+USD 3.021
+
+EC2 - Other:
+USD 0.2479139892
+
+Amazon S3:
+USD 0.0272632769
+
+Tax:
+USD 3.47
+
+Finding:
+The largest infrastructure service cost recorded during the August
+laboratory period was Amazon VPC. VPN usage represented the dominant
+identified component of the VPC cost, demonstrating that persistent
+hybrid connectivity incurs cost even when experimental traffic volume
+is relatively small.
+
+------------------------------------------------------------
+OVERALL QUANTITATIVE FINDING
+------------------------------------------------------------
+
+The experimental results demonstrate that the implemented AWS
+Site-to-Site VPN architecture provided:
+
+- reliable private hybrid connectivity;
+- zero packet loss during stable repeated tunnel testing;
+- broadly comparable throughput across both VPN tunnels;
+- measurable latency variability;
+- a clearly identifiable MTU boundary;
+- automatic recovery after Customer Gateway service restart;
+- short application-visible interruption relative to full
+  control-plane recovery; and
+- measurable recurring connectivity cost.
+
+The measurements should be interpreted within the limits of the
+simulated on-premises laboratory, Internet-based VPN transport,
+finite test duration and the specific AWS and local network conditions
+used during the experiments.
+
+Generated:
+2026-08-25 22:28:28 +01:00
+============================================================

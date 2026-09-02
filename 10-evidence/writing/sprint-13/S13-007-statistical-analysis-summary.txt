@@ -1,0 +1,415 @@
+SPRINT 13 - STATISTICAL ANALYSIS SUMMARY
+========================================
+
+Project:
+Hybrid Data Centre-to-Cloud Connectivity: Designing and Evaluating
+Site-to-Site VPN Architecture Across Performance, Reliability,
+Security and Cost Dimensions
+
+Purpose
+-------
+This document consolidates the descriptive statistical results generated
+from the processed experimental evidence. The analysis was produced through
+the Python evidence-processing pipeline rather than by manually transcribing
+summary values.
+
+Analysis pipeline:
+
+Raw experimental evidence
+    -> parse_results.py
+    -> structured CSV datasets
+    -> analyse_results.py
+    -> descriptive statistical tables
+    -> dissertation figures
+    -> Results and Analysis chapter
+
+The statistical analysis is descriptive. The number of repeated observations
+is limited and the experiments were conducted in a controlled dissertation
+lab rather than under identical production-network conditions. Consequently,
+differences between VPN tunnels are reported as observed experimental results
+and are not interpreted as evidence of inherent tunnel superiority.
+
+
+1. LATENCY ANALYSIS
+===================
+
+Five repeated latency runs were analysed for each AWS Site-to-Site VPN tunnel,
+representing 500 ICMP probes per tunnel.
+
+Tunnel 1
+--------
+Runs: 5
+Packets transmitted: 500
+Packets received: 500
+Overall packet loss: 0.0%
+
+Mean of run-average latency: 14.668 ms
+Median run-average latency: 6.078 ms
+Sample standard deviation: 12.769 ms
+Minimum run-average latency: 5.433 ms
+Maximum run-average latency: 33.496 ms
+Range: 28.063 ms
+Coefficient of variation: 87.057%
+Highest individual observed RTT: 339.970 ms
+
+Tunnel 2
+--------
+Runs: 5
+Packets transmitted: 500
+Packets received: 500
+Overall packet loss: 0.0%
+
+Mean of run-average latency: 7.800 ms
+Median run-average latency: 5.910 ms
+Sample standard deviation: 4.512 ms
+Minimum run-average latency: 3.823 ms
+Maximum run-average latency: 13.137 ms
+Range: 9.314 ms
+Coefficient of variation: 57.847%
+Highest individual observed RTT: 132.728 ms
+
+Interpretation
+--------------
+Both tunnels successfully delivered all 500 probes, producing no observed
+packet loss during the repeated latency experiments.
+
+Tunnel 1 exhibited substantially greater latency variability within this
+sample. Its mean run-average latency was 14.668 ms compared with a median of
+6.078 ms, while the highest observed RTT reached 339.970 ms. The difference
+between mean and median, together with the high coefficient of variation,
+indicates that elevated observations influenced the Tunnel 1 mean.
+
+Tunnel 2 produced a lower mean run-average latency and lower dispersion in
+this experimental sample. However, these descriptive measurements do not
+establish that Tunnel 2 is inherently faster or more reliable. The sample
+size was five runs per tunnel and Internet-path conditions were not fully
+controllable.
+
+
+2. TCP THROUGHPUT ANALYSIS
+==========================
+
+Throughput was evaluated separately for 64 MiB and 256 MiB transfers. The two
+transfer sizes are retained as distinct experimental conditions and are not
+combined into a single throughput average.
+
+
+2.1 64 MiB Transfer
+-------------------
+
+Tunnel 1
+Runs: 5
+Mean throughput: 107.908 Mbps
+Median throughput: 110.400 Mbps
+Sample standard deviation: 6.657 Mbps
+Minimum: 98.320 Mbps
+Maximum: 113.680 Mbps
+Range: 15.360 Mbps
+Coefficient of variation: 6.169%
+
+Tunnel 2
+Runs: 5
+Mean throughput: 107.954 Mbps
+Median throughput: 109.200 Mbps
+Sample standard deviation: 7.159 Mbps
+Minimum: 98.100 Mbps
+Maximum: 116.650 Mbps
+Range: 18.550 Mbps
+Coefficient of variation: 6.632%
+
+Interpretation
+--------------
+The 64 MiB experiments produced effectively equivalent mean throughput:
+107.908 Mbps for Tunnel 1 and 107.954 Mbps for Tunnel 2.
+
+The difference between the observed means was only 0.046 Mbps. Both tunnels
+also exhibited similar relative variability, with coefficients of variation
+of 6.169% and 6.632%.
+
+Within this sample, there is therefore no meaningful descriptive basis for
+claiming a throughput advantage for either tunnel during the 64 MiB tests.
+
+
+2.2 256 MiB Transfer
+--------------------
+
+Tunnel 1
+Runs: 3
+Mean throughput: 85.327 Mbps
+Median throughput: 91.710 Mbps
+Sample standard deviation: 25.882 Mbps
+Minimum: 56.850 Mbps
+Maximum: 107.420 Mbps
+Range: 50.570 Mbps
+Coefficient of variation: 30.333%
+
+Tunnel 2
+Runs: 3
+Mean throughput: 99.483 Mbps
+Median throughput: 105.570 Mbps
+Sample standard deviation: 10.847 Mbps
+Minimum: 86.960 Mbps
+Maximum: 105.920 Mbps
+Range: 18.960 Mbps
+Coefficient of variation: 10.903%
+
+Interpretation
+--------------
+Tunnel 2 produced the higher observed mean during the 256 MiB sample:
+99.483 Mbps compared with 85.327 Mbps for Tunnel 1.
+
+Tunnel 1 also exhibited substantially greater variability, including a
+minimum observation of 56.850 Mbps and a coefficient of variation of
+30.333%.
+
+This result must be interpreted cautiously. Only three repeated measurements
+were available for each tunnel, and the experiment operated across a
+real Internet path whose transient conditions could not be held completely
+constant. The measurements therefore describe the observed sample but do not
+demonstrate inherent performance superiority of Tunnel 2.
+
+
+3. RELIABILITY AND RECOVERY ANALYSIS
+====================================
+
+Experiment:
+Controlled strongSwan Customer Gateway restart
+
+Packets transmitted: 150
+Packets received: 147
+Packets lost: 3
+Observed packet loss: 2.0%
+Probe interval: 200 ms
+
+Observed application-visible/data-plane interruption:
+approximately 0.6 seconds
+
+Complete dual-tunnel recovery:
+approximately 7.0 seconds
+
+Interpretation
+--------------
+The continuous probe sequence lost three consecutive observations during the
+controlled Customer Gateway restart. At a 200 ms probe interval, these three
+missing observations correspond to an approximately 0.6 second observed
+application-visible interruption.
+
+This value is sampling-derived and should not be interpreted as an exact
+measurement of outage duration.
+
+Complete restoration of the dual-tunnel state was observed approximately
+7 seconds after restart initiation. No manual tunnel recovery action was
+required.
+
+The experiment therefore distinguishes between two recovery characteristics:
+
+1. the short interruption visible to the continuously sampled data plane; and
+2. the longer interval required for the complete dual-tunnel state to return.
+
+These values should not be treated as universal AWS Site-to-Site VPN recovery
+times because they reflect the specific experimental architecture,
+strongSwan configuration, routing design, probe interval and network
+conditions used in this research.
+
+
+4. COST ANALYSIS
+================
+
+Cost Explorer period:
+1 August 2026 to 26 August 2026
+
+Total cost including tax:
+approximately USD 18.58
+
+Technical AWS cost excluding tax:
+approximately USD 15.11
+
+
+4.1 Cost by AWS Service
+-----------------------
+
+Amazon Virtual Private Cloud:
+USD 11.8137029552
+78.185% of technical cost
+
+Amazon Elastic Compute Cloud - Compute:
+USD 3.021
+19.993% of technical cost
+
+EC2 - Other:
+USD 0.2479139892
+1.641% of technical cost
+
+Amazon Simple Storage Service:
+USD 0.0272632769
+0.180% of technical cost
+
+AWS Secrets Manager:
+USD 0.00005
+approximately 0.0003% of technical cost
+
+AWS CloudShell:
+USD 0.0000002599
+negligible contribution
+
+Interpretation
+--------------
+Amazon VPC represented approximately 78.2% of the measured technical AWS
+cost for the analysed period, making networking infrastructure the dominant
+technical cost category in the experimental environment.
+
+
+4.2 VPC Cost Composition
+------------------------
+
+Site-to-Site VPN hourly usage:
+EU-VPN-Usage-Hours:ipsec.1
+USD 9.85
+83.378% of VPC cost
+
+Public IPv4 address:
+EU-PublicIPv4:InUseAddress
+USD 1.96370278
+16.622% of VPC cost
+
+Measured AWS-Out byte categories:
+individually negligible cost contributions within the analysed dataset.
+
+Interpretation
+--------------
+The principal VPC cost driver was the hourly Site-to-Site VPN charge, which
+accounted for approximately 83.4% of VPC cost.
+
+Public IPv4 address usage accounted for approximately 16.6%.
+
+By contrast, the measured AWS-Out byte categories produced negligible
+charges during the experimental period. For this workload and observation
+window, the economic profile was therefore dominated by time-based
+connectivity infrastructure rather than by the experimental traffic volume.
+
+This observation is specific to the scale and duration of the dissertation
+lab and should not be generalised directly to production environments with
+substantially greater data-transfer volumes.
+
+
+5. CROSS-DIMENSIONAL FINDINGS
+=============================
+
+The combined quantitative evidence supports the following findings:
+
+- Both VPN tunnels successfully transported all 500 ICMP probes during the
+  repeated latency experiments, with no observed packet loss.
+
+- Tunnel 1 exhibited greater latency variability and more pronounced high-RTT
+  observations within the measured sample.
+
+- The 64 MiB throughput experiments produced effectively equivalent mean
+  throughput across the two tunnels.
+
+- The 256 MiB experiments showed a higher observed mean and lower variability
+  for Tunnel 2, but the limited three-run sample does not support a causal
+  claim of inherent Tunnel 2 superiority.
+
+- The controlled Customer Gateway restart produced three missing probes at a
+  200 ms sampling interval, corresponding to approximately 0.6 seconds of
+  observed data-plane interruption.
+
+- Complete dual-tunnel recovery occurred in approximately 7 seconds without
+  manual recovery action.
+
+- Networking infrastructure dominated measured technical AWS cost.
+
+- Site-to-Site VPN hourly usage was the largest individual VPC cost component,
+  representing approximately 83.4% of VPC cost.
+
+Together, these findings demonstrate that evaluation of hybrid connectivity
+requires more than a binary assessment of whether a VPN tunnel is UP or DOWN.
+Performance variability, recovery behaviour, cost composition and operational
+characteristics provide additional dimensions for assessing the suitability
+of a hybrid connectivity architecture.
+
+
+6. STATISTICAL AND EXPERIMENTAL LIMITATIONS
+===========================================
+
+The following limitations apply to the quantitative interpretation:
+
+- Latency analysis used five repeated runs per tunnel.
+
+- 64 MiB throughput analysis used five runs per tunnel.
+
+- 256 MiB throughput analysis used three runs per tunnel.
+
+- The analysis uses descriptive statistics and does not claim statistical
+  significance between tunnels.
+
+- The Internet path between the simulated on-premises environment and AWS
+  could not be controlled completely.
+
+- Temporary congestion, host scheduling, encryption processing and other
+  environmental factors may have influenced individual observations.
+
+- The approximately 0.6 second interruption is derived from three missing
+  probes at a 200 ms sampling interval and is therefore an observed,
+  sampling-resolution estimate rather than an exact outage duration.
+
+- Cost findings apply to the measured August 2026 observation period and the
+  workload scale of this dissertation environment.
+
+- The two VPN tunnels should not be interpreted as independent competing
+  products. They form part of the redundant AWS Site-to-Site VPN
+  architecture evaluated in this research.
+
+
+7. GENERATED RESEARCH ARTEFACTS
+===============================
+
+Processed datasets:
+07-testing/results/processed/
+
+Statistical tables:
+07-testing/results/tables/
+
+Dissertation figures:
+07-testing/results/charts/
+
+Primary analysis scripts:
+06-automation/python/src/parse_results.py
+06-automation/python/src/analyse_results.py
+
+Generated statistical tables include:
+
+- latency-statistical-summary.csv
+- throughput-statistical-summary.csv
+- recovery-summary.csv
+- cost-service-summary.csv
+- vpc-cost-summary.csv
+
+Generated figures include:
+
+- latency-by-run.png / .svg
+- latency-distribution.png / .svg
+- throughput-64mib-by-run.png / .svg
+- throughput-256mib-by-run.png / .svg
+- throughput-mean-comparison.png / .svg
+- recovery-comparison.png / .svg
+- cost-service-breakdown.png / .svg
+- vpc-cost-breakdown.png / .svg
+
+
+8. CONCLUSION
+=============
+
+The Python analysis pipeline converts the collected experimental evidence
+into reproducible quantitative outputs suitable for dissertation reporting.
+
+The results show reliable packet delivery during steady-state latency tests,
+comparable 64 MiB throughput across both VPN tunnels, measurable variation in
+latency and larger-transfer throughput, short application-visible disruption
+during the controlled restart, automatic restoration of the dual-tunnel
+state, and a cost profile dominated by Site-to-Site VPN hourly usage.
+
+The findings are intentionally reported as observations from the controlled
+experimental environment. They support evaluation of the implemented hybrid
+architecture while avoiding unsupported generalisation beyond the measured
+sample.
