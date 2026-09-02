@@ -1,0 +1,190 @@
+SPRINT 14 - DISSERTATION EVIDENCE MAP
+
+Purpose
+-------
+This document maps the experimental evidence to the dissertation Results and Analysis chapter. It separates measurement, statistical result, interpretation and limitation so that conclusions remain traceable to reproducible evidence.
+
+EVIDENCE CHAIN
+==============
+Research objective -> Experiment -> Raw evidence -> Processed dataset -> Statistical table -> Figure -> Finding -> Interpretation -> Limitation
+
+1. LATENCY AND CONNECTIVITY
+==========================
+Objective:
+Evaluate connectivity quality and latency behaviour across both AWS Site-to-Site VPN tunnels.
+
+Processed dataset:
+07-testing/results/processed/latency.csv
+
+Statistical table:
+07-testing/results/tables/latency-statistical-summary.csv
+
+Primary figures:
+07-testing/results/charts/latency-by-run.png
+07-testing/results/charts/latency-distribution.png
+
+Key result:
+Tunnel 1 mean run-average latency = 14.668 ms.
+Tunnel 1 median = 6.078 ms.
+Tunnel 1 standard deviation = 12.769 ms.
+Tunnel 1 highest observed RTT = 339.970 ms.
+
+Tunnel 2 mean run-average latency = 7.800 ms.
+Tunnel 2 median = 5.910 ms.
+Tunnel 2 standard deviation = 4.512 ms.
+Tunnel 2 highest observed RTT = 132.728 ms.
+
+Both tunnel datasets recorded 500/500 successful responses and 0% packet loss.
+
+Interpretation:
+The measurements demonstrate stable basic connectivity across both tunnels while also revealing greater latency variability and larger outliers in the Tunnel 1 sample.
+
+Analytical boundary:
+The result does not establish that Tunnel 2 is inherently superior. Sample size was limited and Internet-path conditions were not identical.
+
+Dissertation recommendation:
+Include latency-by-run as the primary figure. Use latency-distribution when discussing variability and outliers.
+
+2. THROUGHPUT
+=============
+Objective:
+Evaluate TCP throughput behaviour across both VPN tunnels under controlled transfer sizes.
+
+Processed dataset:
+07-testing/results/processed/throughput.csv
+
+Statistical table:
+07-testing/results/tables/throughput-statistical-summary.csv
+
+Primary figures:
+07-testing/results/charts/throughput-64mib-by-run.png
+07-testing/results/charts/throughput-256mib-by-run.png
+07-testing/results/charts/throughput-mean-comparison.png
+
+Key result:
+64 MiB tests:
+Tunnel 1 mean = 107.908 Mbps.
+Tunnel 2 mean = 107.954 Mbps.
+
+256 MiB tests:
+Tunnel 1 mean = 85.327 Mbps.
+Tunnel 2 mean = 99.483 Mbps.
+
+Interpretation:
+The 64 MiB results were effectively comparable across the two tunnels. The 256 MiB tests showed a higher sample mean and lower variability for Tunnel 2, but the small sample size and non-identical path conditions prevent a causal conclusion that Tunnel 2 is intrinsically faster.
+
+Analytical boundary:
+The 64 MiB and 256 MiB test groups represent separate experimental conditions and should not be averaged together.
+
+Dissertation recommendation:
+Use throughput-mean-comparison as the main dissertation figure and retain the per-run figures as supporting evidence.
+
+3. RELIABILITY AND FAILOVER
+===========================
+Objective:
+Evaluate application-visible interruption and restoration of tunnel redundancy during a controlled VPN restart event.
+
+Processed dataset:
+07-testing/results/processed/recovery.csv
+
+Statistical table:
+07-testing/results/tables/recovery-summary.csv
+
+Primary figure:
+07-testing/results/charts/recovery-comparison.png
+
+Key result:
+150 probes transmitted.
+147 probes received.
+3 probes lost.
+Observed packet loss = 2%.
+Sampling interval = 200 ms.
+Observed application-visible interruption = approximately 0.6 seconds.
+Complete restoration of both tunnels = approximately 7 seconds.
+
+Interpretation:
+The dual-tunnel architecture limited the observed interruption at the data-plane measurement layer while full restoration of redundancy required longer.
+
+Analytical boundary:
+The approximately 0.6 second interruption is derived from the 200 ms sampling interval and three consecutive missed responses. It is therefore an observed measurement resolution rather than an exact outage duration.
+
+Dissertation recommendation:
+Include recovery-comparison as the principal reliability figure.
+
+4. SECURITY AND OBSERVABILITY
+=============================
+Objective:
+Evaluate whether the hybrid path enforced the intended source-address policy and whether AWS telemetry provided corroborating evidence.
+
+Evidence:
+Security-group validation evidence from Sprint 9.
+VPC Flow Log evidence from Sprint 9.
+VPN and CloudWatch observability evidence from Sprint 8.
+
+Key result:
+Traffic sourced from the unintended VTI address 169.254.94.170 was rejected by the AWS Security Group.
+Traffic explicitly sourced from the expected on-premises address 192.168.200.128 succeeded.
+VPC Flow Logs corroborated the accept/reject behaviour.
+
+Interpretation:
+Successful VPN establishment alone did not guarantee that traffic matched the intended security policy. Source-address selection at the customer gateway directly affected AWS Security Group evaluation.
+
+Analytical boundary:
+This finding demonstrates behaviour in the tested architecture and does not imply that all Site-to-Site VPN deployments exhibit the same source-selection issue.
+
+Dissertation recommendation:
+Use one concise security validation table or selected redacted evidence image rather than multiple console screenshots.
+
+5. COST
+=======
+Objective:
+Evaluate the cost profile of the hybrid VPN laboratory deployment during the observation period.
+
+Processed datasets:
+07-testing/results/processed/cost.csv
+07-testing/results/processed/vpc-cost.csv
+
+Statistical tables:
+07-testing/results/tables/cost-service-summary.csv
+07-testing/results/tables/vpc-cost-summary.csv
+
+Primary figures:
+07-testing/results/charts/cost-service-breakdown.png
+07-testing/results/charts/vpc-cost-breakdown.png
+
+Key result:
+Technical AWS cost excluding tax = approximately USD 15.11.
+Total including tax = approximately USD 18.58.
+
+Amazon VPC represented approximately 78% of technical cost.
+EC2 Compute represented approximately 20% of technical cost.
+VPN hourly usage represented approximately 83% of Amazon VPC cost.
+
+Interpretation:
+At laboratory scale, continuously running network resources rather than compute dominated technical expenditure.
+
+Analytical boundary:
+The cost analysis covers the laboratory observation period from 1 August to 26 August 2026 and should not be extrapolated directly to production environments.
+
+Dissertation recommendation:
+Use cost-service-breakdown as the primary cost figure. Use vpc-cost-breakdown where the discussion focuses specifically on VPN cost composition.
+
+FINAL DISSERTATION FIGURE PRIORITY
+==================================
+Priority 1:
+latency-by-run.png
+throughput-mean-comparison.png
+recovery-comparison.png
+cost-service-breakdown.png
+
+Priority 2:
+latency-distribution.png
+vpc-cost-breakdown.png
+
+Supporting repository evidence:
+throughput-64mib-by-run.png
+throughput-256mib-by-run.png
+
+FINAL ANALYTICAL POSITION
+=========================
+The combined evidence supports a multi-dimensional assessment of hybrid connectivity rather than a tunnel-up/tunnel-down implementation test. The evaluated architecture demonstrated connectivity, redundancy, enforceable security controls, measurable performance characteristics, operational observability and reproducibility, while also exposing important trade-offs in latency variability, recovery timing, source-address handling and continuous networking cost.

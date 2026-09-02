@@ -1,0 +1,41 @@
+SPRINT 14 - CROSS-DIMENSIONAL ANALYTICAL SYNTHESIS
+
+Purpose
+-------
+Sprint 14 consolidates the quantitative outputs from Sprint 13 into a dissertation-level interpretation across performance, reliability, security, observability, cost and reproducibility dimensions.
+
+Core analytical position
+------------------------
+The hybrid AWS Site-to-Site VPN architecture demonstrated reliable connectivity under normal operating conditions and preserved service continuity during controlled tunnel disruption. Performance measurements showed broadly comparable throughput across both tunnels for the 64 MiB tests, while the larger 256 MiB tests exhibited greater variability and should not be interpreted as evidence of inherent tunnel superiority.
+
+Latency results showed zero packet loss across the controlled runs, but Tunnel 1 displayed higher variability and larger observed RTT outliers than Tunnel 2. Because the experiment used a limited sample size and non-identical operating conditions, these results are interpreted descriptively rather than as statistical evidence that one AWS-managed tunnel is intrinsically better than the other.
+
+The controlled restart experiment demonstrated that the dual-tunnel architecture substantially limited application-visible interruption. At a 200 ms sampling interval, three consecutive missing responses corresponded to an observed interruption of approximately 0.6 seconds. Complete recovery of both VPN tunnels required approximately 7 seconds. The 0.6 second value therefore represents the observed data-plane interruption at the application measurement layer, while the 7 second value represents restoration of full tunnel redundancy.
+
+Security evaluation showed that traffic sourced from an unintended VTI address was rejected by the AWS Security Group, while traffic explicitly sourced from the expected on-premises address succeeded. VPC Flow Logs provided corroborating network-layer evidence. This demonstrates the importance of validating source-address behaviour across the VPN boundary rather than assuming that tunnel establishment alone guarantees correct security-policy matching.
+
+The cost evaluation showed that networking infrastructure dominated the technical AWS expenditure during the observation period. Amazon VPC represented approximately 78% of technical cost excluding tax, and VPN hourly usage represented approximately 83% of the VPC cost. Compute represented approximately 20% of technical expenditure. These findings apply specifically to the laboratory scale and observation period and should not be generalised directly to production-scale environments.
+
+Cross-dimensional interpretation
+--------------------------------
+The principal finding is that AWS Site-to-Site VPN provides a practical and reproducible mechanism for hybrid connectivity, but its effectiveness depends on more than successful tunnel establishment. Reliability depends on correct use of both tunnels, security depends on correct source-address and policy behaviour, performance depends on path characteristics and MTU/MSS handling, observability is required to validate both normal and failure states, and cost is strongly influenced by continuously running networking resources.
+
+The research therefore supports a holistic evaluation model rather than treating hybrid connectivity as a single networking configuration task.
+
+Key limitations
+---------------
+1. The experiment used a simulated on-premises environment rather than enterprise physical network hardware.
+2. Sample sizes were deliberately limited and support descriptive statistical analysis rather than formal hypothesis testing.
+3. Internet-path conditions were not identical across all measurements.
+4. The cost analysis covers the laboratory observation period rather than a production-scale deployment.
+5. The AWS VPN tunnels are managed endpoints and internal AWS routing behaviour cannot be directly controlled by the researcher.
+6. The project evaluates Site-to-Site VPN only and does not experimentally compare Direct Connect or alternative cloud providers.
+
+Dissertation contribution
+-------------------------
+The contribution of the work is not the invention of Site-to-Site VPN technology. The contribution is the design, implementation and systematic evaluation of a reproducible hybrid-cloud architecture across multiple dimensions: connectivity, routing, resilience, security, observability, performance, MTU behaviour, automation and cost.
+
+Sprint 14 output objective
+--------------------------
+The outputs of Sprint 14 will be used to construct the Results and Analysis chapter, final dissertation figures, research discussion and conclusion.
+

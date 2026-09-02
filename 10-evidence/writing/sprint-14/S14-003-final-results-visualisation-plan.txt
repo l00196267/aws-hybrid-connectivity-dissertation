@@ -1,0 +1,158 @@
+SPRINT 14 - FINAL RESULTS VISUALISATION PLAN
+
+Purpose
+-------
+Define the final quantitative tables and figures recommended for the dissertation Results and Analysis chapter.
+
+PRIMARY DISSERTATION FIGURES
+============================
+
+Figure R1 - Latency by Experimental Run
+Source:
+07-testing/results/charts/latency-by-run.svg
+
+Purpose:
+Compare run-average latency across Tunnel 1 and Tunnel 2 while retaining run-level variability.
+
+Main analytical message:
+Both tunnels maintained successful connectivity, but the Tunnel 1 sample exhibited greater latency variability.
+
+Boundary:
+Do not interpret the result as evidence of inherent Tunnel 2 superiority.
+
+
+Figure R2 - Mean TCP Throughput Comparison
+Source:
+07-testing/results/charts/throughput-mean-comparison.svg
+
+Purpose:
+Compare mean TCP throughput for the 64 MiB and 256 MiB experimental conditions.
+
+Main analytical message:
+64 MiB mean throughput was effectively equivalent across tunnels. The 256 MiB sample differed, but limited sample size and non-identical conditions prevent a causal tunnel-performance conclusion.
+
+Boundary:
+Do not combine 64 MiB and 256 MiB measurements into one overall throughput mean.
+
+
+Figure R3 - Failover and Recovery Timing
+Source:
+07-testing/results/charts/recovery-comparison.svg
+
+Purpose:
+Distinguish application-visible interruption from complete restoration of VPN redundancy.
+
+Main analytical message:
+Observed data-plane interruption was approximately 0.6 seconds at 200 ms measurement resolution, while complete dual-tunnel restoration required approximately 7 seconds.
+
+Boundary:
+0.6 seconds is sampling-derived and is not an exact outage duration.
+
+
+Figure R4 - AWS Technical Cost by Service
+Source:
+07-testing/results/charts/cost-service-breakdown.svg
+
+Purpose:
+Show the distribution of technical AWS expenditure during the laboratory observation period.
+
+Main analytical message:
+Networking dominated technical expenditure, with Amazon VPC representing approximately 78% of technical cost excluding tax.
+
+Boundary:
+Results describe the laboratory observation period and are not a production cost forecast.
+
+
+SECONDARY FIGURES
+=================
+
+Figure R5 - Latency Distribution
+Source:
+07-testing/results/charts/latency-distribution.svg
+
+Use:
+Support discussion of dispersion and outliers where space permits.
+
+
+Figure R6 - Amazon VPC Cost Composition
+Source:
+07-testing/results/charts/vpc-cost-breakdown.svg
+
+Use:
+Support detailed cost analysis showing VPN hourly usage as approximately 83% of VPC expenditure.
+
+
+SUPPORTING REPOSITORY FIGURES
+=============================
+
+07-testing/results/charts/throughput-64mib-by-run.svg
+07-testing/results/charts/throughput-256mib-by-run.svg
+
+These retain experimental detail but do not need to occupy the main dissertation unless additional run-level discussion is required.
+
+
+PRIMARY DISSERTATION TABLES
+===========================
+
+Table R1 - Latency Statistical Summary
+Source:
+07-testing/results/tables/latency-statistical-summary.csv
+
+Include:
+n, mean, median, standard deviation, minimum, maximum, coefficient of variation, packet loss and highest observed RTT.
+
+
+Table R2 - TCP Throughput Statistical Summary
+Source:
+07-testing/results/tables/throughput-statistical-summary.csv
+
+Include:
+transfer size, tunnel, n, mean, median, standard deviation, minimum, maximum and coefficient of variation.
+
+
+Table R3 - Controlled Recovery Summary
+Source:
+07-testing/results/tables/recovery-summary.csv
+
+Include:
+transmitted probes, received probes, packet loss, sampling interval, observed interruption and complete dual-tunnel recovery.
+
+
+Table R4 - AWS Cost Summary
+Source:
+07-testing/results/tables/cost-service-summary.csv
+
+Include:
+service, technical cost and percentage of technical expenditure.
+
+Optional detailed table:
+07-testing/results/tables/vpc-cost-summary.csv
+
+
+SECURITY RESULTS PRESENTATION
+=============================
+
+Use a concise results table rather than a large collection of console screenshots.
+
+Recommended columns:
+Test
+Source address
+Expected behaviour
+Observed behaviour
+AWS evidence
+Result
+
+Core comparison:
+Unbound TCP path / 169.254.94.170 / rejected / rejected / VPC Flow Logs / PASS
+Explicit source / 192.168.200.128 / accepted / accepted / VPC Flow Logs / PASS
+
+
+VISUALISATION PRINCIPLE
+=======================
+
+Figures show patterns.
+Tables provide precise numerical values.
+Text explains interpretation and limitations.
+Repository evidence provides detailed reproducibility and auditability.
+
+The dissertation should not repeat identical information across figures, tables and screenshots unless each representation contributes a distinct analytical purpose.
