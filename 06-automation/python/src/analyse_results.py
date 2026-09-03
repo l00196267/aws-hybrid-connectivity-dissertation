@@ -4,8 +4,13 @@ analyse_results.py
 Generate dissertation-ready statistical tables and figures from the
 processed experimental datasets produced by parse_results.py.
 
-Project:
-Hybrid Data Centre-to-Cloud Connectivity Dissertation
+The analysis intentionally operates on structured datasets generated
+from the original experimental evidence. This maintains traceability
+between raw evidence, processed measurements, statistical analysis,
+tables, and dissertation figures.
+
+Author: Willian Amaral
+Project: Hybrid Data Centre-to-Cloud Connectivity Dissertation
 """
 
 from pathlib import Path
@@ -14,93 +19,288 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 
+# ---------------------------------------------------------------------
+# Repository paths
+# ---------------------------------------------------------------------
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 PROCESSED_DIR = (
-    REPO_ROOT / "07-testing" / "results" / "processed"
+    REPO_ROOT
+    / "07-testing"
+    / "results"
+    / "processed"
 )
 
 TABLES_DIR = (
-    REPO_ROOT / "07-testing" / "results" / "tables"
+    REPO_ROOT
+    / "07-testing"
+    / "results"
+    / "tables"
 )
 
 CHARTS_DIR = (
-    REPO_ROOT / "07-testing" / "results" / "charts"
+    REPO_ROOT
+    / "07-testing"
+    / "results"
+    / "charts"
 )
 
-TABLES_DIR.mkdir(parents=True, exist_ok=True)
-CHARTS_DIR.mkdir(parents=True, exist_ok=True)
+TABLES_DIR.mkdir(
+    parents=True,
+    exist_ok=True,
+)
+
+CHARTS_DIR.mkdir(
+    parents=True,
+    exist_ok=True,
+)
 
 
-def coefficient_of_variation(series: pd.Series) -> float:
-    """Return sample coefficient of variation as a percentage."""
+# ---------------------------------------------------------------------
+# General validation helpers
+# ---------------------------------------------------------------------
+
+def load_processed_csv(
+    filename: str,
+    required_columns: list[str],
+) -> pd.DataFrame:
+    """
+    Load a processed CSV dataset and validate its required structure.
+
+    Raises:
+        FileNotFoundError:
+            If the expected processed dataset does not exist.
+
+        ValueError:
+            If the dataset is empty or required columns are missing.
+    """
+
+    file_path = PROCESSED_DIR / filename
+
+    if not file_path.exists():
+        raise FileNotFoundError(
+            f"Processed dataset not found: {file_path}"
+        )
+
+    df = pd.read_csv(file_path)
+
+    if df.empty:
+        raise ValueError(
+            f"Processed dataset is empty: {file_path}"
+        )
+
+    missing_columns = [
+        column
+        for column in required_columns
+        if column not in df.columns
+    ]
+
+    if missing_columns:
+        raise ValueError(
+            f"{filename} is missing required columns: "
+            f"{', '.join(missing_columns)}"
+        )
+
+    return df
+
+
+def coefficient_of_variation(
+    series: pd.Series,
+) -> float:
+    """
+    Return the sample coefficient of variation as a percentage.
+
+    CV = sample standard deviation / mean * 100
+    """
 
     mean = series.mean()
 
     if mean == 0:
         return float("nan")
 
-    return (series.std(ddof=1) / mean) * 100
+    return (
+        series.std(ddof=1)
+        / mean
+        * 100
+    )
 
+
+def safe_percentage(
+    numerator: float,
+    denominator: float,
+) -> float:
+    """Return a percentage while protecting against division by zero."""
+
+    if denominator == 0:
+        return float("nan")
+
+    return (
+        numerator
+        / denominator
+        * 100
+    )
+
+
+# ---------------------------------------------------------------------
+# Latency analysis
+# ---------------------------------------------------------------------
 
 def analyse_latency() -> pd.DataFrame:
-    """Generate descriptive statistics for repeated latency runs."""
+    """
+    Generate descriptive statistics for repeated latency experiments.
 
-    df = pd.read_csv(PROCESSED_DIR / "latency.csv")
+    Statistics include:
+    - number of runs;
+    - mean;
+    - median;
+    - sample standard deviation;
+    - minimum;
+    - maximum;
+    - range;
+    - coefficient of variation;
+    - aggregate packet loss;
+    - highest observed RTT.
+    """
+
+    df = load_processed_csv(
+        "latency.csv",
+        [
+            "tunnel",
+            "run",
+            "packets_transmitted",
+            "packets_received",
+            "packet_loss_pct",
+            "min_ms",
+            "avg_ms",
+            "max_ms",
+            "mdev_ms",
+        ],
+    )
 
     records = []
 
-    for tunnel, group in df.groupby("tunnel"):
+    for tunnel, group in df.groupby(
+        "tunnel",
+        sort=True,
+    ):
 
         values = group["avg_ms"]
+
+        packets_transmitted = (
+            group["packets_transmitted"].sum()
+        )
+
+        packets_received = (
+            group["packets_received"].sum()
+        )
+
+        packets_lost = (
+            packets_transmitted
+            - packets_received
+        )
+
+        overall_packet_loss = safe_percentage(
+            packets_lost,
+            packets_transmitted,
+        )
 
         records.append(
             {
                 "tunnel": tunnel,
                 "n_runs": len(values),
-                "mean_avg_latency_ms": values.mean(),
-                "median_avg_latency_ms": values.median(),
-                "std_dev_ms": values.std(ddof=1),
-                "min_run_average_ms": values.min(),
-                "max_run_average_ms": values.max(),
-                "range_ms": values.max() - values.min(),
+
+                "mean_avg_latency_ms":
+                    values.mean(),
+
+                "median_avg_latency_ms":
+                    values.median(),
+
+                "std_dev_ms":
+                    values.std(ddof=1),
+
+                "min_run_average_ms":
+                    values.min(),
+
+                "max_run_average_ms":
+                    values.max(),
+
+                "range_ms":
+                    values.max()
+                    - values.min(),
+
                 "coefficient_variation_pct":
-                    coefficient_of_variation(values),
+                    coefficient_of_variation(
+                        values
+                    ),
+
                 "packets_transmitted":
-                    group["packets_transmitted"].sum(),
+                    packets_transmitted,
+
                 "packets_received":
-                    group["packets_received"].sum(),
+                    packets_received,
+
+                "packets_lost":
+                    packets_lost,
+
                 "overall_packet_loss_pct":
-                    (
-                        1
-                        - group["packets_received"].sum()
-                        / group["packets_transmitted"].sum()
-                    )
-                    * 100,
+                    overall_packet_loss,
+
                 "highest_observed_rtt_ms":
                     group["max_ms"].max(),
             }
         )
 
-    summary = pd.DataFrame(records)
+    summary = pd.DataFrame(
+        records
+    )
 
-    numeric_columns = summary.select_dtypes(include="number").columns
-    summary[numeric_columns] = summary[numeric_columns].round(3)
+    numeric_columns = (
+        summary
+        .select_dtypes(
+            include="number"
+        )
+        .columns
+    )
+
+    summary[numeric_columns] = (
+        summary[numeric_columns]
+        .round(3)
+    )
+
+    output_file = (
+        TABLES_DIR
+        / "latency-statistical-summary.csv"
+    )
 
     summary.to_csv(
-        TABLES_DIR / "latency-statistical-summary.csv",
+        output_file,
         index=False,
     )
 
     return df
 
 
-def latency_run_chart(df: pd.DataFrame) -> None:
-    """Plot average latency for each experimental run."""
+def latency_run_chart(
+    df: pd.DataFrame,
+) -> None:
+    """
+    Plot average round-trip latency for each experimental run.
+    """
 
-    fig, ax = plt.subplots(figsize=(9, 5.5))
+    fig, ax = plt.subplots(
+        figsize=(9, 5.5)
+    )
 
-    for tunnel, group in df.groupby("tunnel"):
+    for tunnel, group in df.groupby(
+        "tunnel",
+        sort=True,
+    ):
+
+        group = group.sort_values(
+            "run"
+        )
+
         ax.plot(
             group["run"],
             group["avg_ms"],
@@ -110,42 +310,71 @@ def latency_run_chart(df: pd.DataFrame) -> None:
         )
 
     ax.set_title(
-        "Repeated Average Latency Across AWS Site-to-Site VPN Tunnels"
+        "Repeated Average Latency Across "
+        "AWS Site-to-Site VPN Tunnels"
     )
 
-    ax.set_xlabel("Experimental Run")
-    ax.set_ylabel("Average Round-Trip Time (ms)")
-    ax.set_xticks(sorted(df["run"].unique()))
-    ax.grid(True, alpha=0.3)
+    ax.set_xlabel(
+        "Experimental Run"
+    )
+
+    ax.set_ylabel(
+        "Average Round-Trip Time (ms)"
+    )
+
+    ax.set_xticks(
+        sorted(
+            df["run"].unique()
+        )
+    )
+
+    ax.grid(
+        True,
+        alpha=0.3,
+    )
+
     ax.legend()
 
     fig.tight_layout()
 
     fig.savefig(
-        CHARTS_DIR / "latency-by-run.png",
+        CHARTS_DIR
+        / "latency-by-run.png",
         dpi=300,
         bbox_inches="tight",
     )
 
     fig.savefig(
-        CHARTS_DIR / "latency-by-run.svg",
+        CHARTS_DIR
+        / "latency-by-run.svg",
         bbox_inches="tight",
     )
 
     plt.close(fig)
 
 
-def latency_boxplot(df: pd.DataFrame) -> None:
-    """Visualise dispersion of run-average latency measurements."""
+def latency_boxplot(
+    df: pd.DataFrame,
+) -> None:
+    """
+    Visualise dispersion of run-average latency measurements.
+    """
 
-    tunnels = sorted(df["tunnel"].unique())
+    tunnels = sorted(
+        df["tunnel"].unique()
+    )
 
     data = [
-        df.loc[df["tunnel"] == tunnel, "avg_ms"]
+        df.loc[
+            df["tunnel"] == tunnel,
+            "avg_ms",
+        ]
         for tunnel in tunnels
     ]
 
-    fig, ax = plt.subplots(figsize=(7, 5.5))
+    fig, ax = plt.subplots(
+        figsize=(7, 5.5)
+    )
 
     ax.boxplot(
         data,
@@ -154,85 +383,183 @@ def latency_boxplot(df: pd.DataFrame) -> None:
     )
 
     ax.set_title(
-        "Distribution of Run-Average Latency by VPN Tunnel"
+        "Distribution of Run-Average "
+        "Latency by VPN Tunnel"
     )
 
-    ax.set_xlabel("VPN Tunnel")
-    ax.set_ylabel("Average Round-Trip Time (ms)")
-    ax.grid(True, axis="y", alpha=0.3)
+    ax.set_xlabel(
+        "VPN Tunnel"
+    )
+
+    ax.set_ylabel(
+        "Average Round-Trip Time (ms)"
+    )
+
+    ax.grid(
+        True,
+        axis="y",
+        alpha=0.3,
+    )
 
     fig.tight_layout()
 
     fig.savefig(
-        CHARTS_DIR / "latency-distribution.png",
+        CHARTS_DIR
+        / "latency-distribution.png",
         dpi=300,
         bbox_inches="tight",
     )
 
     fig.savefig(
-        CHARTS_DIR / "latency-distribution.svg",
+        CHARTS_DIR
+        / "latency-distribution.svg",
         bbox_inches="tight",
     )
 
     plt.close(fig)
 
 
-def analyse_throughput() -> pd.DataFrame:
-    """Generate statistics for repeated TCP throughput tests."""
+# ---------------------------------------------------------------------
+# Throughput analysis
+# ---------------------------------------------------------------------
 
-    df = pd.read_csv(PROCESSED_DIR / "throughput.csv")
+def analyse_throughput() -> pd.DataFrame:
+    """
+    Generate descriptive statistics for repeated TCP throughput tests.
+
+    Measurements are analysed separately by:
+    - tunnel;
+    - transfer size.
+    """
+
+    df = load_processed_csv(
+        "throughput.csv",
+        [
+            "tunnel",
+            "run",
+            "transfer_mib",
+            "sent_mib",
+            "time_seconds",
+            "throughput_mbps",
+        ],
+    )
 
     records = []
 
     grouped = df.groupby(
-        ["transfer_mib", "tunnel"]
+        [
+            "transfer_mib",
+            "tunnel",
+        ],
+        sort=True,
     )
 
-    for (transfer_mib, tunnel), group in grouped:
+    for (
+        transfer_mib,
+        tunnel,
+    ), group in grouped:
 
-        values = group["throughput_mbps"]
+        values = (
+            group[
+                "throughput_mbps"
+            ]
+        )
 
         records.append(
             {
-                "transfer_mib": transfer_mib,
-                "tunnel": tunnel,
-                "n_runs": len(values),
-                "mean_throughput_mbps": values.mean(),
-                "median_throughput_mbps": values.median(),
-                "std_dev_mbps": values.std(ddof=1),
-                "min_throughput_mbps": values.min(),
-                "max_throughput_mbps": values.max(),
-                "range_mbps": values.max() - values.min(),
+                "transfer_mib":
+                    transfer_mib,
+
+                "tunnel":
+                    tunnel,
+
+                "n_runs":
+                    len(values),
+
+                "mean_throughput_mbps":
+                    values.mean(),
+
+                "median_throughput_mbps":
+                    values.median(),
+
+                "std_dev_mbps":
+                    values.std(ddof=1),
+
+                "min_throughput_mbps":
+                    values.min(),
+
+                "max_throughput_mbps":
+                    values.max(),
+
+                "range_mbps":
+                    values.max()
+                    - values.min(),
+
                 "coefficient_variation_pct":
-                    coefficient_of_variation(values),
+                    coefficient_of_variation(
+                        values
+                    ),
             }
         )
 
-    summary = pd.DataFrame(records)
+    summary = pd.DataFrame(
+        records
+    )
 
-    numeric_columns = summary.select_dtypes(include="number").columns
-    summary[numeric_columns] = summary[numeric_columns].round(3)
+    numeric_columns = (
+        summary
+        .select_dtypes(
+            include="number"
+        )
+        .columns
+    )
+
+    summary[numeric_columns] = (
+        summary[numeric_columns]
+        .round(3)
+    )
 
     summary.to_csv(
-        TABLES_DIR / "throughput-statistical-summary.csv",
+        TABLES_DIR
+        / "throughput-statistical-summary.csv",
         index=False,
     )
 
     return df
 
 
-
 def throughput_chart(
     df: pd.DataFrame,
     transfer_mib: int,
 ) -> None:
-    """Plot repeated throughput measurements for one transfer size."""
+    """
+    Plot repeated throughput measurements for one transfer size.
+    """
 
-    subset = df[df["transfer_mib"] == transfer_mib]
+    subset = df[
+        df["transfer_mib"]
+        == transfer_mib
+    ].copy()
 
-    fig, ax = plt.subplots(figsize=(9, 5.5))
+    if subset.empty:
+        raise ValueError(
+            f"No throughput records found "
+            f"for {transfer_mib} MiB transfers."
+        )
 
-    for tunnel, group in subset.groupby("tunnel"):
+    fig, ax = plt.subplots(
+        figsize=(9, 5.5)
+    )
+
+    for tunnel, group in subset.groupby(
+        "tunnel",
+        sort=True,
+    ):
+
+        group = group.sort_values(
+            "run"
+        )
+
         ax.plot(
             group["run"],
             group["throughput_mbps"],
@@ -242,67 +569,131 @@ def throughput_chart(
         )
 
     ax.set_title(
-        f"Repeated TCP Throughput — {transfer_mib} MiB Transfer"
+        f"Repeated TCP Throughput - "
+        f"{transfer_mib} MiB Transfer"
     )
 
-    ax.set_xlabel("Experimental Run")
-    ax.set_ylabel("Throughput (Mbps)")
-    ax.set_xticks(sorted(subset["run"].unique()))
-    ax.grid(True, alpha=0.3)
+    ax.set_xlabel(
+        "Experimental Run"
+    )
+
+    ax.set_ylabel(
+        "Throughput (Mbps)"
+    )
+
+    ax.set_xticks(
+        sorted(
+            subset["run"].unique()
+        )
+    )
+
+    ax.grid(
+        True,
+        alpha=0.3,
+    )
+
     ax.legend()
 
     fig.tight_layout()
 
-    filename = f"throughput-{transfer_mib}mib-by-run"
+    filename = (
+        f"throughput-"
+        f"{transfer_mib}"
+        f"mib-by-run"
+    )
 
     fig.savefig(
-        CHARTS_DIR / f"{filename}.png",
+        CHARTS_DIR
+        / f"{filename}.png",
         dpi=300,
         bbox_inches="tight",
     )
 
     fig.savefig(
-        CHARTS_DIR / f"{filename}.svg",
+        CHARTS_DIR
+        / f"{filename}.svg",
         bbox_inches="tight",
     )
 
     plt.close(fig)
 
 
-def throughput_mean_chart(df: pd.DataFrame) -> None:
-    """Compare mean throughput by tunnel and transfer size."""
+def throughput_mean_chart(
+    df: pd.DataFrame,
+) -> None:
+    """
+    Compare mean throughput by VPN tunnel and transfer size.
+
+    Error bars represent sample standard deviation.
+    """
 
     summary = (
-        df.groupby(["transfer_mib", "tunnel"])
-        ["throughput_mbps"]
-        .agg(["mean", "std"])
+        df
+        .groupby(
+            [
+                "transfer_mib",
+                "tunnel",
+            ]
+        )["throughput_mbps"]
+        .agg(
+            [
+                "mean",
+                "std",
+            ]
+        )
         .reset_index()
     )
 
     transfer_sizes = sorted(
-        summary["transfer_mib"].unique()
+        summary[
+            "transfer_mib"
+        ].unique()
     )
 
     tunnels = sorted(
-        summary["tunnel"].unique()
+        summary[
+            "tunnel"
+        ].unique()
     )
 
-    x_positions = range(len(transfer_sizes))
+    x_positions = list(
+        range(
+            len(transfer_sizes)
+        )
+    )
 
-    fig, ax = plt.subplots(figsize=(9, 5.5))
+    fig, ax = plt.subplots(
+        figsize=(9, 5.5)
+    )
 
     width = 0.35
 
-    for index, tunnel in enumerate(tunnels):
+    tunnel_count = len(tunnels)
+
+    for index, tunnel in enumerate(
+        tunnels
+    ):
 
         subset = (
-            summary[summary["tunnel"] == tunnel]
-            .set_index("transfer_mib")
-            .reindex(transfer_sizes)
+            summary[
+                summary["tunnel"]
+                == tunnel
+            ]
+            .set_index(
+                "transfer_mib"
+            )
+            .reindex(
+                transfer_sizes
+            )
         )
 
+        offset = (
+            index
+            - (tunnel_count - 1) / 2
+        ) * width
+
         positions = [
-            x + (index - 0.5) * width
+            x + offset
             for x in x_positions
         ]
 
@@ -316,66 +707,117 @@ def throughput_mean_chart(df: pd.DataFrame) -> None:
         )
 
     ax.set_title(
-        "Mean TCP Throughput by Tunnel and Transfer Size"
+        "Mean TCP Throughput by "
+        "Tunnel and Transfer Size"
     )
 
-    ax.set_xlabel("Transfer Size (MiB)")
-    ax.set_ylabel("Mean Throughput (Mbps)")
-    ax.set_xticks(list(x_positions))
+    ax.set_xlabel(
+        "Transfer Size (MiB)"
+    )
+
+    ax.set_ylabel(
+        "Mean Throughput (Mbps)"
+    )
+
+    ax.set_xticks(
+        x_positions
+    )
+
     ax.set_xticklabels(
-        [str(size) for size in transfer_sizes]
+        [
+            str(size)
+            for size
+            in transfer_sizes
+        ]
     )
 
-    ax.grid(True, axis="y", alpha=0.3)
+    ax.grid(
+        True,
+        axis="y",
+        alpha=0.3,
+    )
+
     ax.legend()
 
     fig.tight_layout()
 
     fig.savefig(
-        CHARTS_DIR / "throughput-mean-comparison.png",
+        CHARTS_DIR
+        / "throughput-mean-comparison.png",
         dpi=300,
         bbox_inches="tight",
     )
 
     fig.savefig(
-        CHARTS_DIR / "throughput-mean-comparison.svg",
+        CHARTS_DIR
+        / "throughput-mean-comparison.svg",
         bbox_inches="tight",
     )
 
     plt.close(fig)
 
 
-def analyse_recovery() -> pd.DataFrame:
-    """Prepare restart and recovery measurements for presentation."""
+# ---------------------------------------------------------------------
+# Recovery analysis
+# ---------------------------------------------------------------------
 
-    df = pd.read_csv(
-        PROCESSED_DIR / "recovery.csv"
+def analyse_recovery() -> pd.DataFrame:
+    """
+    Prepare Customer Gateway restart and recovery measurements.
+    """
+
+    df = load_processed_csv(
+        "recovery.csv",
+        [
+            "experiment",
+            "packets_transmitted",
+            "packets_received",
+            "packets_lost",
+            "packet_loss_pct",
+            "probe_interval_ms",
+            "observed_data_plane_interruption_s",
+            "complete_dual_tunnel_recovery_s",
+        ],
     )
 
     df.to_csv(
-        TABLES_DIR / "recovery-summary.csv",
+        TABLES_DIR
+        / "recovery-summary.csv",
         index=False,
     )
 
     return df
 
 
-def recovery_chart(df: pd.DataFrame) -> None:
-    """Compare data-plane interruption with complete tunnel recovery."""
+def recovery_chart(
+    df: pd.DataFrame,
+) -> None:
+    """
+    Compare observed data-plane interruption with complete
+    dual-tunnel recovery after a Customer Gateway restart.
+    """
 
-    data_plane = (
-        df.loc[
-            0,
-            "observed_data_plane_interruption_s",
-        ]
-    )
+    data_plane = df.loc[
+        df.index[0],
+        "observed_data_plane_interruption_s",
+    ]
 
-    full_recovery = (
-        df.loc[
-            0,
-            "complete_dual_tunnel_recovery_s",
-        ]
-    )
+    full_recovery = df.loc[
+        df.index[0],
+        "complete_dual_tunnel_recovery_s",
+    ]
+
+    if pd.isna(data_plane):
+        raise ValueError(
+            "Data-plane interruption measurement "
+            "is missing from recovery.csv."
+        )
+
+    if pd.isna(full_recovery):
+        raise ValueError(
+            "Complete dual-tunnel recovery measurement "
+            "is missing from recovery.csv."
+        )
 
     labels = [
         "Observed data-plane\ninterruption",
@@ -387,7 +829,9 @@ def recovery_chart(df: pd.DataFrame) -> None:
         full_recovery,
     ]
 
-    fig, ax = plt.subplots(figsize=(7.5, 5.5))
+    fig, ax = plt.subplots(
+        figsize=(7.5, 5.5)
+    )
 
     bars = ax.bar(
         labels,
@@ -395,15 +839,28 @@ def recovery_chart(df: pd.DataFrame) -> None:
     )
 
     ax.set_title(
-        "Customer Gateway Restart — Recovery Characteristics"
+        "Customer Gateway Restart - "
+        "Recovery Characteristics"
     )
 
-    ax.set_ylabel("Time (seconds)")
-    ax.grid(True, axis="y", alpha=0.3)
+    ax.set_ylabel(
+        "Time (seconds)"
+    )
 
-    for bar, value in zip(bars, values):
+    ax.grid(
+        True,
+        axis="y",
+        alpha=0.3,
+    )
+
+    for bar, value in zip(
+        bars,
+        values,
+    ):
+
         ax.text(
-            bar.get_x() + bar.get_width() / 2,
+            bar.get_x()
+            + bar.get_width() / 2,
             value,
             f"{value:.1f} s",
             ha="center",
@@ -413,200 +870,467 @@ def recovery_chart(df: pd.DataFrame) -> None:
     fig.tight_layout()
 
     fig.savefig(
-        CHARTS_DIR / "recovery-comparison.png",
+        CHARTS_DIR
+        / "recovery-comparison.png",
         dpi=300,
         bbox_inches="tight",
     )
 
     fig.savefig(
-        CHARTS_DIR / "recovery-comparison.svg",
+        CHARTS_DIR
+        / "recovery-comparison.svg",
         bbox_inches="tight",
     )
 
     plt.close(fig)
 
-def analyse_cost(cost_df, vpc_cost_df, tables_dir, charts_dir):
-    """Generate AWS service and VPC cost analysis."""
 
-    # ------------------------------------------------------------
+# ---------------------------------------------------------------------
+# Cost analysis
+# ---------------------------------------------------------------------
+
+def analyse_cost(
+    cost_df: pd.DataFrame,
+    vpc_cost_df: pd.DataFrame,
+    tables_dir: Path,
+    charts_dir: Path,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """
+    Generate AWS service-level and Amazon VPC cost analysis.
+
+    Tax is excluded from technical infrastructure cost calculations.
+    """
+
+    # -----------------------------------------------------------------
     # AWS service-level cost analysis
-    # ------------------------------------------------------------
+    # -----------------------------------------------------------------
 
-    cost = cost_df.copy()
-    cost["cost_usd"] = pd.to_numeric(cost["cost_usd"])
+    required_cost_columns = {
+        "service",
+        "cost_usd",
+    }
 
-    total_including_tax = cost["cost_usd"].sum()
-
-    technical_cost = cost[
-        cost["service"].str.lower() != "tax"
-    ].copy()
-
-    total_technical = technical_cost["cost_usd"].sum()
-
-    technical_cost["percentage_of_technical_cost"] = (
-        technical_cost["cost_usd"]
-        / total_technical
-        * 100
+    missing_cost_columns = (
+        required_cost_columns
+        - set(cost_df.columns)
     )
 
-    technical_cost = technical_cost.sort_values(
-        "cost_usd",
-        ascending=False,
+    if missing_cost_columns:
+        raise ValueError(
+            "cost.csv is missing required columns: "
+            + ", ".join(
+                sorted(
+                    missing_cost_columns
+                )
+            )
+        )
+
+    cost = cost_df.copy()
+
+    cost["cost_usd"] = pd.to_numeric(
+        cost["cost_usd"],
+        errors="raise",
+    )
+
+    total_including_tax = (
+        cost["cost_usd"].sum()
+    )
+
+    technical_cost = cost[
+        cost["service"]
+        .astype(str)
+        .str.strip()
+        .str.lower()
+        != "tax"
+    ].copy()
+
+    total_technical = (
+        technical_cost[
+            "cost_usd"
+        ].sum()
+    )
+
+    if total_technical == 0:
+        technical_cost[
+            "percentage_of_technical_cost"
+        ] = float("nan")
+    else:
+        technical_cost[
+            "percentage_of_technical_cost"
+        ] = (
+            technical_cost["cost_usd"]
+            / total_technical
+            * 100
+        )
+
+    technical_cost = (
+        technical_cost
+        .sort_values(
+            "cost_usd",
+            ascending=False,
+        )
+        .reset_index(
+            drop=True
+        )
+    )
+
+    numeric_columns = (
+        technical_cost
+        .select_dtypes(
+            include="number"
+        )
+        .columns
+    )
+
+    technical_cost[
+        numeric_columns
+    ] = (
+        technical_cost[
+            numeric_columns
+        ]
+        .round(4)
     )
 
     technical_cost.to_csv(
-        tables_dir / "cost-service-summary.csv",
+        tables_dir
+        / "cost-service-summary.csv",
         index=False,
     )
 
-    # ------------------------------------------------------------
-    # Service cost chart
-    # ------------------------------------------------------------
+    # -----------------------------------------------------------------
+    # AWS service cost chart
+    # -----------------------------------------------------------------
 
-    fig, ax = plt.subplots(figsize=(10, 6))
+    if not technical_cost.empty:
 
-    ax.barh(
-        technical_cost["service"],
-        technical_cost["cost_usd"],
+        fig, ax = plt.subplots(
+            figsize=(10, 6)
+        )
+
+        ax.barh(
+            technical_cost[
+                "service"
+            ],
+            technical_cost[
+                "cost_usd"
+            ],
+        )
+
+        ax.set_xlabel(
+            "Cost (USD)"
+        )
+
+        ax.set_ylabel(
+            "AWS Service"
+        )
+
+        ax.set_title(
+            "AWS Experimental Cost by Service"
+        )
+
+        ax.invert_yaxis()
+
+        ax.grid(
+            True,
+            axis="x",
+            alpha=0.3,
+        )
+
+        fig.tight_layout()
+
+        fig.savefig(
+            charts_dir
+            / "cost-service-breakdown.png",
+            dpi=300,
+            bbox_inches="tight",
+        )
+
+        fig.savefig(
+            charts_dir
+            / "cost-service-breakdown.svg",
+            bbox_inches="tight",
+        )
+
+        plt.close(fig)
+
+    # -----------------------------------------------------------------
+    # Amazon VPC cost analysis
+    # -----------------------------------------------------------------
+
+    required_vpc_columns = {
+        "usage_type",
+        "cost_usd",
+    }
+
+    missing_vpc_columns = (
+        required_vpc_columns
+        - set(vpc_cost_df.columns)
     )
 
-    ax.set_xlabel("Cost (USD)")
-    ax.set_ylabel("AWS Service")
-    ax.set_title("AWS Experimental Cost by Service")
-
-    ax.invert_yaxis()
-
-    fig.tight_layout()
-
-    fig.savefig(
-        charts_dir / "cost-service-breakdown.png",
-        dpi=300,
-        bbox_inches="tight",
-    )
-
-    fig.savefig(
-        charts_dir / "cost-service-breakdown.svg",
-        bbox_inches="tight",
-    )
-
-    plt.close(fig)
-
-    # ------------------------------------------------------------
-    # VPC cost analysis
-    # ------------------------------------------------------------
+    if missing_vpc_columns:
+        raise ValueError(
+            "vpc-cost.csv is missing required columns: "
+            + ", ".join(
+                sorted(
+                    missing_vpc_columns
+                )
+            )
+        )
 
     vpc = vpc_cost_df.copy()
-    vpc["cost_usd"] = pd.to_numeric(vpc["cost_usd"])
 
-    total_vpc = vpc["cost_usd"].sum()
-
-    vpc["percentage_of_vpc_cost"] = (
-        vpc["cost_usd"]
-        / total_vpc
-        * 100
+    vpc["cost_usd"] = pd.to_numeric(
+        vpc["cost_usd"],
+        errors="raise",
     )
 
-    vpc = vpc.sort_values(
-        "cost_usd",
-        ascending=False,
+    total_vpc = (
+        vpc[
+            "cost_usd"
+        ].sum()
+    )
+
+    if total_vpc == 0:
+        vpc[
+            "percentage_of_vpc_cost"
+        ] = float("nan")
+    else:
+        vpc[
+            "percentage_of_vpc_cost"
+        ] = (
+            vpc["cost_usd"]
+            / total_vpc
+            * 100
+        )
+
+    vpc = (
+        vpc
+        .sort_values(
+            "cost_usd",
+            ascending=False,
+        )
+        .reset_index(
+            drop=True
+        )
+    )
+
+    numeric_columns = (
+        vpc
+        .select_dtypes(
+            include="number"
+        )
+        .columns
+    )
+
+    vpc[
+        numeric_columns
+    ] = (
+        vpc[
+            numeric_columns
+        ]
+        .round(4)
     )
 
     vpc.to_csv(
-        tables_dir / "vpc-cost-summary.csv",
+        tables_dir
+        / "vpc-cost-summary.csv",
         index=False,
     )
 
-    # Only material cost categories are useful in the figure.
+    # -----------------------------------------------------------------
+    # Amazon VPC cost chart
+    # -----------------------------------------------------------------
+
     material_vpc = vpc[
-        vpc["cost_usd"] >= 0.001
+        vpc["cost_usd"]
+        >= 0.001
     ].copy()
 
-    fig, ax = plt.subplots(figsize=(9, 5))
+    if not material_vpc.empty:
 
-    ax.barh(
-        material_vpc["usage_type"],
-        material_vpc["cost_usd"],
-    )
+        fig, ax = plt.subplots(
+            figsize=(9, 5)
+        )
 
-    ax.set_xlabel("Cost (USD)")
-    ax.set_ylabel("VPC Usage Type")
-    ax.set_title("Amazon VPC Cost Breakdown")
+        ax.barh(
+            material_vpc[
+                "usage_type"
+            ],
+            material_vpc[
+                "cost_usd"
+            ],
+        )
 
-    ax.invert_yaxis()
+        ax.set_xlabel(
+            "Cost (USD)"
+        )
 
-    fig.tight_layout()
+        ax.set_ylabel(
+            "VPC Usage Type"
+        )
 
-    fig.savefig(
-        charts_dir / "vpc-cost-breakdown.png",
-        dpi=300,
-        bbox_inches="tight",
-    )
+        ax.set_title(
+            "Amazon VPC Cost Breakdown"
+        )
 
-    fig.savefig(
-        charts_dir / "vpc-cost-breakdown.svg",
-        bbox_inches="tight",
-    )
+        ax.invert_yaxis()
 
-    plt.close(fig)
+        ax.grid(
+            True,
+            axis="x",
+            alpha=0.3,
+        )
 
-    # ------------------------------------------------------------
-    # Console summary
-    # ------------------------------------------------------------
+        fig.tight_layout()
+
+        fig.savefig(
+            charts_dir
+            / "vpc-cost-breakdown.png",
+            dpi=300,
+            bbox_inches="tight",
+        )
+
+        fig.savefig(
+            charts_dir
+            / "vpc-cost-breakdown.svg",
+            bbox_inches="tight",
+        )
+
+        plt.close(fig)
+
+    # -----------------------------------------------------------------
+    # VPN-specific cost
+    # -----------------------------------------------------------------
 
     vpn_row = vpc[
-        vpc["usage_type"].str.contains(
+        vpc["usage_type"]
+        .astype(str)
+        .str.contains(
             "VPN-Usage-Hours",
             regex=False,
+            na=False,
         )
     ]
 
     if not vpn_row.empty:
-        vpn_cost = vpn_row.iloc[0]["cost_usd"]
-        vpn_percentage = (
-            vpn_cost / total_vpc * 100
+
+        vpn_cost = (
+            vpn_row[
+                "cost_usd"
+            ].sum()
         )
+
+        vpn_percentage = (
+            safe_percentage(
+                vpn_cost,
+                total_vpc,
+            )
+        )
+
     else:
-        vpn_cost = float("nan")
-        vpn_percentage = float("nan")
+
+        vpn_cost = float(
+            "nan"
+        )
+
+        vpn_percentage = float(
+            "nan"
+        )
+
+    # -----------------------------------------------------------------
+    # Console summary
+    # -----------------------------------------------------------------
 
     print()
-    print("Cost Analysis")
-    print("-" * 50)
     print(
-        f"Total including tax:     ${total_including_tax:.2f}"
+        "Cost Analysis"
     )
+
     print(
-        f"Technical cost excl tax: ${total_technical:.2f}"
+        "-" * 50
     )
+
     print(
-        f"VPC total:               ${total_vpc:.2f}"
+        f"Total including tax:     "
+        f"${total_including_tax:.2f}"
     )
+
     print(
-        f"VPN hourly cost:          ${vpn_cost:.2f}"
+        f"Technical cost excl tax: "
+        f"${total_technical:.2f}"
     )
+
     print(
-        f"VPN share of VPC cost:    {vpn_percentage:.1f}%"
+        f"VPC total:               "
+        f"${total_vpc:.2f}"
     )
+
+    print(
+        f"VPN hourly cost:          "
+        f"${vpn_cost:.2f}"
+    )
+
+    print(
+        f"VPN share of VPC cost:    "
+        f"{vpn_percentage:.1f}%"
+    )
+
+    return (
+        technical_cost,
+        vpc,
+    )
+
+
+# ---------------------------------------------------------------------
+# Main analysis pipeline
+# ---------------------------------------------------------------------
 
 def main() -> None:
+    """
+    Execute the complete statistical analysis pipeline.
+    """
 
-    print("AWS Hybrid Connectivity - Statistical Analysis")
-    print("=" * 55)
+    print(
+        "AWS Hybrid Connectivity - "
+        "Statistical Analysis"
+    )
 
-    # ------------------------------------------------------------
+    print(
+        "=" * 55
+    )
+
+    # -----------------------------------------------------------------
     # Latency analysis
-    # ------------------------------------------------------------
+    # -----------------------------------------------------------------
 
-    latency = analyse_latency()
+    print()
+    print(
+        "Analysing latency..."
+    )
 
-    latency_run_chart(latency)
-    latency_boxplot(latency)
+    latency = (
+        analyse_latency()
+    )
 
-    # ------------------------------------------------------------
+    latency_run_chart(
+        latency
+    )
+
+    latency_boxplot(
+        latency
+    )
+
+    # -----------------------------------------------------------------
     # Throughput analysis
-    # ------------------------------------------------------------
+    # -----------------------------------------------------------------
 
-    throughput = analyse_throughput()
+    print(
+        "Analysing throughput..."
+    )
+
+    throughput = (
+        analyse_throughput()
+    )
 
     throughput_chart(
         throughput,
@@ -622,26 +1346,44 @@ def main() -> None:
         throughput
     )
 
-    # ------------------------------------------------------------
+    # -----------------------------------------------------------------
     # Recovery analysis
-    # ------------------------------------------------------------
+    # -----------------------------------------------------------------
 
-    recovery = analyse_recovery()
+    print(
+        "Analysing recovery..."
+    )
+
+    recovery = (
+        analyse_recovery()
+    )
 
     recovery_chart(
         recovery
     )
 
-    # ------------------------------------------------------------
+    # -----------------------------------------------------------------
     # Cost analysis
-    # ------------------------------------------------------------
+    # -----------------------------------------------------------------
 
-    cost = pd.read_csv(
-        PROCESSED_DIR / "cost.csv"
+    print(
+        "Analysing AWS cost..."
     )
 
-    vpc_cost = pd.read_csv(
-        PROCESSED_DIR / "vpc-cost.csv"
+    cost = load_processed_csv(
+        "cost.csv",
+        [
+            "service",
+            "cost_usd",
+        ],
+    )
+
+    vpc_cost = load_processed_csv(
+        "vpc-cost.csv",
+        [
+            "usage_type",
+            "cost_usd",
+        ],
     )
 
     analyse_cost(
@@ -651,20 +1393,34 @@ def main() -> None:
         CHARTS_DIR,
     )
 
-    # ------------------------------------------------------------
+    # -----------------------------------------------------------------
     # Output locations
-    # ------------------------------------------------------------
+    # -----------------------------------------------------------------
 
     print()
-    print("Statistical tables:")
-    print(TABLES_DIR)
+    print(
+        "Statistical tables:"
+    )
+
+    print(
+        TABLES_DIR
+    )
 
     print()
-    print("Dissertation figures:")
-    print(CHARTS_DIR)
+
+    print(
+        "Dissertation figures:"
+    )
+
+    print(
+        CHARTS_DIR
+    )
 
     print()
-    print("Analysis completed successfully.")
+
+    print(
+        "Analysis completed successfully."
+    )
 
 
 if __name__ == "__main__":

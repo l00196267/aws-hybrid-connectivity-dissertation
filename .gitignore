@@ -48,3 +48,10 @@ Thumbs.db
 tracked-files.txt
 repository-complete-tree.txt
 repository-audit.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
