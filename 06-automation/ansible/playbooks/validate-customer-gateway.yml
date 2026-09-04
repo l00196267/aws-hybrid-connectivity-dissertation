@@ -1,0 +1,75 @@
+---
+- name: Validate simulated on-premises Customer Gateway
+  hosts: customer_gateways
+  become: true
+  gather_facts: true
+
+  tasks:
+
+    - name: Display operating system
+      ansible.builtin.debug:
+        msg:
+          - "Host: {{ inventory_hostname }}"
+          - "OS: {{ ansible_distribution }}"
+          - "Version: {{ ansible_distribution_version }}"
+
+    - name: Check IPv4 forwarding
+      ansible.builtin.command:
+        cmd: sysctl net.ipv4.ip_forward
+      register: ipv4_forwarding
+      changed_when: false
+
+    - name: Display IPv4 forwarding state
+      ansible.builtin.debug:
+        var: ipv4_forwarding.stdout
+
+    - name: Check network interfaces
+      ansible.builtin.command:
+        cmd: ip -brief address
+      register: interface_state
+      changed_when: false
+
+    - name: Display network interfaces
+      ansible.builtin.debug:
+        var: interface_state.stdout_lines
+
+    - name: Check routing table
+      ansible.builtin.command:
+        cmd: ip route
+      register: routing_state
+      changed_when: false
+
+    - name: Display routing table
+      ansible.builtin.debug:
+        var: routing_state.stdout_lines
+
+    - name: Check strongSwan VPN state
+      ansible.builtin.command:
+        cmd: ipsec statusall
+      register: strongswan_state
+      changed_when: false
+      failed_when: false
+
+    - name: Display strongSwan state
+      ansible.builtin.debug:
+        var: strongswan_state.stdout_lines
+
+    - name: Check Linux XFRM state
+      ansible.builtin.command:
+        cmd: ip xfrm state
+      register: xfrm_state
+      changed_when: false
+
+    - name: Display XFRM state
+      ansible.builtin.debug:
+        var: xfrm_state.stdout_lines
+
+    - name: Check Linux XFRM policies
+      ansible.builtin.command:
+        cmd: ip xfrm policy
+      register: xfrm_policy
+      changed_when: false
+
+    - name: Display XFRM policies
+      ansible.builtin.debug:
+        var: xfrm_policy.stdout_lines

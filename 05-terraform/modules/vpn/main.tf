@@ -1,4 +1,4 @@
-﻿resource "aws_customer_gateway" "this" {
+resource "aws_customer_gateway" "this" {
   bgp_asn    = var.customer_gateway_bgp_asn
   ip_address = var.customer_gateway_public_ip
   type       = "ipsec.1"

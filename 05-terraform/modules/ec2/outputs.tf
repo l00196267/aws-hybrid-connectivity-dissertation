@@ -1,4 +1,4 @@
-﻿output "instance_id" {
+output "instance_id" {
   description = "ID of the private EC2 test workload."
   value       = aws_instance.test.id
 }

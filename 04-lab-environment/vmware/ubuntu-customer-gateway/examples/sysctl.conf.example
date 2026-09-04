@@ -1,0 +1,6 @@
+# Example Customer Gateway networking configuration.
+#
+# Documentation only.
+# Validate settings against the actual lab environment before use.
+
+net.ipv4.ip_forward=1

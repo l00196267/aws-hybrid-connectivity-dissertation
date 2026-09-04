@@ -1,4 +1,4 @@
-﻿variable "project_name" {
+variable "project_name" {
   description = "Project name used for naming AWS VPN resources."
   type        = string
 }

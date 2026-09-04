@@ -1,0 +1,116 @@
+name: Dissertation Quality Gate
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  python-validation:
+    name: Python Analysis Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: 06-automation/python/requirements.txt
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r 06-automation/python/requirements.txt
+
+      - name: Run automated dissertation tests
+        run: |
+          python -m pytest 06-automation/python/tests -v
+
+
+  terraform-validation:
+    name: Terraform Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform formatting check
+        run: |
+          terraform fmt -check -recursive 05-terraform
+
+      - name: Terraform initialise without backend
+        working-directory: 05-terraform/environments/dissertation-lab
+        run: |
+          terraform init -backend=false
+
+      - name: Terraform validate
+        working-directory: 05-terraform/environments/dissertation-lab
+        run: |
+          terraform validate
+
+
+  repository-security:
+    name: Repository Security Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check forbidden tracked files
+        shell: bash
+        run: |
+          forbidden="$(git ls-files | grep -E \
+          '(^|/)\.local-secrets/|(^|/)\.terraform/|\.tfstate($|\.)|\.tfplan($|\.)|\.tfvars$|\.tfvars\.json$|__pycache__/|\.pytest_cache/|\.pem$|\.key$' \
+          || true)"
+
+          if [ -n "$forbidden" ]; then
+            echo "Forbidden or sensitive files are tracked:"
+            echo "$forbidden"
+            exit 1
+          fi
+
+          echo "Repository security validation passed."
+
+  ansible-validation:
+    name: Ansible Syntax Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install Ansible
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ansible-core
+
+      - name: Validate Customer Gateway playbook syntax
+        run: |
+          ansible-playbook \
+            --syntax-check \
+            -i 06-automation/ansible/inventory/hosts.yml.example \
+            06-automation/ansible/playbooks/validate-customer-gateway.yml

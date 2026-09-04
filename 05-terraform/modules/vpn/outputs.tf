@@ -1,4 +1,4 @@
-﻿output "customer_gateway_id" {
+output "customer_gateway_id" {
   description = "AWS Customer Gateway resource identifier."
   value       = aws_customer_gateway.this.id
 }

@@ -1,0 +1,13 @@
+all:
+  children:
+
+    customer_gateways:
+
+      hosts:
+
+        ubuntu-cgw:
+
+          # Documentation-only example address.
+          # Replace locally with the real management IP.
+          ansible_host: 192.0.2.10
+          ansible_user: ubuntu
