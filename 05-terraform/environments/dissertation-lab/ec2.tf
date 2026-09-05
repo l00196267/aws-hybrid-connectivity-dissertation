@@ -6,5 +6,5 @@ module "ec2" {
   subnet_id         = module.vpc.private_subnet_id
   security_group_id = module.vpc.baseline_security_group_id
   instance_type     = "t3.micro"
-  ssh_public_key    = file("${path.root}/../../../.local-secrets/dissertation-ec2.pub")
+  ssh_public_key    = file("${path.root}/${var.ssh_public_key_path}")
 }

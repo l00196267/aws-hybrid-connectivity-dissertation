@@ -9,3 +9,8 @@ variable "customer_gateway_public_ip" {
   type        = string
   sensitive   = true
 }
+
+variable "ssh_public_key_path" {
+  description = "Path to the local SSH public key used by the dissertation EC2 test workload."
+  type        = string
+}
