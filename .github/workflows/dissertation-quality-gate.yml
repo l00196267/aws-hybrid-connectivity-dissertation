@@ -67,30 +67,7 @@ jobs:
           terraform validate
 
 
-  repository-security:
-    name: Repository Security Validation
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Check forbidden tracked files
-        shell: bash
-        run: |
-          forbidden="$(git ls-files | grep -E \
-          '(^|/)\.local-secrets/|(^|/)\.terraform/|\.tfstate($|\.)|\.tfplan($|\.)|\.tfvars$|\.tfvars\.json$|__pycache__/|\.pytest_cache/|\.pem$|\.key$' \
-          || true)"
-
-          if [ -n "$forbidden" ]; then
-            echo "Forbidden or sensitive files are tracked:"
-            echo "$forbidden"
-            exit 1
-          fi
-
-          echo "Repository security validation passed."
-
-    ansible-validation:
+  ansible-validation:
     name: Ansible Syntax Validation
     runs-on: ubuntu-latest
 
@@ -114,3 +91,27 @@ jobs:
             --syntax-check \
             -i 06-automation/ansible/inventory/hosts.yml.example \
             06-automation/ansible/playbooks/validate-customer-gateway.yml
+
+
+  repository-security:
+    name: Repository Security Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check forbidden tracked files
+        shell: bash
+        run: |
+          forbidden="$(git ls-files | grep -E \
+          '(^|/)\.local-secrets/|(^|/)\.terraform/|\.tfstate($|\.)|\.tfplan($|\.)|\.tfvars$|\.tfvars\.json$|__pycache__/|\.pytest_cache/|\.pem$|\.key$' \
+          || true)"
+
+          if [ -n "$forbidden" ]; then
+            echo "Forbidden or sensitive files are tracked:"
+            echo "$forbidden"
+            exit 1
+          fi
+
+          echo "Repository security validation passed."
