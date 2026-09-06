@@ -40,6 +40,46 @@ jobs:
         run: |
           python -m pytest 06-automation/python/tests -v
 
+      - name: Rebuild dissertation analysis outputs
+        shell: bash
+        run: |
+          rm -f 07-testing/results/tables/*.csv
+          rm -f 07-testing/results/charts/*.png
+          rm -f 07-testing/results/charts/*.svg
+
+          python 06-automation/python/src/analyse_results.py
+
+      - name: Verify regenerated analysis outputs
+        shell: bash
+        run: |
+          required=(
+            "07-testing/results/tables/latency-statistical-summary.csv"
+            "07-testing/results/tables/throughput-statistical-summary.csv"
+            "07-testing/results/tables/udp-jitter-statistical-summary.csv"
+            "07-testing/results/tables/recovery-summary.csv"
+            "07-testing/results/tables/cost-service-summary.csv"
+            "07-testing/results/tables/vpc-cost-summary.csv"
+            "07-testing/results/charts/latency-by-run.png"
+            "07-testing/results/charts/throughput-mean-comparison.png"
+            "07-testing/results/charts/recovery-comparison.png"
+            "07-testing/results/charts/cost-service-breakdown.png"
+            "07-testing/results/charts/vpc-cost-breakdown.png"
+            "07-testing/results/charts/udp-jitter-mean-comparison.png"
+            "07-testing/results/charts/udp-throughput-mean-comparison.png"
+            "07-testing/results/charts/udp-packet-loss-comparison.png"
+          )
+
+          for file in "${required[@]}"; do
+            if [ ! -s "$file" ]; then
+              echo "Missing or empty generated output: $file"
+              exit 1
+            fi
+
+            echo "PASS - $file"
+          done
+
+          echo "End-to-end analysis output validation passed."
+
 
   terraform-validation:
     name: Terraform Validation
