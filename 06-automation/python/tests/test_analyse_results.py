@@ -37,6 +37,7 @@ if MODULE_PATH.exists():
         spec.loader.exec_module(module)
         coefficient_of_variation = module.coefficient_of_variation
         safe_percentage = module.safe_percentage
+        summarise_udp_jitter = module.summarise_udp_jitter
     else:
         raise ImportError(f"Unable to load module from {MODULE_PATH}")
 else:
@@ -50,6 +51,7 @@ else:
     module = importlib.import_module("analyse_results")
     coefficient_of_variation = module.coefficient_of_variation
     safe_percentage = module.safe_percentage
+    summarise_udp_jitter = module.summarise_udp_jitter
 
 
 # ---------------------------------------------------------------------
@@ -364,3 +366,295 @@ def test_throughput_mean_calculation():
     assert values.mean() == pytest.approx(
         84.0
     )
+# ---------------------------------------------------------------------
+# UDP statistical-analysis tests
+# ---------------------------------------------------------------------
+
+def _representative_udp_dataframe():
+    """
+    Build the complete synthetic 2 x 3 x 5 UDP experiment matrix.
+    """
+
+    records = []
+
+    for tunnel_index, tunnel in enumerate(
+        (
+            "Tunnel1",
+            "Tunnel2",
+        )
+    ):
+
+        for target_mbps in (
+            10,
+            50,
+            100,
+        ):
+
+            for run in range(
+                1,
+                6,
+            ):
+
+                measured_mbps = (
+                    target_mbps
+                    - 0.10
+                    - (run * 0.01)
+                    - (tunnel_index * 0.005)
+                )
+
+                jitter_ms = (
+                    0.10
+                    + (target_mbps / 1000)
+                    + (run * 0.01)
+                    + (tunnel_index * 0.005)
+                )
+
+                lost_packets = (
+                    1
+                    if (
+                        target_mbps == 100
+                        and run == 5
+                    )
+                    else 0
+                )
+
+                total_packets = 10000
+
+                packet_loss_percent = (
+                    lost_packets
+                    / total_packets
+                    * 100
+                )
+
+                records.append(
+                    {
+                        "tunnel":
+                            tunnel,
+
+                        "target_mbps":
+                            target_mbps,
+
+                        "run":
+                            run,
+
+                        "measured_mbps":
+                            measured_mbps,
+
+                        "jitter_ms":
+                            jitter_ms,
+
+                        "lost_packets":
+                            lost_packets,
+
+                        "total_packets":
+                            total_packets,
+
+                        "packet_loss_percent":
+                            packet_loss_percent,
+                    }
+                )
+
+    return pd.DataFrame(
+        records
+    )
+
+
+def test_udp_summary_complete_matrix():
+    """
+    Complete 30-run dataset should produce six statistical groups.
+    """
+
+    df = _representative_udp_dataframe()
+
+    summary = summarise_udp_jitter(
+        df
+    )
+
+    assert len(df) == 30
+    assert len(summary) == 6
+
+    assert set(
+        summary["tunnel"]
+    ) == {
+        "Tunnel1",
+        "Tunnel2",
+    }
+
+    assert set(
+        summary["target_mbps"]
+    ) == {
+        10,
+        50,
+        100,
+    }
+
+    assert (
+        summary["n_runs"]
+        == 5
+    ).all()
+
+
+def test_udp_summary_uses_sample_standard_deviation():
+    """
+    UDP summary must use sample standard deviation (ddof=1).
+    """
+
+    df = _representative_udp_dataframe()
+
+    summary = summarise_udp_jitter(
+        df
+    )
+
+    source = df[
+        (
+            df["tunnel"]
+            == "Tunnel1"
+        )
+        &
+        (
+            df["target_mbps"]
+            == 10
+        )
+    ]
+
+    result = summary[
+        (
+            summary["tunnel"]
+            == "Tunnel1"
+        )
+        &
+        (
+            summary["target_mbps"]
+            == 10
+        )
+    ].iloc[0]
+
+    expected = (
+        source["jitter_ms"]
+        .std(
+            ddof=1
+        )
+    )
+
+    assert result[
+        "std_dev_jitter_ms"
+    ] == pytest.approx(
+        expected,
+        abs=1e-4,
+    )
+
+
+def test_udp_summary_aggregate_packet_loss():
+    """
+    Aggregate packet loss must use packet counts across all five runs.
+    """
+
+    df = _representative_udp_dataframe()
+
+    summary = summarise_udp_jitter(
+        df
+    )
+
+    result = summary[
+        (
+            summary["tunnel"]
+            == "Tunnel1"
+        )
+        &
+        (
+            summary["target_mbps"]
+            == 100
+        )
+    ].iloc[0]
+
+    expected = (
+        1
+        / 50000
+        * 100
+    )
+
+    assert result[
+        "lost_packets"
+    ] == 1
+
+    assert result[
+        "total_packets"
+    ] == 50000
+
+    assert result[
+        "aggregate_packet_loss_pct"
+    ] == pytest.approx(
+        expected,
+        abs=1e-4,
+    )
+
+
+def test_udp_summary_target_attainment():
+    """
+    Throughput attainment expresses achieved mean as target percentage.
+    """
+
+    df = _representative_udp_dataframe()
+
+    summary = summarise_udp_jitter(
+        df
+    )
+
+    source = df[
+        (
+            df["tunnel"]
+            == "Tunnel2"
+        )
+        &
+        (
+            df["target_mbps"]
+            == 50
+        )
+    ]
+
+    result = summary[
+        (
+            summary["tunnel"]
+            == "Tunnel2"
+        )
+        &
+        (
+            summary["target_mbps"]
+            == 50
+        )
+    ].iloc[0]
+
+    expected = (
+        source[
+            "measured_mbps"
+        ].mean()
+        / 50
+        * 100
+    )
+
+    assert result[
+        "mean_target_attainment_pct"
+    ] == pytest.approx(
+        expected,
+        abs=1e-4,
+    )
+
+
+def test_udp_summary_rejects_incomplete_matrix():
+    """
+    Missing experimental runs must cause the analysis to fail loudly.
+    """
+
+    df = (
+        _representative_udp_dataframe()
+        .iloc[:-1]
+        .copy()
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="exactly 30 measurements",
+    ):
+        summarise_udp_jitter(
+            df
+        )

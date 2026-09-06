@@ -3,6 +3,10 @@ resource "aws_customer_gateway" "this" {
   ip_address = var.customer_gateway_public_ip
   type       = "ipsec.1"
 
+  lifecycle {
+    create_before_destroy = true
+  }
+
   tags = {
     Name = "${var.project_name}-${var.environment}-customer-gateway"
     Role = "Simulated-On-Premises-Customer-Gateway"

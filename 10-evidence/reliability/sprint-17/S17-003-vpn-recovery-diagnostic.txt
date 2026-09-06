@@ -1,0 +1,55 @@
+============================================================
+Sprint 17 - VPN Recovery Diagnostic
+============================================================
+Sat Sep  5 07:11:30 PM UTC 2026
+
+--- Full strongSwan status ---
+Status of IKE charon daemon (strongSwan 5.9.13, Linux 7.0.0-29-generic, x86_64):
+  uptime: 2 days, since Sep 03 13:58:53 2026
+  malloc: sbrk 2859008, mmap 0, used 1440992, free 1418016
+  worker threads: 11 of 16 idle, 5/0/0/0 working, job queue: 0/0/0/0, scheduled: 6
+  loaded plugins: charon aesni aes rc2 sha2 sha1 md5 mgf1 random nonce x509 revocation constraints pubkey pkcs1 pkcs7 pkcs12 pgp dnskey sshkey pem openssl pkcs8 fips-prf gmp agent xcbc hmac kdf gcm drbg attr kernel-netlink resolve socket-default connmark forecast farp stroke updown eap-identity eap-aka eap-md5 eap-gtc eap-mschapv2 eap-dynamic eap-radius eap-tls eap-ttls eap-peap eap-tnc xauth-generic xauth-eap xauth-pam tnc-tnccs dhcp lookip error-notify certexpire led addrblock unity counters
+Listening IP addresses:
+  [REDACTED-IP]
+  [REDACTED-IP]
+  [REDACTED-IP]
+Connections:
+     Tunnel1:  %any...52.30.142.9  IKEv1, dpddelay=10s
+     Tunnel1:   local:  [[REDACTED-IP]] uses pre-shared key authentication
+     Tunnel1:   remote: [[REDACTED-IP]] uses pre-shared key authentication
+     Tunnel1:   child:  [REDACTED-IP]/0 === [REDACTED-IP]/0 TUNNEL, dpdaction=start
+     Tunnel2:  %any...54.170.143.159  IKEv1, dpddelay=10s
+     Tunnel2:   local:  [[REDACTED-IP]] uses pre-shared key authentication
+     Tunnel2:   remote: [[REDACTED-IP]] uses pre-shared key authentication
+     Tunnel2:   child:  [REDACTED-IP]/0 === [REDACTED-IP]/0 TUNNEL, dpdaction=start
+Security Associations (0 up, 2 connecting):
+     Tunnel2[16]: CONNECTING, [REDACTED-IP][%any]...54.170.143.159[%any]
+     Tunnel2[16]: IKEv1 SPIs: 05d31fe2b8529d49_i* 0000000000000000_r
+     Tunnel2[16]: Tasks queued: QUICK_MODE
+     Tunnel2[16]: Tasks active: ISAKMP_VENDOR ISAKMP_CERT_PRE MAIN_MODE ISAKMP_CERT_POST ISAKMP_NATD
+     Tunnel1[15]: CONNECTING, [REDACTED-IP][%any]...52.30.142.9[%any]
+     Tunnel1[15]: IKEv1 SPIs: 59f0e6fdb4063b0d_i* 0000000000000000_r
+     Tunnel1[15]: Tasks queued: QUICK_MODE
+     Tunnel1[15]: Tasks active: ISAKMP_VENDOR ISAKMP_CERT_PRE MAIN_MODE ISAKMP_CERT_POST ISAKMP_NATD
+
+--- Loaded connections ---
+Security Associations (0 up, 2 connecting):
+     Tunnel2[16]: CONNECTING, [REDACTED-IP][%any]...54.170.143.159[%any]
+     Tunnel1[15]: CONNECTING, [REDACTED-IP][%any]...52.30.142.9[%any]
+
+--- Relevant services ---
+  strongswan-starter.service               loaded    active   running strongSwan IPsec IKEv1/IKEv2 daemon using ipsec.conf
+
+--- VTI interfaces ---
+Tunnel1@NONE     UNKNOWN        [REDACTED-IP] peer [REDACTED-IP]/30 fe80::5efe:c0a8:c880/64
+Tunnel2@NONE     UNKNOWN        [REDACTED-IP] peer [REDACTED-IP]/30 fe80::5efe:c0a8:c880/64
+
+--- Routes ---
+[REDACTED-IP]/30 dev Tunnel1 proto kernel scope link src [REDACTED-IP]
+[REDACTED-IP]/30 dev Tunnel2 proto kernel scope link src [REDACTED-IP]
+
+--- XFRM state count ---
+0
+
+--- XFRM policy count ---
+0

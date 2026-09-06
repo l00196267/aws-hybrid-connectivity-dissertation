@@ -1,0 +1,47 @@
+﻿Sprint 17 - Data-Plane Route Source Recovery
+
+Context
+-------
+Following recovery of the AWS Customer Gateway configuration, both AWS
+Site-to-Site VPN tunnels reported an operational control-plane state.
+However, an end-to-end ICMP test from the simulated on-premises Ubuntu
+Customer Gateway to the AWS private test endpoint initially failed.
+
+Diagnostic Result
+-----------------
+The Linux route to the AWS private network selected the correct preferred
+VPN tunnel but automatically selected an unsuitable source address.
+
+A controlled diagnostic test forcing the simulated on-premises source
+address succeeded with:
+
+- 5 packets transmitted
+- 5 packets received
+- 0% packet loss
+
+Remediation
+-----------
+The preferred and secondary AWS routes were updated so that the simulated
+on-premises address is explicitly selected as the source address.
+
+Validation
+----------
+After the route-source correction:
+
+- AWS route prefix detected: YES
+- Tunnel route prefixes consistent: YES
+- Default source corrected: YES
+- End-to-end ICMP succeeded without forcing the source address
+- 5 packets transmitted
+- 5 packets received
+- 0% packet loss
+- Route-fix validation exit code: 0
+
+Interpretation
+--------------
+The incident demonstrates that successful IKE/IPsec establishment alone
+does not guarantee end-to-end data-plane reachability. Correct source-address
+selection on the simulated Customer Gateway was also required.
+
+This event was an environmental recovery activity and was not treated as a
+controlled resilience experiment.

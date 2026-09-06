@@ -758,6 +758,652 @@ def throughput_mean_chart(
 
 
 # ---------------------------------------------------------------------
+# UDP jitter and packet-loss analysis
+# ---------------------------------------------------------------------
+
+UDP_EXPECTED_TUNNELS = (
+    "Tunnel1",
+    "Tunnel2",
+)
+
+UDP_EXPECTED_TARGET_RATES = (
+    10,
+    50,
+    100,
+)
+
+UDP_EXPECTED_RUNS = (
+    1,
+    2,
+    3,
+    4,
+    5,
+)
+
+
+def summarise_udp_jitter(
+    df: pd.DataFrame,
+) -> pd.DataFrame:
+    """
+    Generate descriptive statistics for the controlled UDP experiment.
+
+    The official experimental design requires:
+
+        2 tunnels x 3 target rates x 5 runs = 30 measurements.
+
+    Analysis is descriptive rather than inferential. Repeated runs are
+    treated as a sample of observable network behaviour, therefore
+    sample standard deviation (ddof=1) is used.
+
+    Receiver-side measurements provide:
+    - achieved throughput;
+    - jitter;
+    - packet loss.
+    """
+
+    required_columns = {
+        "tunnel",
+        "target_mbps",
+        "run",
+        "measured_mbps",
+        "jitter_ms",
+        "lost_packets",
+        "total_packets",
+        "packet_loss_percent",
+    }
+
+    missing_columns = (
+        required_columns
+        - set(df.columns)
+    )
+
+    if missing_columns:
+        raise ValueError(
+            "jitter.csv is missing required columns: "
+            + ", ".join(
+                sorted(
+                    missing_columns
+                )
+            )
+        )
+
+    data = df.copy()
+
+    numeric_columns = [
+        "target_mbps",
+        "run",
+        "measured_mbps",
+        "jitter_ms",
+        "lost_packets",
+        "total_packets",
+        "packet_loss_percent",
+    ]
+
+    for column in numeric_columns:
+        data[column] = pd.to_numeric(
+            data[column],
+            errors="raise",
+        )
+
+    if data[numeric_columns].isna().any().any():
+        raise ValueError(
+            "UDP dataset contains missing numeric values."
+        )
+
+    expected_experiments = {
+        (
+            tunnel,
+            target_mbps,
+            run,
+        )
+        for tunnel in UDP_EXPECTED_TUNNELS
+        for target_mbps in UDP_EXPECTED_TARGET_RATES
+        for run in UDP_EXPECTED_RUNS
+    }
+
+    actual_experiments = {
+        (
+            row.tunnel,
+            int(row.target_mbps),
+            int(row.run),
+        )
+        for row in data.itertuples(
+            index=False
+        )
+    }
+
+    if len(data) != 30:
+        raise ValueError(
+            "UDP analysis requires exactly 30 measurements."
+        )
+
+    if len(actual_experiments) != 30:
+        raise ValueError(
+            "UDP dataset contains duplicate experimental runs."
+        )
+
+    if actual_experiments != expected_experiments:
+        raise ValueError(
+            "UDP dataset does not match the expected "
+            "2 x 3 x 5 experimental matrix."
+        )
+
+    if (data["measured_mbps"] < 0).any():
+        raise ValueError(
+            "UDP measured throughput cannot be negative."
+        )
+
+    if (data["jitter_ms"] < 0).any():
+        raise ValueError(
+            "UDP jitter cannot be negative."
+        )
+
+    if (data["lost_packets"] < 0).any():
+        raise ValueError(
+            "UDP lost packet count cannot be negative."
+        )
+
+    if (data["total_packets"] < 0).any():
+        raise ValueError(
+            "UDP total packet count cannot be negative."
+        )
+
+    if (
+        data["lost_packets"]
+        > data["total_packets"]
+    ).any():
+        raise ValueError(
+            "UDP lost packets cannot exceed total packets."
+        )
+
+    records = []
+
+    grouped = data.groupby(
+        [
+            "target_mbps",
+            "tunnel",
+        ],
+        sort=True,
+    )
+
+    for (
+        target_mbps,
+        tunnel,
+    ), group in grouped:
+
+        throughput = group[
+            "measured_mbps"
+        ]
+
+        jitter = group[
+            "jitter_ms"
+        ]
+
+        lost_packets = (
+            group["lost_packets"]
+            .sum()
+        )
+
+        total_packets = (
+            group["total_packets"]
+            .sum()
+        )
+
+        aggregate_packet_loss = safe_percentage(
+            lost_packets,
+            total_packets,
+        )
+
+        mean_throughput = (
+            throughput.mean()
+        )
+
+        throughput_attainment = safe_percentage(
+            mean_throughput,
+            float(target_mbps),
+        )
+
+        records.append(
+            {
+                "tunnel":
+                    tunnel,
+
+                "target_mbps":
+                    int(target_mbps),
+
+                "n_runs":
+                    len(group),
+
+                "mean_measured_mbps":
+                    mean_throughput,
+
+                "median_measured_mbps":
+                    throughput.median(),
+
+                "std_dev_measured_mbps":
+                    throughput.std(
+                        ddof=1
+                    ),
+
+                "min_measured_mbps":
+                    throughput.min(),
+
+                "max_measured_mbps":
+                    throughput.max(),
+
+                "throughput_range_mbps":
+                    (
+                        throughput.max()
+                        - throughput.min()
+                    ),
+
+                "throughput_cv_pct":
+                    coefficient_of_variation(
+                        throughput
+                    ),
+
+                "mean_target_attainment_pct":
+                    throughput_attainment,
+
+                "mean_jitter_ms":
+                    jitter.mean(),
+
+                "median_jitter_ms":
+                    jitter.median(),
+
+                "std_dev_jitter_ms":
+                    jitter.std(
+                        ddof=1
+                    ),
+
+                "min_jitter_ms":
+                    jitter.min(),
+
+                "max_jitter_ms":
+                    jitter.max(),
+
+                "jitter_range_ms":
+                    (
+                        jitter.max()
+                        - jitter.min()
+                    ),
+
+                "jitter_cv_pct":
+                    coefficient_of_variation(
+                        jitter
+                    ),
+
+                "total_packets":
+                    int(
+                        total_packets
+                    ),
+
+                "lost_packets":
+                    int(
+                        lost_packets
+                    ),
+
+                "aggregate_packet_loss_pct":
+                    aggregate_packet_loss,
+
+                "max_run_packet_loss_pct":
+                    group[
+                        "packet_loss_percent"
+                    ].max(),
+            }
+        )
+
+    summary = pd.DataFrame(
+        records
+    )
+
+    numeric_summary_columns = (
+        summary
+        .select_dtypes(
+            include="number"
+        )
+        .columns
+    )
+
+    summary[
+        numeric_summary_columns
+    ] = (
+        summary[
+            numeric_summary_columns
+        ]
+        .round(4)
+    )
+
+    return summary
+
+
+def analyse_udp_jitter() -> tuple[
+    pd.DataFrame,
+    pd.DataFrame,
+]:
+    """
+    Load the processed UDP dataset and write its statistical summary.
+    """
+
+    df = load_processed_csv(
+        "jitter.csv",
+        [
+            "tunnel",
+            "target_mbps",
+            "run",
+            "measured_mbps",
+            "jitter_ms",
+            "lost_packets",
+            "total_packets",
+            "packet_loss_percent",
+        ],
+    )
+
+    summary = summarise_udp_jitter(
+        df
+    )
+
+    summary.to_csv(
+        TABLES_DIR
+        / "udp-jitter-statistical-summary.csv",
+        index=False,
+    )
+
+    return (
+        df,
+        summary,
+    )
+
+
+def udp_jitter_mean_chart(
+    summary: pd.DataFrame,
+) -> None:
+    """
+    Plot mean receiver-side jitter with sample standard deviation.
+    """
+
+    fig, ax = plt.subplots(
+        figsize=(9, 5.5)
+    )
+
+    for tunnel, group in summary.groupby(
+        "tunnel",
+        sort=True,
+    ):
+
+        group = group.sort_values(
+            "target_mbps"
+        )
+
+        ax.errorbar(
+            group["target_mbps"],
+            group["mean_jitter_ms"],
+            yerr=group["std_dev_jitter_ms"],
+            marker="o",
+            linewidth=2,
+            capsize=5,
+            label=tunnel,
+        )
+
+    ax.set_title(
+        "Mean UDP Jitter by Target Rate and VPN Tunnel"
+    )
+
+    ax.set_xlabel(
+        "Target UDP Rate (Mbps)"
+    )
+
+    ax.set_ylabel(
+        "Mean Receiver-Side Jitter (ms)"
+    )
+
+    ax.set_xticks(
+        list(
+            UDP_EXPECTED_TARGET_RATES
+        )
+    )
+
+    ax.grid(
+        True,
+        alpha=0.3,
+    )
+
+    ax.legend()
+
+    fig.tight_layout()
+
+    fig.savefig(
+        CHARTS_DIR
+        / "udp-jitter-mean-comparison.png",
+        dpi=300,
+        bbox_inches="tight",
+    )
+
+    fig.savefig(
+        CHARTS_DIR
+        / "udp-jitter-mean-comparison.svg",
+        bbox_inches="tight",
+    )
+
+    plt.close(
+        fig
+    )
+
+
+def udp_throughput_mean_chart(
+    summary: pd.DataFrame,
+) -> None:
+    """
+    Compare achieved receiver-side UDP throughput with target rates.
+    """
+
+    fig, ax = plt.subplots(
+        figsize=(9, 5.5)
+    )
+
+    for tunnel, group in summary.groupby(
+        "tunnel",
+        sort=True,
+    ):
+
+        group = group.sort_values(
+            "target_mbps"
+        )
+
+        ax.errorbar(
+            group["target_mbps"],
+            group["mean_measured_mbps"],
+            yerr=group["std_dev_measured_mbps"],
+            marker="o",
+            linewidth=2,
+            capsize=5,
+            label=tunnel,
+        )
+
+    target_rates = list(
+        UDP_EXPECTED_TARGET_RATES
+    )
+
+    ax.plot(
+        target_rates,
+        target_rates,
+        linestyle="--",
+        linewidth=1.5,
+        label="Target rate",
+    )
+
+    ax.set_title(
+        "Achieved UDP Throughput by Target Rate and VPN Tunnel"
+    )
+
+    ax.set_xlabel(
+        "Target UDP Rate (Mbps)"
+    )
+
+    ax.set_ylabel(
+        "Mean Receiver-Side Throughput (Mbps)"
+    )
+
+    ax.set_xticks(
+        target_rates
+    )
+
+    ax.grid(
+        True,
+        alpha=0.3,
+    )
+
+    ax.legend()
+
+    fig.tight_layout()
+
+    fig.savefig(
+        CHARTS_DIR
+        / "udp-throughput-mean-comparison.png",
+        dpi=300,
+        bbox_inches="tight",
+    )
+
+    fig.savefig(
+        CHARTS_DIR
+        / "udp-throughput-mean-comparison.svg",
+        bbox_inches="tight",
+    )
+
+    plt.close(
+        fig
+    )
+
+
+def udp_packet_loss_chart(
+    summary: pd.DataFrame,
+) -> None:
+    """
+    Plot aggregate receiver-side packet loss for each experiment group.
+    """
+
+    target_rates = sorted(
+        summary[
+            "target_mbps"
+        ].unique()
+    )
+
+    tunnels = sorted(
+        summary[
+            "tunnel"
+        ].unique()
+    )
+
+    x_positions = list(
+        range(
+            len(
+                target_rates
+            )
+        )
+    )
+
+    width = 0.35
+
+    fig, ax = plt.subplots(
+        figsize=(9, 5.5)
+    )
+
+    tunnel_count = len(
+        tunnels
+    )
+
+    for index, tunnel in enumerate(
+        tunnels
+    ):
+
+        subset = (
+            summary[
+                summary["tunnel"]
+                == tunnel
+            ]
+            .set_index(
+                "target_mbps"
+            )
+            .reindex(
+                target_rates
+            )
+        )
+
+        offset = (
+            index
+            - (
+                tunnel_count
+                - 1
+            ) / 2
+        ) * width
+
+        positions = [
+            x + offset
+            for x in x_positions
+        ]
+
+        ax.bar(
+            positions,
+            subset[
+                "aggregate_packet_loss_pct"
+            ],
+            width=width,
+            label=tunnel,
+        )
+
+    ax.set_title(
+        "Aggregate UDP Packet Loss by Target Rate and VPN Tunnel"
+    )
+
+    ax.set_xlabel(
+        "Target UDP Rate (Mbps)"
+    )
+
+    ax.set_ylabel(
+        "Aggregate Packet Loss (%)"
+    )
+
+    ax.set_xticks(
+        x_positions
+    )
+
+    ax.set_xticklabels(
+        [
+            str(rate)
+            for rate
+            in target_rates
+        ]
+    )
+
+    ax.grid(
+        True,
+        axis="y",
+        alpha=0.3,
+    )
+
+    ax.legend()
+
+    fig.tight_layout()
+
+    fig.savefig(
+        CHARTS_DIR
+        / "udp-packet-loss-comparison.png",
+        dpi=300,
+        bbox_inches="tight",
+    )
+
+    fig.savefig(
+        CHARTS_DIR
+        / "udp-packet-loss-comparison.svg",
+        bbox_inches="tight",
+    )
+
+    plt.close(
+        fig
+    )
+
+
+# ---------------------------------------------------------------------
 # Recovery analysis
 # ---------------------------------------------------------------------
 
@@ -1266,7 +1912,7 @@ def analyse_cost(
     )
 
     print(
-        f"VPN hourly cost:          "
+        f"VPN usage-hours cost:     "
         f"${vpn_cost:.2f}"
     )
 
@@ -1344,6 +1990,31 @@ def main() -> None:
 
     throughput_mean_chart(
         throughput
+    )
+
+    # -----------------------------------------------------------------
+    # UDP jitter and packet-loss analysis
+    # -----------------------------------------------------------------
+
+    print(
+        "Analysing UDP jitter and packet loss..."
+    )
+
+    (
+        udp_jitter,
+        udp_summary,
+    ) = analyse_udp_jitter()
+
+    udp_jitter_mean_chart(
+        udp_summary
+    )
+
+    udp_throughput_mean_chart(
+        udp_summary
+    )
+
+    udp_packet_loss_chart(
+        udp_summary
     )
 
     # -----------------------------------------------------------------

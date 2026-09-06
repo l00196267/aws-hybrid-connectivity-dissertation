@@ -1,0 +1,51 @@
+﻿Sprint 17 - Persistent Route Source Validation
+
+Objective
+---------
+Validate that the corrected Linux source-address selection is recreated
+automatically by the strongSwan up/down lifecycle rather than existing only
+as a temporary runtime route modification.
+
+Implementation
+--------------
+The strongSwan up/down script used by both AWS VPN tunnels was updated so
+that the AWS static route is installed with an explicit source address
+derived from the local tunnel endpoint.
+
+The original script was backed up before modification.
+
+Validation of the modified script confirmed:
+
+- Bash syntax validation: PASSED
+- Persistent route source directive: PRESENT
+- Patch exit code: 0
+- File SHA256 changed after the controlled modification
+
+Controlled Persistence Test
+---------------------------
+Tunnel1 was deliberately cycled while Tunnel2 remained available as the
+redundant tunnel.
+
+Observed results:
+
+- Tunnel2 redundancy available: YES
+- Tunnel1 down validation: YES
+- Tunnel2 remained established: YES
+- Tunnel1 re-established: YES
+- Route source persisted after tunnel recreation: YES
+- Tunnel1 persistent source route: PRESENT
+- End-to-end ICMP after tunnel recreation: PASSED
+- Persistence validation exit code: 0
+
+Interpretation
+--------------
+The validation demonstrates that the route-source correction is integrated
+with the VPN tunnel lifecycle and is automatically restored when Tunnel1 is
+re-established.
+
+This strengthens the reproducibility of the simulated on-premises Customer
+Gateway configuration and demonstrates the distinction between control-plane
+VPN availability and correctly functioning end-to-end data-plane routing.
+
+The test was a configuration-persistence validation and was not used as a
+timed recovery measurement for the resilience dataset.

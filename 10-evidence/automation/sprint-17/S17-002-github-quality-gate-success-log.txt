@@ -1,0 +1,826 @@
+﻿Repository Security Validation	Set up job	´╗┐2026-09-05T18:15:13.9262954Z Current runner version: '2.337.0'
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9341532Z ##[group]Runner Image Provisioner
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9342989Z Hosted Compute Agent
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9343855Z Version: 20260828.587
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9345370Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9346513Z Build Date: 2026-08-28T16:44:25Z
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9347623Z Worker ID: {e8fd2021-5a0d-4d51-98d3-235fe92cd965}
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9348746Z Azure Region: eastus
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9349615Z ##[endgroup]
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9351918Z ##[group]Operating System
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9352934Z Ubuntu
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9353829Z 24.04.4
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9354824Z LTS
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9355581Z ##[endgroup]
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9356570Z ##[group]Runner Image
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9357464Z Image: ubuntu-24.04
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9374627Z Version: 20260831.293.1
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9376480Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260831.293/images/ubuntu/Ubuntu2404-Readme.md
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9379586Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260831.293
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9381219Z ##[endgroup]
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9382953Z ##[group]GITHUB_TOKEN Permissions
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9387096Z Contents: read
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9388062Z Metadata: read
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9388964Z ##[endgroup]
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9393064Z Secret source: Actions
+Repository Security Validation	Set up job	2026-09-05T18:15:13.9395400Z Prepare workflow directory
+Repository Security Validation	Set up job	2026-09-05T18:15:14.1286411Z Prepare all required actions
+Repository Security Validation	Set up job	2026-09-05T18:15:14.1358836Z Getting action download info
+Repository Security Validation	Set up job	2026-09-05T18:15:14.2913715Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Repository Security Validation	Set up job	2026-09-05T18:15:14.5459749Z Complete job name: Repository Security Validation
+Repository Security Validation	Checkout repository	´╗┐2026-09-05T18:15:14.7473265Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7482881Z ##[group]Run actions/checkout@v4
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7483620Z with:
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7484377Z   repository: l00196267/aws-hybrid-connectivity-dissertation
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7488429Z   token: ***
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7488884Z   ssh-strict: true
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7489341Z   ssh-user: git
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7489792Z   persist-credentials: true
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7490290Z   clean: true
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7490768Z   sparse-checkout-cone-mode: true
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7491298Z   fetch-depth: 1
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7491730Z   fetch-tags: false
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7492188Z   show-progress: true
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7492639Z   lfs: false
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7493058Z   submodules: false
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7493576Z   set-safe-directory: true
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7494412Z   allow-unsafe-pr-checkout: false
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.7495250Z ##[endgroup]
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.8800013Z Syncing repository: l00196267/aws-hybrid-connectivity-dissertation
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.8803195Z ##[group]Getting Git version info
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.8812584Z Working directory is '/home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation'
+Repository Security Validation	Checkout repository	2026-09-05T18:15:14.8858239Z [command]/usr/bin/git version
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0092688Z git version 2.55.0
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0097485Z ##[endgroup]
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0111994Z Temporarily overriding HOME='/home/runner/work/_temp/d1e176d6-e35e-486f-88b6-cd915d340dd8' before making global git config changes
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0114782Z Adding repository directory to the temporary git global config as a safe directory
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0117448Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0121471Z Deleting the contents of '/home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation'
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0126483Z ##[group]Initializing the repository
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0146037Z [command]/usr/bin/git init /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0148107Z hint: Using 'master' as the name for the initial branch. This default branch name
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0159948Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0161716Z hint: to use in all of your new repositories, which will suppress this warning,
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0162913Z hint: call:
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0163546Z hint:
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0164617Z hint: 	git config --global init.defaultBranch <name>
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0168864Z hint:
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0169883Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0171417Z hint: 'development'. The just-created branch can be renamed via this command:
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0172584Z hint:
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0173230Z hint: 	git branch -m <name>
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0174688Z hint:
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0175641Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0177630Z Initialized empty Git repository in /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation/.git/
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0181174Z [command]/usr/bin/git remote add origin https://github.com/l00196267/aws-hybrid-connectivity-dissertation
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0183844Z ##[endgroup]
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0185401Z ##[group]Disabling automatic garbage collection
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0186434Z [command]/usr/bin/git config --local gc.auto 0
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0188540Z ##[endgroup]
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0189593Z ##[group]Setting up auth
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0190665Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0194779Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0585793Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0589962Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.0969953Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.1017053Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.1307185Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.1347719Z ##[endgroup]
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.1349569Z ##[group]Fetching the repository
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.1360650Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f04f779571b4aa832525d2e0c58d73e91c63523c:refs/remotes/origin/main
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.5847750Z From https://github.com/l00196267/aws-hybrid-connectivity-dissertation
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.5850349Z  * [new ref]         f04f779571b4aa832525d2e0c58d73e91c63523c -> origin/main
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.5856595Z ##[endgroup]
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.5858771Z ##[group]Determining the checkout info
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.5860881Z ##[endgroup]
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.5862190Z [command]/usr/bin/git sparse-checkout disable
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.5909871Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.5953248Z ##[group]Checking out the ref
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.5959276Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.6483324Z Switched to a new branch 'main'
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.6491580Z branch 'main' set up to track 'origin/main'.
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.6501925Z ##[endgroup]
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.6552739Z [command]/usr/bin/git log -1 --format=%H
+Repository Security Validation	Checkout repository	2026-09-05T18:15:15.6596536Z f04f779571b4aa832525d2e0c58d73e91c63523c
+Repository Security Validation	Check forbidden tracked files	´╗┐2026-09-05T18:15:15.7243446Z ##[group]Run forbidden="$(git ls-files | grep -E \
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7245461Z ^[[36;1mforbidden="$(git ls-files | grep -E \^[[0m
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7248278Z ^[[36;1m'(^|/)\.local-secrets/|(^|/)\.terraform/|\.tfstate($|\.)|\.tfplan($|\.)|\.tfvars$|\.tfvars\.json$|__pycache__/|\.pytest_cache/|\.pem$|\.key$' \^[[0m
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7251000Z ^[[36;1m|| true)"^[[0m
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7252030Z ^[[36;1m^[[0m
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7252998Z ^[[36;1mif [ -n "$forbidden" ]; then^[[0m
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7254604Z ^[[36;1m  echo "Forbidden or sensitive files are tracked:"^[[0m
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7256166Z ^[[36;1m  echo "$forbidden"^[[0m
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7257313Z ^[[36;1m  exit 1^[[0m
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7258307Z ^[[36;1mfi^[[0m
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7259252Z ^[[36;1m^[[0m
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7260408Z ^[[36;1mecho "Repository security validation passed."^[[0m
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7309514Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7311252Z ##[endgroup]
+Repository Security Validation	Check forbidden tracked files	2026-09-05T18:15:15.7454322Z Repository security validation passed.
+Repository Security Validation	Post Checkout repository	´╗┐2026-09-05T18:15:15.9194619Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:15.9198084Z Post job cleanup.
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.0211458Z [command]/usr/bin/git version
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.0292741Z git version 2.55.0
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.0344481Z Temporarily overriding HOME='/home/runner/work/_temp/fcf92cca-bd20-429a-b125-5746f89c3cbe' before making global git config changes
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.0348412Z Adding repository directory to the temporary git global config as a safe directory
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.0357814Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.0485172Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.0546455Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.0932248Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.0995676Z http.https://github.com/.extraheader
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.1047946Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.1129955Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.1697932Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Repository Security Validation	Post Checkout repository	2026-09-05T18:15:16.1785805Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Repository Security Validation	Complete job	´╗┐2026-09-05T18:15:16.2288756Z Cleaning up orphan processes
+Repository Security Validation	Complete job	2026-09-05T18:15:16.2582649Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Terraform Validation	Set up job	´╗┐2026-09-05T18:15:14.0509123Z Current runner version: '2.337.0'
+Terraform Validation	Set up job	2026-09-05T18:15:14.0534646Z ##[group]Runner Image Provisioner
+Terraform Validation	Set up job	2026-09-05T18:15:14.0535440Z Hosted Compute Agent
+Terraform Validation	Set up job	2026-09-05T18:15:14.0535964Z Version: 20260828.587
+Terraform Validation	Set up job	2026-09-05T18:15:14.0536592Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+Terraform Validation	Set up job	2026-09-05T18:15:14.0537225Z Build Date: 2026-08-28T16:44:25Z
+Terraform Validation	Set up job	2026-09-05T18:15:14.0537874Z Worker ID: {46d4b7c3-a195-42bb-acd3-88ef10e962bc}
+Terraform Validation	Set up job	2026-09-05T18:15:14.0538504Z Azure Region: westus3
+Terraform Validation	Set up job	2026-09-05T18:15:14.0539038Z ##[endgroup]
+Terraform Validation	Set up job	2026-09-05T18:15:14.0540502Z ##[group]Operating System
+Terraform Validation	Set up job	2026-09-05T18:15:14.0541078Z Ubuntu
+Terraform Validation	Set up job	2026-09-05T18:15:14.0541588Z 24.04.4
+Terraform Validation	Set up job	2026-09-05T18:15:14.0542047Z LTS
+Terraform Validation	Set up job	2026-09-05T18:15:14.0542529Z ##[endgroup]
+Terraform Validation	Set up job	2026-09-05T18:15:14.0543280Z ##[group]Runner Image
+Terraform Validation	Set up job	2026-09-05T18:15:14.0543818Z Image: ubuntu-24.04
+Terraform Validation	Set up job	2026-09-05T18:15:14.0544295Z Version: 20260831.293.1
+Terraform Validation	Set up job	2026-09-05T18:15:14.0545300Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260831.293/images/ubuntu/Ubuntu2404-Readme.md
+Terraform Validation	Set up job	2026-09-05T18:15:14.0546992Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260831.293
+Terraform Validation	Set up job	2026-09-05T18:15:14.0547863Z ##[endgroup]
+Terraform Validation	Set up job	2026-09-05T18:15:14.0548920Z ##[group]GITHUB_TOKEN Permissions
+Terraform Validation	Set up job	2026-09-05T18:15:14.0550979Z Contents: read
+Terraform Validation	Set up job	2026-09-05T18:15:14.0551492Z Metadata: read
+Terraform Validation	Set up job	2026-09-05T18:15:14.0552070Z ##[endgroup]
+Terraform Validation	Set up job	2026-09-05T18:15:14.0554289Z Secret source: Actions
+Terraform Validation	Set up job	2026-09-05T18:15:14.0555817Z Prepare workflow directory
+Terraform Validation	Set up job	2026-09-05T18:15:14.1544539Z Prepare all required actions
+Terraform Validation	Set up job	2026-09-05T18:15:14.1609795Z Getting action download info
+Terraform Validation	Set up job	2026-09-05T18:15:14.4841137Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Terraform Validation	Set up job	2026-09-05T18:15:15.0855335Z Download action repository 'hashicorp/setup-terraform@v3' (SHA:b9cd54a3c349d3f38e8881555d616ced269862dd)
+Terraform Validation	Set up job	2026-09-05T18:15:15.8453699Z Complete job name: Terraform Validation
+Terraform Validation	Checkout repository	´╗┐2026-09-05T18:15:15.9817386Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9824248Z ##[group]Run actions/checkout@v4
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9824946Z with:
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9825580Z   repository: l00196267/aws-hybrid-connectivity-dissertation
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9830845Z   token: ***
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9831345Z   ssh-strict: true
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9831855Z   ssh-user: git
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9832381Z   persist-credentials: true
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9833035Z   clean: true
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9833556Z   sparse-checkout-cone-mode: true
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9834154Z   fetch-depth: 1
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9834659Z   fetch-tags: false
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9835176Z   show-progress: true
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9835707Z   lfs: false
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9836182Z   submodules: false
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9836752Z   set-safe-directory: true
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9837347Z   allow-unsafe-pr-checkout: false
+Terraform Validation	Checkout repository	2026-09-05T18:15:15.9838023Z ##[endgroup]
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.0823655Z Syncing repository: l00196267/aws-hybrid-connectivity-dissertation
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.0825903Z ##[group]Getting Git version info
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.0827127Z Working directory is '/home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation'
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.0828689Z [command]/usr/bin/git version
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.0932384Z git version 2.55.0
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1014466Z ##[endgroup]
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1038769Z Temporarily overriding HOME='/home/runner/work/_temp/1e763f2e-f463-428a-951d-49eefc878635' before making global git config changes
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1064428Z Adding repository directory to the temporary git global config as a safe directory
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1088859Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1407109Z Deleting the contents of '/home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation'
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1429009Z ##[group]Initializing the repository
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1430729Z [command]/usr/bin/git init /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1550907Z hint: Using 'master' as the name for the initial branch. This default branch name
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1553188Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1555156Z hint: to use in all of your new repositories, which will suppress this warning,
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1556641Z hint: call:
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1557494Z hint:
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1558547Z hint: 	git config --global init.defaultBranch <name>
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1559760Z hint:
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1560926Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1562806Z hint: 'development'. The just-created branch can be renamed via this command:
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1564809Z hint:
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1565689Z hint: 	git branch -m <name>
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1566672Z hint:
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1567920Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1570546Z Initialized empty Git repository in /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation/.git/
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1577827Z [command]/usr/bin/git remote add origin https://github.com/l00196267/aws-hybrid-connectivity-dissertation
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1637530Z ##[endgroup]
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1639066Z ##[group]Disabling automatic garbage collection
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1640355Z [command]/usr/bin/git config --local gc.auto 0
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1665989Z ##[endgroup]
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1667438Z ##[group]Setting up auth
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1668842Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.1704508Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.5441497Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.5473382Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.5657699Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.5679391Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.5856714Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.5888068Z ##[endgroup]
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.5889591Z ##[group]Fetching the repository
+Terraform Validation	Checkout repository	2026-09-05T18:15:16.5896831Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f04f779571b4aa832525d2e0c58d73e91c63523c:refs/remotes/origin/main
+Terraform Validation	Checkout repository	2026-09-05T18:15:19.5702342Z From https://github.com/l00196267/aws-hybrid-connectivity-dissertation
+Terraform Validation	Checkout repository	2026-09-05T18:15:19.5703662Z  * [new ref]         f04f779571b4aa832525d2e0c58d73e91c63523c -> origin/main
+Terraform Validation	Checkout repository	2026-09-05T18:15:19.5705169Z ##[endgroup]
+Terraform Validation	Checkout repository	2026-09-05T18:15:19.5705545Z ##[group]Determining the checkout info
+Terraform Validation	Checkout repository	2026-09-05T18:15:19.5705936Z ##[endgroup]
+Terraform Validation	Checkout repository	2026-09-05T18:15:19.5711536Z [command]/usr/bin/git sparse-checkout disable
+Terraform Validation	Checkout repository	2026-09-05T18:15:19.7590275Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Terraform Validation	Checkout repository	2026-09-05T18:15:19.7715768Z ##[group]Checking out the ref
+Terraform Validation	Checkout repository	2026-09-05T18:15:19.7729915Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Terraform Validation	Checkout repository	2026-09-05T18:15:20.0285292Z Switched to a new branch 'main'
+Terraform Validation	Checkout repository	2026-09-05T18:15:20.0294013Z branch 'main' set up to track 'origin/main'.
+Terraform Validation	Checkout repository	2026-09-05T18:15:20.0296773Z ##[endgroup]
+Terraform Validation	Checkout repository	2026-09-05T18:15:20.0350733Z [command]/usr/bin/git log -1 --format=%H
+Terraform Validation	Checkout repository	2026-09-05T18:15:20.0374136Z f04f779571b4aa832525d2e0c58d73e91c63523c
+Terraform Validation	Configure Terraform	´╗┐2026-09-05T18:15:20.0982503Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Terraform Validation	Configure Terraform	2026-09-05T18:15:20.0983718Z ##[group]Run hashicorp/setup-terraform@v3
+Terraform Validation	Configure Terraform	2026-09-05T18:15:20.0983874Z with:
+Terraform Validation	Configure Terraform	2026-09-05T18:15:20.0984016Z   cli_config_credentials_hostname: app.terraform.io
+Terraform Validation	Configure Terraform	2026-09-05T18:15:20.0984196Z   terraform_version: latest
+Terraform Validation	Configure Terraform	2026-09-05T18:15:20.0984334Z   terraform_wrapper: true
+Terraform Validation	Configure Terraform	2026-09-05T18:15:20.0984465Z ##[endgroup]
+Terraform Validation	Configure Terraform	2026-09-05T18:15:20.1903549Z (node:1923) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Terraform Validation	Configure Terraform	2026-09-05T18:15:20.1904831Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Terraform Validation	Configure Terraform	2026-09-05T18:15:20.4902152Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/6330bd10-be45-4e19-8b73-e88788557148
+Terraform Validation	Terraform formatting check	´╗┐2026-09-05T18:15:21.1816889Z ##[group]Run terraform fmt -check -recursive 05-terraform
+Terraform Validation	Terraform formatting check	2026-09-05T18:15:21.1817225Z ^[[36;1mterraform fmt -check -recursive 05-terraform^[[0m
+Terraform Validation	Terraform formatting check	2026-09-05T18:15:21.1849487Z shell: /usr/bin/bash -e {0}
+Terraform Validation	Terraform formatting check	2026-09-05T18:15:21.1849660Z env:
+Terraform Validation	Terraform formatting check	2026-09-05T18:15:21.1849850Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/07852f08-9fcc-4da9-b9f3-afd850a40c70
+Terraform Validation	Terraform formatting check	2026-09-05T18:15:21.1850090Z ##[endgroup]
+Terraform Validation	Terraform initialise without backend	´╗┐2026-09-05T18:15:22.1986787Z ##[group]Run terraform init -backend=false
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.1987021Z ^[[36;1mterraform init -backend=false^[[0m
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.2016520Z shell: /usr/bin/bash -e {0}
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.2016657Z env:
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.2016856Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/07852f08-9fcc-4da9-b9f3-afd850a40c70
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.2017119Z ##[endgroup]
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.2905410Z ^[[0m^[[1mInitializing modules...^[[0m
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.2913813Z - vpn in ../../modules/vpn
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.2922123Z - ec2 in ../../modules/ec2
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.2939023Z - vpc in ../../modules/vpc
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.2967264Z
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.2970363Z ^[[0m^[[1mInitializing provider plugins...^[[0m
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.2993327Z - Reusing previous version of hashicorp/aws from the dependency lock file
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:22.7299928Z - Installing hashicorp/aws v6.59.0...
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.5490445Z - Installed hashicorp/aws v6.59.0 (signed by HashiCorp)
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.5493333Z
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.5493925Z Terraform has made some changes to the provider dependency selections recorded
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.5494417Z in the .terraform.lock.hcl file. Review those changes and commit them to your
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.5494891Z version control system if they represent changes you intended to make.
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.7528335Z
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.7529842Z ^[[0m^[[1m^[[32mTerraform has been successfully initialized!^[[0m^[[32m^[[0m
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.7530398Z ^[[0m^[[32m
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.7551664Z You may now begin working with Terraform. Try running "terraform plan" to see
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.7556341Z any changes that are required for your infrastructure. All Terraform commands
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.7558158Z should now work.
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.7558406Z
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.7558978Z If you ever set or change modules or backend configuration for Terraform,
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.7559519Z rerun this command to reinitialize your working directory. If you forget, other
+Terraform Validation	Terraform initialise without backend	2026-09-05T18:15:29.7560123Z commands will detect it and remind you to do so if necessary.^[[0m
+Terraform Validation	Terraform validate	´╗┐2026-09-05T18:15:29.7687034Z ##[group]Run terraform validate
+Terraform Validation	Terraform validate	2026-09-05T18:15:29.7687213Z ^[[36;1mterraform validate^[[0m
+Terraform Validation	Terraform validate	2026-09-05T18:15:29.7716420Z shell: /usr/bin/bash -e {0}
+Terraform Validation	Terraform validate	2026-09-05T18:15:29.7716683Z env:
+Terraform Validation	Terraform validate	2026-09-05T18:15:29.7716862Z   TERRAFORM_CLI_PATH: /home/runner/work/_temp/07852f08-9fcc-4da9-b9f3-afd850a40c70
+Terraform Validation	Terraform validate	2026-09-05T18:15:29.7717071Z ##[endgroup]
+Terraform Validation	Terraform validate	2026-09-05T18:15:32.1694369Z ^[[32m^[[1mSuccess!^[[0m The configuration is valid.
+Terraform Validation	Terraform validate	2026-09-05T18:15:32.1695097Z ^[[0m
+Terraform Validation	Post Checkout repository	´╗┐2026-09-05T18:15:32.2076218Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.2076886Z Post job cleanup.
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.2690731Z [command]/usr/bin/git version
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.2723416Z git version 2.55.0
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.2752640Z Temporarily overriding HOME='/home/runner/work/_temp/1a59273b-ea20-4ffa-ae04-8800e3a809a8' before making global git config changes
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.2753619Z Adding repository directory to the temporary git global config as a safe directory
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.2755967Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.4446516Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.4481376Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.4660629Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.4945553Z http.https://github.com/.extraheader
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.4990057Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.6533314Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.6727605Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Terraform Validation	Post Checkout repository	2026-09-05T18:15:32.6759358Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Terraform Validation	Complete job	´╗┐2026-09-05T18:15:32.7035331Z Cleaning up orphan processes
+Terraform Validation	Complete job	2026-09-05T18:15:32.7203425Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, hashicorp/setup-terraform@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Python Analysis Validation	Set up job	´╗┐2026-09-05T18:15:14.8704886Z Current runner version: '2.337.0'
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8783344Z ##[group]Runner Image Provisioner
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8784743Z Hosted Compute Agent
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8785841Z Version: 20260828.587
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8807519Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8808881Z Build Date: 2026-08-28T16:44:25Z
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8810247Z Worker ID: {3df54280-2f5f-4047-9fc9-74a69977902e}
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8811505Z Azure Region: centralus
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8812643Z ##[endgroup]
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8815425Z ##[group]Operating System
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8826850Z Ubuntu
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8828038Z 24.04.4
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8828929Z LTS
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8829999Z ##[endgroup]
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8831005Z ##[group]Runner Image
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8832058Z Image: ubuntu-24.04
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8833161Z Version: 20260831.293.1
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8835135Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260831.293/images/ubuntu/Ubuntu2404-Readme.md
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8858989Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260831.293
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8860772Z ##[endgroup]
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8862804Z ##[group]GITHUB_TOKEN Permissions
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8865921Z Contents: read
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8867966Z Metadata: read
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8869200Z ##[endgroup]
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8872287Z Secret source: Actions
+Python Analysis Validation	Set up job	2026-09-05T18:15:14.8874471Z Prepare workflow directory
+Python Analysis Validation	Set up job	2026-09-05T18:15:15.2655782Z Prepare all required actions
+Python Analysis Validation	Set up job	2026-09-05T18:15:15.2725287Z Getting action download info
+Python Analysis Validation	Set up job	2026-09-05T18:15:15.4744330Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Python Analysis Validation	Set up job	2026-09-05T18:15:16.4546685Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Python Analysis Validation	Set up job	2026-09-05T18:15:16.7135467Z Complete job name: Python Analysis Validation
+Python Analysis Validation	Checkout repository	´╗┐2026-09-05T18:15:17.0022203Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0035937Z ##[group]Run actions/checkout@v4
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0037425Z with:
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0038103Z   repository: l00196267/aws-hybrid-connectivity-dissertation
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0042220Z   token: ***
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0042695Z   ssh-strict: true
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0043177Z   ssh-user: git
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0043658Z   persist-credentials: true
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0044180Z   clean: true
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0044664Z   sparse-checkout-cone-mode: true
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0045236Z   fetch-depth: 1
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0045694Z   fetch-tags: false
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0046174Z   show-progress: true
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0046854Z   lfs: false
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0047308Z   submodules: false
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0047855Z   set-safe-directory: true
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0048422Z   allow-unsafe-pr-checkout: false
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.0049282Z ##[endgroup]
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1444543Z Syncing repository: l00196267/aws-hybrid-connectivity-dissertation
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1449385Z ##[group]Getting Git version info
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1452496Z Working directory is '/home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation'
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1456917Z [command]/usr/bin/git version
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1534448Z git version 2.55.0
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1542478Z ##[endgroup]
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1549736Z Temporarily overriding HOME='/home/runner/work/_temp/6a93526e-8164-4e0a-920e-e55aee0ac29e' before making global git config changes
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1552283Z Adding repository directory to the temporary git global config as a safe directory
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1555145Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1657593Z Deleting the contents of '/home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation'
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1660987Z ##[group]Initializing the repository
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1664266Z [command]/usr/bin/git init /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1816176Z hint: Using 'master' as the name for the initial branch. This default branch name
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1860446Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1862796Z hint: to use in all of your new repositories, which will suppress this warning,
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1864469Z hint: call:
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1865414Z hint:
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1866881Z hint: 	git config --global init.defaultBranch <name>
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1868543Z hint:
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1870010Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1872152Z hint: 'development'. The just-created branch can be renamed via this command:
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1873800Z hint:
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1874995Z hint: 	git branch -m <name>
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1876258Z hint:
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1878082Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1881470Z Initialized empty Git repository in /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation/.git/
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1887503Z [command]/usr/bin/git remote add origin https://github.com/l00196267/aws-hybrid-connectivity-dissertation
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1932294Z ##[endgroup]
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1951033Z ##[group]Disabling automatic garbage collection
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.1976919Z [command]/usr/bin/git config --local gc.auto 0
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.2041537Z ##[endgroup]
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.2049106Z ##[group]Setting up auth
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.2051023Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.2068886Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.2567354Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.2638727Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.2960456Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.3002323Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.3250710Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.3295870Z ##[endgroup]
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.3298384Z ##[group]Fetching the repository
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:17.3309916Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f04f779571b4aa832525d2e0c58d73e91c63523c:refs/remotes/origin/main
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2109885Z From https://github.com/l00196267/aws-hybrid-connectivity-dissertation
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2126796Z  * [new ref]         f04f779571b4aa832525d2e0c58d73e91c63523c -> origin/main
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2131138Z ##[endgroup]
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2132336Z ##[group]Determining the checkout info
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2133654Z ##[endgroup]
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2136928Z [command]/usr/bin/git sparse-checkout disable
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2196828Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2236000Z ##[group]Checking out the ref
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2241375Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2740142Z Switched to a new branch 'main'
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2747151Z branch 'main' set up to track 'origin/main'.
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2765043Z ##[endgroup]
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2809952Z [command]/usr/bin/git log -1 --format=%H
+Python Analysis Validation	Checkout repository	2026-09-05T18:15:18.2842634Z f04f779571b4aa832525d2e0c58d73e91c63523c
+Python Analysis Validation	Configure Python	´╗┐2026-09-05T18:15:18.4597466Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.4603267Z ##[group]Run actions/setup-python@v5
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.4604454Z with:
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.4605323Z   python-version: 3.10
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.4606308Z   cache: pip
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.4607741Z   cache-dependency-path: 06-automation/python/requirements.txt
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.4609308Z   check-latest: false
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.4618879Z   token: ***
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.4619841Z   update-environment: true
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.4620969Z   allow-prereleases: false
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.4622032Z   freethreaded: false
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.4622998Z ##[endgroup]
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.6125344Z ##[group]Installed versions
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.6237651Z (node:2002) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.6242763Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.6245760Z Successfully set up CPython (3.10.21)
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.6249984Z ##[endgroup]
+Python Analysis Validation	Configure Python	2026-09-05T18:15:18.6738837Z [command]/opt/hostedtoolcache/Python/3.10.21/x64/bin/pip cache dir
+Python Analysis Validation	Configure Python	2026-09-05T18:15:19.7337815Z /home/runner/.cache/pip
+Python Analysis Validation	Configure Python	2026-09-05T18:15:19.8937925Z Cache hit for: setup-python-Linux-x64-24.04-Ubuntu-python-3.10.21-pip-d0e1a1971afef110cc5ba0780c10ed3b7e293f440a63af12b7eaa2144cd7aa40
+Python Analysis Validation	Configure Python	2026-09-05T18:15:19.9089326Z (node:2002) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Python Analysis Validation	Configure Python	2026-09-05T18:15:20.8848120Z Received 61752748 of 61752748 (100.0%), 70.7 MBs/sec
+Python Analysis Validation	Configure Python	2026-09-05T18:15:20.8849329Z Cache Size: ~59 MB (61752748 B)
+Python Analysis Validation	Configure Python	2026-09-05T18:15:20.9067241Z [command]/usr/bin/tar -xf /home/runner/work/_temp/591fb690-038b-4eb0-9da4-ff4c0d1609c2/cache.tzst -P -C /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation --use-compress-program unzstd
+Python Analysis Validation	Configure Python	2026-09-05T18:15:21.0357748Z Cache restored successfully
+Python Analysis Validation	Configure Python	2026-09-05T18:15:21.0408955Z Cache restored from key: setup-python-Linux-x64-24.04-Ubuntu-python-3.10.21-pip-d0e1a1971afef110cc5ba0780c10ed3b7e293f440a63af12b7eaa2144cd7aa40
+Python Analysis Validation	Install Python dependencies	´╗┐2026-09-05T18:15:21.0642472Z ##[group]Run python -m pip install --upgrade pip
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:21.0642960Z ^[[36;1mpython -m pip install --upgrade pip^[[0m
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:21.0643409Z ^[[36;1mpython -m pip install -r 06-automation/python/requirements.txt^[[0m
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:21.0688581Z shell: /usr/bin/bash -e {0}
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:21.0688911Z env:
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:21.0689203Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.21/x64
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:21.0689700Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib/pkgconfig
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:21.0690187Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:21.0690583Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:21.0690987Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:21.0691404Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:21.0691739Z ##[endgroup]
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:22.1926251Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages (26.2.1)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:22.9815306Z Collecting pandas==2.2.1 (from -r 06-automation/python/requirements.txt (line 1))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:22.9835898Z   Using cached pandas-2.2.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (19 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.1756030Z Collecting matplotlib==3.8.4 (from -r 06-automation/python/requirements.txt (line 2))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.1777988Z   Using cached matplotlib-3.8.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.8 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.2143408Z Collecting pytest==9.1.1 (from -r 06-automation/python/requirements.txt (line 3))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.2165601Z   Using cached pytest-9.1.1-py3-none-any.whl.metadata (7.6 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.4838148Z Collecting numpy<2,>=1.22.4 (from pandas==2.2.1->-r 06-automation/python/requirements.txt (line 1))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.4877593Z   Using cached numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.5108292Z Collecting python-dateutil>=2.8.2 (from pandas==2.2.1->-r 06-automation/python/requirements.txt (line 1))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.5138854Z   Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.5622107Z Collecting pytz>=2020.1 (from pandas==2.2.1->-r 06-automation/python/requirements.txt (line 1))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.5641643Z   Using cached pytz-2026.3.post1-py2.py3-none-any.whl.metadata (22 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.5858050Z Collecting tzdata>=2022.7 (from pandas==2.2.1->-r 06-automation/python/requirements.txt (line 1))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.5875953Z   Using cached tzdata-2026.3-py2.py3-none-any.whl.metadata (1.4 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.6657329Z Collecting contourpy>=1.0.1 (from matplotlib==3.8.4->-r 06-automation/python/requirements.txt (line 2))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.6678010Z   Using cached contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.5 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.6874694Z Collecting cycler>=0.10 (from matplotlib==3.8.4->-r 06-automation/python/requirements.txt (line 2))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.6893121Z   Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.8778249Z Collecting fonttools>=4.22.0 (from matplotlib==3.8.4->-r 06-automation/python/requirements.txt (line 2))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.8797228Z   Using cached fonttools-4.64.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (123 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.9792155Z Collecting kiwisolver>=1.3.1 (from matplotlib==3.8.4->-r 06-automation/python/requirements.txt (line 2))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:23.9811886Z   Using cached kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.2 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.0077594Z Collecting packaging>=20.0 (from matplotlib==3.8.4->-r 06-automation/python/requirements.txt (line 2))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.0094687Z   Using cached packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.2373329Z Collecting pillow>=8 (from matplotlib==3.8.4->-r 06-automation/python/requirements.txt (line 2))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.2393552Z   Using cached pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.2769961Z Collecting pyparsing>=2.3.1 (from matplotlib==3.8.4->-r 06-automation/python/requirements.txt (line 2))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.2788560Z   Using cached pyparsing-3.3.2-py3-none-any.whl.metadata (5.8 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.3004913Z Collecting exceptiongroup>=1 (from pytest==9.1.1->-r 06-automation/python/requirements.txt (line 3))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.3027541Z   Using cached exceptiongroup-1.3.1-py3-none-any.whl.metadata (6.7 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.3198652Z Collecting iniconfig>=1.0.1 (from pytest==9.1.1->-r 06-automation/python/requirements.txt (line 3))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.3226085Z   Using cached iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.3425572Z Collecting pluggy<2,>=1.5 (from pytest==9.1.1->-r 06-automation/python/requirements.txt (line 3))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.3442929Z   Using cached pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.3706003Z Collecting pygments>=2.7.2 (from pytest==9.1.1->-r 06-automation/python/requirements.txt (line 3))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.3723923Z   Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4042791Z Collecting tomli>=1 (from pytest==9.1.1->-r 06-automation/python/requirements.txt (line 3))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4061747Z   Using cached tomli-2.4.1-py3-none-any.whl.metadata (10 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4368484Z Collecting typing-extensions>=4.6.0 (from exceptiongroup>=1->pytest==9.1.1->-r 06-automation/python/requirements.txt (line 3))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4378206Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4601218Z Collecting six>=1.5 (from python-dateutil>=2.8.2->pandas==2.2.1->-r 06-automation/python/requirements.txt (line 1))
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4617396Z   Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4660632Z Using cached pandas-2.2.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.0 MB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4727778Z Using cached matplotlib-3.8.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4788294Z Using cached pytest-9.1.1-py3-none-any.whl (386 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4806751Z Using cached numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4889378Z Using cached pluggy-1.6.0-py3-none-any.whl (20 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4905478Z Using cached contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4922287Z Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4938510Z Using cached exceptiongroup-1.3.1-py3-none-any.whl (16 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4954116Z Using cached fonttools-4.64.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.4989696Z Using cached iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.5005141Z Using cached kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.5026222Z Using cached packaging-26.3-py3-none-any.whl (129 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.5042333Z Using cached pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.5083018Z Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.5102430Z Using cached pyparsing-3.3.2-py3-none-any.whl (122 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.5118176Z Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.5133941Z Using cached pytz-2026.3.post1-py2.py3-none-any.whl (508 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.5150953Z Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.5165608Z Using cached tomli-2.4.1-py3-none-any.whl (14 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.5182884Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.5207387Z Using cached tzdata-2026.3-py2.py3-none-any.whl (348 kB)
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:24.7932001Z Installing collected packages: pytz, tzdata, typing-extensions, tomli, six, pyparsing, pygments, pluggy, pillow, packaging, numpy, kiwisolver, iniconfig, fonttools, cycler, python-dateutil, exceptiongroup, contourpy, pytest, pandas, matplotlib
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:35.1282650Z
+Python Analysis Validation	Install Python dependencies	2026-09-05T18:15:35.1321624Z Successfully installed contourpy-1.3.2 cycler-0.12.1 exceptiongroup-1.3.1 fonttools-4.64.0 iniconfig-2.3.0 kiwisolver-1.5.1 matplotlib-3.8.4 numpy-1.26.4 packaging-26.3 pandas-2.2.1 pillow-12.3.0 pluggy-1.6.0 pygments-2.21.0 pyparsing-3.3.2 pytest-9.1.1 python-dateutil-2.9.0.post0 pytz-2026.3.post1 six-1.17.0 tomli-2.4.1 typing-extensions-4.16.0 tzdata-2026.3
+Python Analysis Validation	Run automated dissertation tests	´╗┐2026-09-05T18:15:35.2315243Z ##[group]Run python -m pytest 06-automation/python/tests -v
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.2315737Z ^[[36;1mpython -m pytest 06-automation/python/tests -v^[[0m
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.2352991Z shell: /usr/bin/bash -e {0}
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.2353246Z env:
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.2353516Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.21/x64
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.2353967Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib/pkgconfig
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.2354409Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.2354794Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.2355388Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.2355788Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.2356110Z ##[endgroup]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.5944128Z ============================= test session starts ==============================
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.5945556Z platform linux -- Python 3.10.21, pytest-9.1.1, pluggy-1.6.0 -- /opt/hostedtoolcache/Python/3.10.21/x64/bin/python
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.5947248Z cachedir: .pytest_cache
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:35.5948344Z rootdir: /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0519951Z collecting ... collected 21 items
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0520680Z
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0542159Z 06-automation/python/tests/test_analyse_results.py::test_coefficient_of_variation_basic PASSED [  4%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0554424Z 06-automation/python/tests/test_analyse_results.py::test_coefficient_of_variation_zero_mean PASSED [  9%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0568402Z 06-automation/python/tests/test_analyse_results.py::test_coefficient_of_variation_identical_values PASSED [ 14%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0578992Z 06-automation/python/tests/test_analyse_results.py::test_safe_percentage_basic PASSED [ 19%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0589574Z 06-automation/python/tests/test_analyse_results.py::test_safe_percentage_fraction PASSED [ 23%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0601428Z 06-automation/python/tests/test_analyse_results.py::test_safe_percentage_zero_denominator PASSED [ 28%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0615478Z 06-automation/python/tests/test_analyse_results.py::test_safe_percentage_zero_numerator PASSED [ 33%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0637648Z 06-automation/python/tests/test_analyse_results.py::test_sample_standard_deviation_is_used PASSED [ 38%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0657665Z 06-automation/python/tests/test_analyse_results.py::test_packet_loss_percentage_logic PASSED [ 42%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0659338Z 06-automation/python/tests/test_analyse_results.py::test_vpn_cost_percentage_logic PASSED [ 47%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0677548Z 06-automation/python/tests/test_analyse_results.py::test_latency_mean_calculation PASSED [ 52%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0697404Z 06-automation/python/tests/test_analyse_results.py::test_latency_range_calculation PASSED [ 57%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0704666Z 06-automation/python/tests/test_analyse_results.py::test_throughput_mean_calculation PASSED [ 61%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0746073Z 06-automation/python/tests/test_parse_results.py::test_parse_latency_single_run PASSED [ 66%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0771049Z 06-automation/python/tests/test_parse_results.py::test_parse_latency_multiple_runs PASSED [ 71%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0794876Z 06-automation/python/tests/test_parse_results.py::test_parse_throughput_single_run PASSED [ 76%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0818644Z 06-automation/python/tests/test_parse_results.py::test_parse_throughput_multiple_runs PASSED [ 80%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.0847360Z 06-automation/python/tests/test_parse_results.py::test_parse_recovery PASSED [ 85%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.1666320Z 06-automation/python/tests/test_parse_results.py::test_parse_cost_json PASSED [ 90%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.1689936Z 06-automation/python/tests/test_parse_results.py::test_parse_cost_json_excludes_zero_cost PASSED [ 95%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2218224Z 06-automation/python/tests/test_parse_results.py::test_parse_cost_json_include_zero PASSED [100%]
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2219242Z
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2219891Z =============================== warnings summary ===============================
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2221753Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2223276Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2224798Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2226266Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2228449Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2230030Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2231952Z   /opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:88: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2233527Z     parse = parser.parseString(pattern)
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2234032Z
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2234778Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2236292Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2237988Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2239789Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2241187Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2242586Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2244379Z   /opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_fontconfig_pattern.py:92: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2245778Z     parser.resetCache()
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2246181Z
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2247005Z ../../../../../opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_mathtext.py:45
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2248715Z   /opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2250142Z     ParserElement.enablePackrat()
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2250601Z
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2251092Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+Python Analysis Validation	Run automated dissertation tests	2026-09-05T18:15:37.2252029Z ======================= 21 passed, 13 warnings in 1.58s ========================
+Python Analysis Validation	Post Configure Python	´╗┐2026-09-05T18:15:37.3873054Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Python Analysis Validation	Post Configure Python	2026-09-05T18:15:37.3874328Z Post job cleanup.
+Python Analysis Validation	Post Configure Python	2026-09-05T18:15:37.5198402Z Cache hit occurred on the primary key setup-python-Linux-x64-24.04-Ubuntu-python-3.10.21-pip-d0e1a1971afef110cc5ba0780c10ed3b7e293f440a63af12b7eaa2144cd7aa40, not saving cache.
+Python Analysis Validation	Post Configure Python	2026-09-05T18:15:37.5201007Z (node:2117) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Python Analysis Validation	Post Configure Python	2026-09-05T18:15:37.5207869Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Python Analysis Validation	Post Checkout repository	´╗┐2026-09-05T18:15:37.5783710Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.5784983Z Post job cleanup.
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.7257174Z [command]/usr/bin/git version
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.7277044Z git version 2.55.0
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.7958662Z Temporarily overriding HOME='/home/runner/work/_temp/0bb8d53d-2d7c-4919-9061-9d26a4baf243' before making global git config changes
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.7977465Z Adding repository directory to the temporary git global config as a safe directory
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.8170356Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.8817948Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.8820213Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.8822343Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.8823230Z http.https://github.com/.extraheader
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.8824437Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.9109639Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.9427908Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Python Analysis Validation	Post Checkout repository	2026-09-05T18:15:37.9451488Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Python Analysis Validation	Complete job	´╗┐2026-09-05T18:15:37.9864397Z Cleaning up orphan processes
+Python Analysis Validation	Complete job	2026-09-05T18:15:38.0302226Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Ansible Syntax Validation	Set up job	´╗┐2026-09-05T18:15:14.0742570Z Current runner version: '2.337.0'
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0821001Z ##[group]Runner Image Provisioner
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0822637Z Hosted Compute Agent
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0823540Z Version: 20260828.587
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0824496Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0825828Z Build Date: 2026-08-28T16:44:25Z
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0826887Z Worker ID: {09f14071-41ee-4e0a-bf5a-7f833793082b}
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0828158Z Azure Region: eastus2
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0829055Z ##[endgroup]
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0831349Z ##[group]Operating System
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0852882Z Ubuntu
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0853768Z 24.04.4
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0854741Z LTS
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0855562Z ##[endgroup]
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0856485Z ##[group]Runner Image
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0857505Z Image: ubuntu-24.04
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0858387Z Version: 20260831.293.1
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0860319Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260831.293/images/ubuntu/Ubuntu2404-Readme.md
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0883688Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260831.293
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0885316Z ##[endgroup]
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0887166Z ##[group]GITHUB_TOKEN Permissions
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0890334Z Contents: read
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0892226Z Metadata: read
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0893153Z ##[endgroup]
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0896880Z Secret source: Actions
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.0898908Z Prepare workflow directory
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.2913721Z Prepare all required actions
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.2982915Z Getting action download info
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.4521952Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.5890172Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Ansible Syntax Validation	Set up job	2026-09-05T18:15:14.8280213Z Complete job name: Ansible Syntax Validation
+Ansible Syntax Validation	Checkout repository	´╗┐2026-09-05T18:15:15.0219276Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0232297Z ##[group]Run actions/checkout@v4
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0233508Z with:
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0234382Z   repository: l00196267/aws-hybrid-connectivity-dissertation
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0238888Z   token: ***
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0239346Z   ssh-strict: true
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0239799Z   ssh-user: git
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0240258Z   persist-credentials: true
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0240755Z   clean: true
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0241199Z   sparse-checkout-cone-mode: true
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0241962Z   fetch-depth: 1
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0242398Z   fetch-tags: false
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0242844Z   show-progress: true
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0243287Z   lfs: false
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0243700Z   submodules: false
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0244213Z   set-safe-directory: true
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0244724Z   allow-unsafe-pr-checkout: false
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.0245558Z ##[endgroup]
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.2969554Z Syncing repository: l00196267/aws-hybrid-connectivity-dissertation
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.2972592Z ##[group]Getting Git version info
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.2974346Z Working directory is '/home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation'
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.2976553Z [command]/usr/bin/git version
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.2977321Z git version 2.55.0
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.2979678Z ##[endgroup]
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.2996360Z Temporarily overriding HOME='/home/runner/work/_temp/4d967d50-a133-47da-a846-d875a2d36bc5' before making global git config changes
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.2999960Z Adding repository directory to the temporary git global config as a safe directory
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3002898Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3006609Z Deleting the contents of '/home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation'
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3009479Z ##[group]Initializing the repository
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3011222Z [command]/usr/bin/git init /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3013469Z hint: Using 'master' as the name for the initial branch. This default branch name
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3014939Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3016422Z hint: to use in all of your new repositories, which will suppress this warning,
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3017566Z hint: call:
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3018181Z hint:
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3018938Z hint: 	git config --global init.defaultBranch <name>
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3019899Z hint:
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3020796Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3036389Z hint: 'development'. The just-created branch can be renamed via this command:
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3037633Z hint:
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3038331Z hint: 	git branch -m <name>
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3039066Z hint:
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3040033Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3042628Z Initialized empty Git repository in /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation/.git/
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3046022Z [command]/usr/bin/git remote add origin https://github.com/l00196267/aws-hybrid-connectivity-dissertation
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3048690Z ##[endgroup]
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3049827Z ##[group]Disabling automatic garbage collection
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3050853Z [command]/usr/bin/git config --local gc.auto 0
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3053206Z ##[endgroup]
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3054250Z ##[group]Setting up auth
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3055475Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3059860Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3080163Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3084615Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3421938Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3424995Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3707386Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3738685Z ##[endgroup]
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3740334Z ##[group]Fetching the repository
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.3750100Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f04f779571b4aa832525d2e0c58d73e91c63523c:refs/remotes/origin/main
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.9646732Z From https://github.com/l00196267/aws-hybrid-connectivity-dissertation
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.9649339Z  * [new ref]         f04f779571b4aa832525d2e0c58d73e91c63523c -> origin/main
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.9654149Z ##[endgroup]
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.9655969Z ##[group]Determining the checkout info
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.9658010Z ##[endgroup]
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.9664735Z [command]/usr/bin/git sparse-checkout disable
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.9741039Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.9929773Z ##[group]Checking out the ref
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:15.9932471Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:16.0354701Z Switched to a new branch 'main'
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:16.0364836Z branch 'main' set up to track 'origin/main'.
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:16.0370158Z ##[endgroup]
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:16.0421400Z [command]/usr/bin/git log -1 --format=%H
+Ansible Syntax Validation	Checkout repository	2026-09-05T18:15:16.0453242Z f04f779571b4aa832525d2e0c58d73e91c63523c
+Ansible Syntax Validation	Configure Python	´╗┐2026-09-05T18:15:16.1514631Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.1519668Z ##[group]Run actions/setup-python@v5
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.1520404Z with:
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.1520880Z   python-version: 3.10
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.1521611Z   check-latest: false
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.1530078Z   token: ***
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.1530602Z   update-environment: true
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.1531269Z   allow-prereleases: false
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.1532015Z   freethreaded: false
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.1532578Z ##[endgroup]
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.3022245Z ##[group]Installed versions
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.3192003Z (node:2014) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.3196631Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.3233632Z Successfully set up CPython (3.10.21)
+Ansible Syntax Validation	Configure Python	2026-09-05T18:15:16.3253268Z ##[endgroup]
+Ansible Syntax Validation	Install Ansible	´╗┐2026-09-05T18:15:16.3775363Z ##[group]Run python -m pip install --upgrade pip
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:16.3777397Z ^[[36;1mpython -m pip install --upgrade pip^[[0m
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:16.3779359Z ^[[36;1mpython -m pip install ansible-core^[[0m
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:16.3902658Z shell: /usr/bin/bash -e {0}
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:16.3903723Z env:
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:16.3904776Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.21/x64
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:16.3906555Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib/pkgconfig
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:16.3908334Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:16.3909953Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:16.3911776Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:16.3913418Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:16.3914791Z ##[endgroup]
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:18.3430624Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.10.21/x64/lib/python3.10/site-packages (26.2.1)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.0372050Z Collecting ansible-core
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.1027038Z   Downloading ansible_core-2.17.14-py3-none-any.whl.metadata (7.0 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.1227051Z Collecting jinja2>=3.0.0 (from ansible-core)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.1301168Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.1790129Z Collecting PyYAML>=5.1 (from ansible-core)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.1878610Z   Downloading pyyaml-6.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.4103726Z Collecting cryptography (from ansible-core)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.4184390Z   Downloading cryptography-50.0.1-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (4.3 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.4433137Z Collecting packaging (from ansible-core)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.4498744Z   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.4682746Z Collecting resolvelib<1.1.0,>=0.5.3 (from ansible-core)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.4769227Z   Downloading resolvelib-1.0.1-py2.py3-none-any.whl.metadata (4.0 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.5360274Z Collecting MarkupSafe>=2.0 (from jinja2>=3.0.0->ansible-core)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.5445384Z   Downloading markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.6666886Z Collecting cffi>=2.0.0 (from cryptography->ansible-core)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.6750040Z   Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.6955926Z Collecting typing-extensions>=4.13.2 (from cryptography->ansible-core)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.7033432Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.7183965Z Collecting pycparser (from cffi>=2.0.0->cryptography->ansible-core)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.7257065Z   Downloading pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.7469925Z Downloading ansible_core-2.17.14-py3-none-any.whl (2.2 MB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.7960211Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 2.2/2.2 MB 64.3 MB/s  0:00:00
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.8035531Z Downloading resolvelib-1.0.1-py2.py3-none-any.whl (17 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.8132635Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.8229096Z Downloading markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.8315663Z Downloading pyyaml-6.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (770 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.8382875Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 770.3/770.3 kB 161.4 MB/s  0:00:00
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.8452786Z Downloading cryptography-50.0.1-cp39-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.8671040Z    ÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöüÔöü 4.8/4.8 MB 236.8 MB/s  0:00:00
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.8748100Z Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.8852784Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.8952755Z Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:19.9076838Z Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:20.0119488Z Installing collected packages: resolvelib, typing-extensions, PyYAML, pycparser, packaging, MarkupSafe, jinja2, cffi, cryptography, ansible-core
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:21.5762374Z
+Ansible Syntax Validation	Install Ansible	2026-09-05T18:15:21.5774567Z Successfully installed MarkupSafe-3.0.3 PyYAML-6.0.3 ansible-core-2.17.14 cffi-2.1.1 cryptography-50.0.1 jinja2-3.1.6 packaging-26.3 pycparser-3.0 resolvelib-1.0.1 typing-extensions-4.16.0
+Ansible Syntax Validation	Validate Customer Gateway playbook	´╗┐2026-09-05T18:15:21.6843090Z ##[group]Run ansible-playbook \
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6843585Z ^[[36;1mansible-playbook \^[[0m
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6844005Z ^[[36;1m  --syntax-check \^[[0m
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6844579Z ^[[36;1m  -i 06-automation/ansible/inventory/hosts.yml.example \^[[0m
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6845174Z ^[[36;1m  06-automation/ansible/playbooks/validate-customer-gateway.yml^[[0m
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6888429Z shell: /usr/bin/bash -e {0}
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6888903Z env:
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6889378Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.21/x64
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6889944Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib/pkgconfig
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6890609Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6891120Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6891791Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.21/x64
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6892320Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.21/x64/lib
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:21.6892791Z ##[endgroup]
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.5292328Z [WARNING]:  * Failed to parse /home/runner/work/aws-hybrid-connectivity-
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.5293561Z dissertation/aws-hybrid-connectivity-
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.5294626Z dissertation/06-automation/ansible/inventory/hosts.yml.example with ini plugin:
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.5295801Z Invalid host pattern 'all:' supplied, ending in ':' is not allowed, this
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.5296691Z character is reserved to provide a port.
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.5297572Z [WARNING]: Unable to parse /home/runner/work/aws-hybrid-connectivity-
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.5298435Z dissertation/aws-hybrid-connectivity-
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.5299337Z dissertation/06-automation/ansible/inventory/hosts.yml.example as an inventory
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.5300207Z source
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.5300895Z [WARNING]: No inventory was parsed, only implicit localhost is available
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.5330100Z [WARNING]: provided hosts list is empty, only localhost is available. Note that
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.5335491Z the implicit localhost does not match 'all'
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.6933467Z [WARNING]: Could not match supplied host pattern, ignoring: customer_gateways
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.6936221Z
+Ansible Syntax Validation	Validate Customer Gateway playbook	2026-09-05T18:15:22.6940859Z playbook: 06-automation/ansible/playbooks/validate-customer-gateway.yml
+Ansible Syntax Validation	Post Configure Python	´╗┐2026-09-05T18:15:22.7629822Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Ansible Syntax Validation	Post Configure Python	2026-09-05T18:15:22.7631044Z Post job cleanup.
+Ansible Syntax Validation	Post Configure Python	2026-09-05T18:15:22.8885956Z (node:2076) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Ansible Syntax Validation	Post Configure Python	2026-09-05T18:15:22.8887618Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Ansible Syntax Validation	Post Checkout repository	´╗┐2026-09-05T18:15:22.9639648Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:22.9640851Z Post job cleanup.
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.0782563Z [command]/usr/bin/git version
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.0838715Z git version 2.55.0
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.0918721Z Temporarily overriding HOME='/home/runner/work/_temp/4d71f4e8-eee6-4447-a33e-357d1d6ac9ea' before making global git config changes
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.0942495Z Adding repository directory to the temporary git global config as a safe directory
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.0954618Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aws-hybrid-connectivity-dissertation/aws-hybrid-connectivity-dissertation
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.0994759Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.1053921Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.1396634Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.1432597Z http.https://github.com/.extraheader
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.1502490Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.1563160Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.1918938Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Ansible Syntax Validation	Post Checkout repository	2026-09-05T18:15:23.1963223Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Ansible Syntax Validation	Complete job	´╗┐2026-09-05T18:15:23.2538366Z Cleaning up orphan processes
+Ansible Syntax Validation	Complete job	2026-09-05T18:15:23.2816772Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

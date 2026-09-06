@@ -1,0 +1,24 @@
+﻿============================================================
+Sprint 17 - Customer Gateway Public IP Validation
+============================================================
+
+Result: MISMATCH
+
+The current public IPv4 address of the simulated on-premises
+environment did not match the IPv4 address configured for the
+AWS Customer Gateway.
+
+Observed impact:
+- strongSwan service remained operational.
+- Both Site-to-Site VPN tunnels remained in CONNECTING state.
+- No IKE Security Associations were established.
+- The AWS private network route was unavailable.
+- Private EC2 connectivity failed.
+
+No IP addresses or credentials are retained in this evidence file.
+
+Interpretation:
+The public-address change represents an environmental dependency
+of the simulated on-premises Customer Gateway and prevented VPN
+negotiation until the AWS-side configuration is reconciled.
+============================================================

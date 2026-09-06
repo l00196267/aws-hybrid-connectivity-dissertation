@@ -27,6 +27,14 @@ PERFORMANCE_DIR = (
     REPO_ROOT / "10-evidence" / "performance" / "sprint-10"
 )
 
+UDP_EVIDENCE_DIR = (
+    REPO_ROOT
+    / "10-evidence"
+    / "performance"
+    / "sprint-17"
+    / "udp-jitter"
+)
+
 OPERATIONS_DIR = (
     REPO_ROOT / "10-evidence" / "operations" / "sprint-11"
 )
@@ -252,6 +260,319 @@ def parse_cost_json(
     return pd.DataFrame(records)
 
 # ---------------------------------------------------------------------
+# UDP jitter and packet-loss parser
+# ---------------------------------------------------------------------
+
+UDP_FILENAME_PATTERN = re.compile(
+    r"^(Tunnel[12])_(10|50|100)Mbps_run(0[1-5])\.json$"
+)
+
+
+def _udp_numeric_field(
+    summary: dict,
+    field_name: str,
+    file_path: Path,
+) -> float:
+    """Return one required numeric iperf3 UDP summary field."""
+
+    if field_name not in summary:
+        raise ValueError(
+            f"{file_path.name}: missing UDP field "
+            f"'{field_name}'."
+        )
+
+    value = summary[field_name]
+
+    if isinstance(value, bool) or not isinstance(
+        value,
+        (int, float),
+    ):
+        raise ValueError(
+            f"{file_path.name}: UDP field "
+            f"'{field_name}' is not numeric."
+        )
+
+    return float(value)
+
+
+def parse_udp_jitter(
+    directory: Path,
+    require_complete: bool = True,
+) -> pd.DataFrame:
+    """
+    Parse iperf3 UDP JSON evidence.
+
+    Receiver-side ``end.sum_received`` is treated as the authoritative
+    source for throughput, jitter and packet-loss measurements.
+
+    Expected filenames follow:
+
+        Tunnel1_10Mbps_run01.json
+        Tunnel2_100Mbps_run05.json
+
+    With ``require_complete=True`` the complete experimental matrix is
+    required:
+
+        2 tunnels x 3 target rates x 5 runs = 30 measurements.
+    """
+
+    directory = Path(directory)
+
+    if not directory.exists():
+        raise ValueError(
+            f"UDP evidence directory does not exist: {directory}"
+        )
+
+    if not directory.is_dir():
+        raise ValueError(
+            f"UDP evidence path is not a directory: {directory}"
+        )
+
+    json_files = sorted(
+        directory.rglob("*.json")
+    )
+
+    if not json_files:
+        raise ValueError(
+            "No UDP JSON evidence files were found."
+        )
+
+    records = []
+    seen_experiments = set()
+
+    for file_path in json_files:
+
+        match = UDP_FILENAME_PATTERN.fullmatch(
+            file_path.name
+        )
+
+        if match is None:
+            raise ValueError(
+                "Unexpected UDP evidence filename: "
+                f"{file_path.name}"
+            )
+
+        tunnel = match.group(1)
+        target_mbps = int(match.group(2))
+        run = int(match.group(3))
+
+        experiment_key = (
+            tunnel,
+            target_mbps,
+            run,
+        )
+
+        if experiment_key in seen_experiments:
+            raise ValueError(
+                "Duplicate UDP experiment detected: "
+                f"{experiment_key}"
+            )
+
+        seen_experiments.add(
+            experiment_key
+        )
+
+        try:
+            with file_path.open(
+                "r",
+                encoding="utf-8",
+            ) as file:
+                data = json.load(file)
+        except json.JSONDecodeError as exc:
+            raise ValueError(
+                f"{file_path.name}: invalid JSON."
+            ) from exc
+
+        if not isinstance(data, dict):
+            raise ValueError(
+                f"{file_path.name}: JSON root must be an object."
+            )
+
+        if data.get("error"):
+            raise ValueError(
+                f"{file_path.name}: iperf3 reported an error."
+            )
+
+        end = data.get("end")
+
+        if not isinstance(
+            end,
+            dict,
+        ):
+            raise ValueError(
+                f"{file_path.name}: missing iperf3 end section."
+            )
+
+        summary = end.get(
+            "sum_received"
+        )
+
+        if not isinstance(
+            summary,
+            dict,
+        ):
+            raise ValueError(
+                f"{file_path.name}: missing "
+                "end.sum_received section."
+            )
+
+        bits_per_second = _udp_numeric_field(
+            summary,
+            "bits_per_second",
+            file_path,
+        )
+
+        jitter_ms = _udp_numeric_field(
+            summary,
+            "jitter_ms",
+            file_path,
+        )
+
+        lost_packets = _udp_numeric_field(
+            summary,
+            "lost_packets",
+            file_path,
+        )
+
+        total_packets = _udp_numeric_field(
+            summary,
+            "packets",
+            file_path,
+        )
+
+        packet_loss_percent = _udp_numeric_field(
+            summary,
+            "lost_percent",
+            file_path,
+        )
+
+        if bits_per_second < 0:
+            raise ValueError(
+                f"{file_path.name}: negative throughput."
+            )
+
+        if jitter_ms < 0:
+            raise ValueError(
+                f"{file_path.name}: negative jitter."
+            )
+
+        if lost_packets < 0:
+            raise ValueError(
+                f"{file_path.name}: negative lost packet count."
+            )
+
+        if total_packets < 0:
+            raise ValueError(
+                f"{file_path.name}: negative packet count."
+            )
+
+        if not lost_packets.is_integer():
+            raise ValueError(
+                f"{file_path.name}: lost packet count "
+                "must be an integer."
+            )
+
+        if not total_packets.is_integer():
+            raise ValueError(
+                f"{file_path.name}: packet count "
+                "must be an integer."
+            )
+
+        if lost_packets > total_packets:
+            raise ValueError(
+                f"{file_path.name}: lost packets exceed "
+                "total packets."
+            )
+
+        if not 0 <= packet_loss_percent <= 100:
+            raise ValueError(
+                f"{file_path.name}: packet-loss percentage "
+                "outside 0-100 range."
+            )
+
+        records.append(
+            {
+                "tunnel": tunnel,
+                "target_mbps": target_mbps,
+                "run": run,
+                "measured_mbps": (
+                    bits_per_second / 1_000_000
+                ),
+                "jitter_ms": jitter_ms,
+                "lost_packets": int(
+                    lost_packets
+                ),
+                "total_packets": int(
+                    total_packets
+                ),
+                "packet_loss_percent": (
+                    packet_loss_percent
+                ),
+            }
+        )
+
+    if require_complete:
+
+        expected_experiments = {
+            (
+                tunnel,
+                target_mbps,
+                run,
+            )
+            for tunnel in (
+                "Tunnel1",
+                "Tunnel2",
+            )
+            for target_mbps in (
+                10,
+                50,
+                100,
+            )
+            for run in range(
+                1,
+                6,
+            )
+        }
+
+        missing = (
+            expected_experiments
+            - seen_experiments
+        )
+
+        unexpected = (
+            seen_experiments
+            - expected_experiments
+        )
+
+        if (
+            len(records) != 30
+            or missing
+            or unexpected
+        ):
+            raise ValueError(
+                "Incomplete UDP experiment dataset. "
+                f"records={len(records)}, "
+                f"missing={len(missing)}, "
+                f"unexpected={len(unexpected)}"
+            )
+
+    dataframe = pd.DataFrame(
+        records
+    )
+
+    dataframe = dataframe.sort_values(
+        by=[
+            "tunnel",
+            "target_mbps",
+            "run",
+        ],
+        ignore_index=True,
+    )
+
+    return dataframe
+
+
+# ---------------------------------------------------------------------
 # Main pipeline
 # ---------------------------------------------------------------------
 
@@ -325,6 +646,18 @@ def main() -> None:
         index=False,
     )
 
+    # UDP jitter and packet loss -------------------------------------
+
+    jitter = parse_udp_jitter(
+        UDP_EVIDENCE_DIR,
+        require_complete=True,
+    )
+
+    jitter.to_csv(
+        OUTPUT_DIR / "jitter.csv",
+        index=False,
+    )
+
     # Recovery --------------------------------------------------------
 
     recovery = parse_recovery(
@@ -363,6 +696,7 @@ def main() -> None:
 
     print(f"Latency records:    {len(latency)}")
     print(f"Throughput records: {len(throughput)}")
+    print(f"UDP jitter records:   {len(jitter)}")
     print(f"Recovery records:   {len(recovery)}")
     print(f"Cost records:       {len(cost)}")
     print(f"VPC cost records:   {len(vpc_cost)}")
