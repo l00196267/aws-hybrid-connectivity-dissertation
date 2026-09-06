@@ -5,7 +5,13 @@
 
 $ErrorActionPreference = "Stop"
 
-$Repo = "C:\Users\willy\OneDrive\Área de Trabalho\aws-hybrid-connectivity-dissertation"
+$Repo = (
+    Resolve-Path (
+        Join-Path `
+            $PSScriptRoot `
+            "..\.."
+    )
+).Path
 
 $EvidenceDir = Join-Path `
     $Repo `

@@ -1,6 +1,6 @@
-﻿Sprint 4 VPC Foundation Outputs
+Sprint 4 VPC Foundation Outputs
 Generated: 2026-08-06 23:52:01
 Region: eu-west-1
 Authenticated account: REDACTED
 
-authenticated_account_id = <sensitive> baseline_security_group_id = "sg-0e365302b5aa1e734" deployment_region = "eu-west-1" internet_gateway_id = "igw-0c25cc22bda184ea6" private_route_table_id = "rtb-04368e7c1b9329ad3" private_subnet_id = "subnet-04dd2769fd9ab894c" public_route_table_id = "rtb-0d1723be15e60ab9f" public_subnet_id = "subnet-0f7b9ff7ac3f4c307" vpc_id = "vpc-0df6db2f2a38fad9c"
+authenticated_account_id = <sensitive> baseline_security_group_id = "[REDACTED-SECURITY-GROUP-ID]" deployment_region = "eu-west-1" internet_gateway_id = "[REDACTED-INTERNET-GATEWAY-ID]" private_route_table_id = "[REDACTED-ROUTE-TABLE-ID]" private_subnet_id = "[REDACTED-SUBNET-ID]" public_route_table_id = "[REDACTED-ROUTE-TABLE-ID]" public_subnet_id = "[REDACTED-SUBNET-ID]" vpc_id = "[REDACTED-VPC-ID]"

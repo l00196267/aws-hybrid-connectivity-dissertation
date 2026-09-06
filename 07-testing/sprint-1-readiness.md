@@ -1,4 +1,4 @@
-﻿# Sprint 1 Readiness Report
+# Sprint 1 Readiness Report
 
 Generated: 2026-07-25 09:04:43
 
@@ -6,7 +6,7 @@ Generated: 2026-07-25 09:04:43
 
 - RAM detected: 31.6 GB
 - Free space on C: 317.7 GB
-- Repository: C:\Users\willy\OneDrive\Área de Trabalho\aws-hybrid-connectivity-dissertation
+- Repository: <REPOSITORY_ROOT>
 
 ## Manual actions
 

@@ -1,4 +1,4 @@
-﻿============================================================
+============================================================
 AWS Hybrid Connectivity Dissertation - Sprint 9 COMPLETE
 Network Security, MTU and Traffic-Path Validation
 ============================================================
@@ -6,7 +6,7 @@ Network Security, MTU and Traffic-Path Validation
 1. AWS Network Security Baseline
 --------------------------------
 EC2 ENI:
-eni-0bec7fdae4a49e440
+[REDACTED-ENI-ID]
 
 Private EC2:
 10.10.2.188
@@ -59,10 +59,10 @@ SSH-2.0-OpenSSH_9.9
 4. AWS VPC Flow Log Correlation
 -------------------------------
 Flow Log:
-fl-08c6115b24ad6a821
+[REDACTED-FLOW-LOG-ID]
 
 Resource:
-eni-0bec7fdae4a49e440
+[REDACTED-ENI-ID]
 
 Status:
 ACTIVE
