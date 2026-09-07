@@ -1,38 +1,36 @@
 # Evidence Repository
 
-This directory stores evidence collected during the design, implementation, testing and evaluation of the AWS Site-to-Site VPN environment.
+This directory contains retained evidence supporting implementation, testing and evaluation of the AWS Site-to-Site VPN dissertation laboratory.
 
-## Evidence Categories
+Evidence is organised by technical purpose rather than forcing every sprint into a separate top-level directory.
 
-- `implementation/` — system information, software versions, infrastructure configuration and deployment outputs.
-- `logs/` — command outputs, service logs and experimental records.
-- `screenshots/` — visual evidence from Windows, Ubuntu, VMware and AWS.
-- `videos/` — implementation and demonstration recordings.
+## Current Evidence Categories
 
-## Evidence Naming Convention
+- `implementation/` — environment baselines and early implementation evidence.
+- `terraform/` — Terraform planning, deployment and validation evidence.
+- `connectivity/` — private reachability, routing and tunnel validation.
+- `monitoring/` — CloudWatch, VPN logging and observability evidence.
+- `security/` — security controls and network-behaviour validation.
+- `performance/` — latency, TCP throughput and UDP performance evidence.
+- `reliability/` — later recovery and operational diagnostics.
+- `operations/` — resilience, reproducibility and cost evidence.
+- `evaluation/` — final evaluation and research-question traceability.
+- `automation/` — automation and generated-results inventory evidence.
+- `writing/` — retained analysis and dissertation-transition material.
+- `screenshots/` — selected visual evidence.
 
-Evidence files use a category prefix and sequential identifier.
+## Sprint Navigation
 
-Examples:
+Sprint 1 through Sprint 17 chronology is documented in `SPRINT-INDEX.md`.
 
-- `ENV-001-project-structure.png`
-- `ENV-002-windows-systeminfo.txt`
-- `ENV-007-tool-check.txt`
-- `AWS-001-caller-identity-redacted.txt`
-- `TF-001-terraform-version.txt`
-- `CONN-001-private-ping.txt`
-- `PERF-LAT-001.txt`
-- `REL-001-recovery-test.txt`
-- `SEC-001-ipsec-capture.pcap`
+Not every sprint has a dedicated `sprint-XX` folder. Historical evidence is left in its original location rather than moved only to make the directory structure uniform.
 
-## Security Requirements
+## Publication Safety
 
-The following must not be committed:
+The repository must not contain AWS credentials, VPN pre-shared keys, private SSH keys, Terraform state, sensitive `.tfvars`, unnecessary account-specific identifiers or publication-sensitive VPN endpoint information.
 
-- AWS credentials
-- Pre-shared keys
-- Private keys
-- Terraform state files
-- Unredacted AWS account information
-- Sensitive public IP information
-- `.tfvars` files containing secrets
+## Evidence Integrity
+
+Sprint 17 UDP publication evidence includes a SHA256 manifest.
+
+Automated integration tests validate the 30 expected JSON files, the complete experimental matrix, sanitised-file hashes, parser reproduction of the processed dataset and statistical reproduction of the committed summary.

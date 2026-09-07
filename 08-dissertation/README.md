@@ -1,50 +1,40 @@
-## Current Implementation Status
+# Dissertation Working Material
 
-### Sprint 1 — Environment Preparation
+This directory contains dissertation writing material and figures derived from the implemented AWS hybrid connectivity laboratory.
 
-The Windows management workstation was prepared for the AWS hybrid connectivity experiments.
+The Site-to-Site VPN was implemented and evaluated across connectivity, performance, reliability, security, monitoring, reproducibility and cost.
 
-Completed activities:
+## Dissertation Evidence Flow
 
-- Confirmed Git installation.
-- Confirmed Visual Studio Code installation.
-- Installed AWS CLI v2.
-- Installed Terraform.
-- Installed Wireshark.
-- Created the initial experimental log.
-- Created the Sprint 1 readiness checklist.
-- Created the Windows implementation evidence directory.
-- Updated `.gitignore` to protect Terraform state, credentials, keys, logs and sensitive configuration files.
+```text
+Research questions
+        |
+Experimental methodology
+        |
+Retained operational evidence
+        |
+Processed datasets
+        |
+Statistical tables and figures
+        |
+Results and analysis
+        |
+Conclusions and limitations
+```
 
-### Management Workstation
+## Main Repository Sources
 
-The Windows laptop is being used as the project management and infrastructure automation workstation.
+- Research questions: `../01-project-planning/supervisor-meetings/Research_Questions.md`
+- Architecture: `../03-architecture/`
+- Experimental methodology: `../07-testing/`
+- Retained evidence: `../10-evidence/`
+- Results index: `../07-testing/RESULTS-INDEX.md`
+- Sprint chronology: `../10-evidence/SPRINT-INDEX.md`
 
-Installed tooling includes:
+## Writing Principle
 
-- Visual Studio Code
-- Git
-- AWS CLI
-- Terraform
-- Wireshark
-- PowerShell
+Operational events are separated from controlled experiments. Troubleshooting performed while restoring the VPN environment is useful implementation evidence, but it is not automatically presented as a controlled reliability experiment.
 
-### Simulated On-Premises Environment
+## Figures
 
-A VMware Ubuntu virtual machine will represent the simulated on-premises customer gateway.
-
-The Ubuntu environment will contain:
-
-- strongSwan
-- iperf3
-- tcpdump
-- traceroute
-- OpenSSH
-- Python
-- supporting Linux networking tools
-
-### Next Milestone
-
-The next implementation milestone is:
-
-> Establish a stable AWS Site-to-Site VPN tunnel between the Ubuntu VMware customer gateway and an AWS VPC, followed by a successful private ping to an EC2 instance.
+Dissertation figures are maintained under `figures/` and in generated testing outputs where appropriate. Architecture source diagrams remain under `../03-architecture/diagrams/`.

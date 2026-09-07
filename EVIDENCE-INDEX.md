@@ -1,45 +1,80 @@
 # Dissertation Evidence Index
 
-This repository separates test design from collected experimental evidence.
+This index provides a technical entry point into retained evidence for the AWS Site-to-Site VPN dissertation.
 
-## Connectivity and Reliability
+For chronological navigation across Sprint 1 to Sprint 17, see `10-evidence/SPRINT-INDEX.md`.
+
+## Implementation and Environment
+
+`10-evidence/implementation/`
+
+## Terraform and Infrastructure
+
+`10-evidence/terraform/`
+
+Supports implementation traceability and RQ5.
+
+## Connectivity and Routing
 
 `10-evidence/connectivity/`
 
-Includes dual-tunnel validation, controlled failover and repeated recovery testing.
+Supports RQ1 and RQ2.
 
 ## Monitoring and Observability
 
 `10-evidence/monitoring/sprint-08/`
 
-Includes CloudWatch VPN metrics, VPN logging and failure/recovery correlation.
+Supports operational evaluation and RQ5.
 
 ## Security
 
 `10-evidence/security/sprint-09/`
 
-Includes Security Groups, Network ACLs, MTU testing, source-address behaviour and VPC Flow Logs.
+Supports RQ3 and contributes to RQ4.
 
 ## Performance
 
-`10-evidence/performance/sprint-10/`
+TCP: `10-evidence/performance/sprint-10/`
 
-Includes repeated latency and TCP throughput testing across both tunnels.
+UDP: `10-evidence/performance/sprint-17/udp-jitter/`
 
-## Reproducibility, Resilience and Cost
+Supports RQ1.
+
+## Reliability and Recovery
+
+Controlled recovery: `10-evidence/connectivity/sprint-07/`
+
+Later diagnostics: `10-evidence/reliability/sprint-17/`
+
+The two are kept distinct so operational troubleshooting is not silently presented as a controlled experiment.
+
+## Reproducibility and Cost
 
 `10-evidence/operations/sprint-11/`
 
-Includes Terraform drift analysis, AMI reproducibility, strongSwan restart recovery and AWS cost analysis.
+Supports RQ4 and RQ5.
 
 ## Final Evaluation
 
 `10-evidence/evaluation/sprint-12/`
 
-Includes the final experimental evaluation, Well-Architected mapping and research-objective traceability.
+## Results and Analysis Material
 
-## Results and Analysis
+- `10-evidence/writing/sprint-13/`
+- `10-evidence/writing/sprint-14/`
 
-`10-evidence/writing/sprint-13/`
+## Automation Evidence
 
-Contains the structured transition from experimental evidence into dissertation Results and Analysis material.
+`10-evidence/automation/`
+
+## Evidence-to-Result Navigation
+
+Testing and generated results are indexed in `07-testing/RESULTS-INDEX.md`.
+
+```text
+test design
+    -> retained evidence
+    -> processed dataset
+    -> statistical analysis
+    -> dissertation result
+```
