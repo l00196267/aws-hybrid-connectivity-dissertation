@@ -43,9 +43,10 @@ python -m pip install -r 06-automation/python/requirements.txt
 python -m pytest 06-automation/python/tests -v
 ```
 
-The previous verified baseline contained 36 tests. The new dataset tests
-must pass locally and in GitHub Actions before the next commit is accepted.
-A test count is not an experimental sample size.
+At the Commit 6 baseline, 89 tests passed in GitHub Actions. The local
+Windows run reported 88 passed and one skipped because symlink creation
+was unavailable. A test count is not an experimental sample size. Run
+the complete suite again after each code change.
 
 ## Validate the retained datasets
 
@@ -111,3 +112,30 @@ Use `../../07-testing/RESULTS-INDEX.md` and
 Private raw material remains outside the publication set. The broader
 statistical review, monitoring documentation and remaining sprint
 documentation are still open work.
+
+## Independent statistical audit
+
+The numerical audit recalculates all six published summary tables using
+independent Python arithmetic. It checks each reported field at the
+table's recorded precision and includes descriptive leave-one-out checks.
+
+```powershell
+python -B 06-automation/python/src/audit_statistics.py --repo .
+```
+
+Use `--json` to print the full report. The audit validates the retained
+datasets first and refuses to analyse locally modified input files.
+It does not rewrite datasets, tables or figures. Git output is decoded
+explicitly as UTF-8, so a Windows repository path containing accented
+characters does not require changing the system locale.
+
+The test suite includes synthetic regression tests and a check against
+the retained repository. The existing GitHub Actions Python job runs
+these tests automatically. A successful audit confirms the calculations
+covered by the checks; it does not establish causality, statistical
+significance or production availability.
+
+The interpretation and limitations are recorded in
+`../../07-testing/STATISTICAL-REVIEW.md`. The existing analysis remains
+unchanged. A safe temporary-directory rebuild and the remaining
+documentation review are separate pending work.
