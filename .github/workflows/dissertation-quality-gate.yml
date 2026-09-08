@@ -40,6 +40,19 @@ jobs:
         run: |
           python -m pytest 06-automation/python/tests -v
 
+      - name: Validate datasets and record provenance
+        shell: bash
+        run: |
+          python 06-automation/python/src/validate_dataset.py --repo . --manifest > "$RUNNER_TEMP/dataset-provenance.json"
+
+      - name: Upload dataset provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: dataset-provenance-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dataset-provenance.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Rebuild dissertation analysis outputs
         shell: bash
         run: |
