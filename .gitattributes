@@ -1,0 +1,3 @@
+# Preserve the exact published UDP evidence bytes on every platform.
+# The SHA256 manifest refers to these bytes, not normalized text.
+10-evidence/performance/sprint-17/udp-jitter/*.json -text
