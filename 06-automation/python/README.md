@@ -1,19 +1,24 @@
 # Python Experimental Analysis Pipeline
 
-This directory contains the evidence parser, statistical analysis code and
-automated tests used for the AWS hybrid-connectivity dissertation.
+This directory contains the evidence parser, statistical analysis, independent
+validation and regression tests used for the AWS hybrid-connectivity dissertation.
+The retained measurements are the source of record. Rebuilding them does not
+create a new experiment.
 
-## Data flow
+## Data flow and source of record
 
-I retained the experimental evidence separately from the processed CSVs and
-the tables used in the dissertation. The pipeline is:
-
-Retained evidence -> `parse_results.py` -> processed CSVs ->
+Retained evidence -> `parse_results.py` -> six processed CSVs ->
 `analyse_results.py` -> statistical tables and figures.
 
-`validate_dataset.py` checks the processed data and records the source-file
-hashes without changing the measurements. The data dictionary and historical
-sample counts are documented in `../../07-testing/DATASET-CONTRACT.md`.
+`validate_dataset.py` checks the processed data and source provenance without
+changing measurements. `audit_statistics.py` independently recalculates the
+published summaries. `rebuild_results.py` runs the complete chain in a new
+local Git checkout and compares the result with the published baseline.
+
+The data dictionary is in `../../07-testing/DATASET-CONTRACT.md`. The result
+locations and evidence links are in `../../07-testing/RESULTS-INDEX.md` and
+`../../10-evidence/SPRINT-INDEX.md`. Private raw captures remain outside the
+publication set; the published UDP JSONs are retained with their manifest.
 
 ## Structure
 
@@ -23,119 +28,134 @@ python/
 │   ├── __init__.py
 │   ├── parse_results.py
 │   ├── analyse_results.py
-│   └── validate_dataset.py
+│   ├── validate_dataset.py
+│   ├── audit_statistics.py
+│   └── rebuild_results.py
 ├── tests/
 │   ├── __init__.py
 │   ├── test_parse_results.py
 │   ├── test_analyse_results.py
 │   ├── test_publication_integrity.py
-│   └── test_dataset_contract.py
+│   ├── test_dataset_contract.py
+│   ├── test_statistical_audit.py
+│   ├── test_evidence_checkout.py
+│   └── test_rebuild_results.py
 ├── requirements.txt
+├── REBUILD.md
 └── README.md
 ```
 
 ## Prerequisites and tests
 
-Use Python 3.10 or a compatible environment. From the repository root:
+Use Python 3.10, Git and the dependencies in `requirements.txt`. From the
+repository root:
 
 ```powershell
-python -m pip install -r 06-automation/python/requirements.txt
-python -m pytest 06-automation/python/tests -v
+python -B -m pip install -r 06-automation/python/requirements.txt
+python -B -m pytest 06-automation/python/tests -v -p no:cacheprovider
 ```
 
-At the Commit 6 baseline, 89 tests passed in GitHub Actions. The local
-Windows run reported 88 passed and one skipped because symlink creation
-was unavailable. A test count is not an experimental sample size. Run
-the complete suite again after each code change.
+The reviewed dependency file pins pandas 2.2.1, matplotlib 3.8.4 and pytest
+9.1.1. A successful test run is not a new experimental sample. At commit
+`4bd0f0f19a272011e5c7348bddbd1f06741565d4`, the Windows suite reported
+117 passed and one skipped because symlinks were unavailable. GitHub Actions
+run #14 reported 118 passed on Linux. The five checkout-regression tests and
+the real-repository rebuild integration test are included in that suite.
 
 ## Validate the retained datasets
 
-This command reads the six processed CSVs and their recorded sources. It
-checks schemas, natural keys, numeric ranges, packet accounting and the
-historical test matrices. It also checks that the published UDP JSON files
-still match their SHA256 manifest.
-
 ```powershell
-python 06-automation/python/src/validate_dataset.py --repo .
+python -B 06-automation/python/src/validate_dataset.py --repo .
 ```
 
-To produce a machine-readable provenance report without writing files:
+The validator checks the six schemas, natural keys, numeric ranges, packet
+accounting, historical sample matrices and source inventory. It verifies the
+30 published UDP JSON files against their sanitized SHA256 manifest.
+
+For a machine-readable, read-only provenance report:
 
 ```powershell
-python 06-automation/python/src/validate_dataset.py --repo . --manifest
+python -B 06-automation/python/src/validate_dataset.py --repo . --manifest
 ```
 
-The report contains relative source paths and SHA256 hashes of the exact
-bytes in the checkout. It does not include raw measurements, credentials
-or connection endpoints. Text-file line-ending changes can change a raw
-hash even when the numerical data are unchanged. The UDP publication
-manifest remains the authority for its recorded sanitized-file hashes.
-
-The baseline matrix is specific to this experiment. The 16 TCP records
-comprise ten 64 MiB runs and six 256 MiB runs. The recovery dataset contains
-one controlled experiment. The optional `--no-baseline` mode relaxes the
-historical processed-data counts, but it does not change the recorded UDP
-source inventory. Extending the experiment requires an explicit update to
-the source mapping and data contract.
-
-## Parsing and analysis
-
-The parser and analysis scripts write to the existing results directories.
-They are not dry-run commands. Run them only when you intend to rebuild
-those outputs, preferably in a clean working copy.
-
-```powershell
-python 06-automation/python/src/parse_results.py
-python 06-automation/python/src/analyse_results.py
-```
-
-The current outputs are under `07-testing/results/processed/`,
-`07-testing/results/tables/` and `07-testing/results/charts/`. The UDP
-parser uses the receiver-side iperf3 summary. Latency, TCP, UDP, recovery
-and cost have different observation units and must not be pooled as though
-they were repeated measurements of the same quantity.
-
-## GitHub Actions and evidence
-
-The quality gate runs the Python tests, validates the dataset contract and
-produces a provenance artifact. It then rebuilds the analysis outputs and
-checks six required CSV tables and eight required PNG charts. Separate jobs
-check Terraform, Ansible syntax and forbidden tracked-file patterns.
-
-These checks do not deploy AWS resources. They also do not establish that
-every statistical interpretation is correct. Source hashes establish byte
-identity, while the parser and analysis tests establish specific parts of
-the evidence-to-result chain.
-
-Use `../../07-testing/RESULTS-INDEX.md` and
-`../../10-evidence/SPRINT-INDEX.md` to locate the retained evidence.
-Private raw material remains outside the publication set. The broader
-statistical review, monitoring documentation and remaining sprint
-documentation are still open work.
+The report records relative source paths and hashes of exact file bytes. It
+does not prove that the original measurements were scientifically correct.
+The repository's `.gitattributes` rule disables text conversion for the
+published UDP JSONs, preserving their recorded hashes across Git checkouts.
+The `--no-baseline` option relaxes historical processed-data counts, not the
+published UDP source inventory. New experiments require a reviewed change to
+the contract and source mappings.
 
 ## Independent statistical audit
-
-The numerical audit recalculates all six published summary tables using
-independent Python arithmetic. It checks each reported field at the
-table's recorded precision and includes descriptive leave-one-out checks.
 
 ```powershell
 python -B 06-automation/python/src/audit_statistics.py --repo .
 ```
 
-Use `--json` to print the full report. The audit validates the retained
-datasets first and refuses to analyse locally modified input files.
-It does not rewrite datasets, tables or figures. Git output is decoded
-explicitly as UTF-8, so a Windows repository path containing accented
-characters does not require changing the system locale.
+Use `--json` for the full report. The audit validates the retained datasets
+first, checks all six published summary tables at their recorded precision,
+and includes descriptive leave-one-out sensitivity checks. It is read-only
+and rejects locally modified analysis inputs. The reviewed baseline covers
+35 summary rows and 340 fields. Its interpretation and limitations are in
+`../../07-testing/STATISTICAL-REVIEW.md`.
 
-The test suite includes synthetic regression tests and a check against
-the retained repository. The existing GitHub Actions Python job runs
-these tests automatically. A successful audit confirms the calculations
-covered by the checks; it does not establish causality, statistical
-significance or production availability.
+## Safe evidence-to-results rebuild
 
-The interpretation and limitations are recorded in
-`../../07-testing/STATISTICAL-REVIEW.md`. The existing analysis remains
-unchanged. A safe temporary-directory rebuild and the remaining
-documentation review are separate pending work.
+**Use this command for reproduction instead of running the writing scripts
+against the original checkout.** The detailed runbook is [REBUILD.md](REBUILD.md).
+
+```powershell
+$Head = (git rev-parse HEAD).Trim()
+python -B 06-automation/python/src/rebuild_results.py --repo . --expected-head $Head
+```
+
+The runner requires a full commit SHA and an unchanged reviewed baseline.
+It creates a temporary local Git checkout, validates the published data,
+checks Python dependencies, runs the parser and analysis there, and compares
+all 80 processed records and 549 fields. It independently checks the six
+statistical tables and compares their 340 fields with the published values.
+Eight required PNGs are checked for nonempty content and a PNG signature.
+The source checkout's published results and protected work are not replaced.
+
+The runner prints the location of `rebuild-report.json`. It retains the
+isolated checkout and local stage logs on success or failure. Review logs
+before sharing them, and never copy partial outputs over the originals.
+The command executes trusted repository Python code; it is not a security
+sandbox for untrusted code. It does not install dependencies automatically.
+
+The earlier manual verification is recorded in
+`../../07-testing/REBUILD-VERIFICATION.md`. The current automated gate was
+verified on Windows and Linux at the commit above. These checks establish
+consistency and reproducibility for the retained data, not statistical
+significance, causal tunnel superiority or production availability.
+
+## Direct parser and analysis commands
+
+The original scripts write to the existing result directories and are **not
+dry-run commands**. They remain available for controlled development, but
+should not be used to reproduce the published baseline in the working tree.
+
+```powershell
+python -B 06-automation/python/src/parse_results.py
+python -B 06-automation/python/src/analyse_results.py
+```
+
+Outputs are under `07-testing/results/processed/`, `results/tables/` and
+`results/charts/`. The UDP parser uses receiver-side iperf3 summaries. ICMP
+run summaries, TCP transfers, UDP runs, one recovery event and cost records
+have different observation units and must not be pooled indiscriminately.
+
+## GitHub Actions and remaining scope
+
+The workflow in `.github/workflows/dissertation-quality-gate.yml` runs the
+Python suite, validates source provenance and uploads a provenance artifact.
+The Python suite now includes the isolated raw-evidence-to-table rebuild.
+A separate workflow step rebuilds analysis outputs from the processed CSVs
+and checks six required tables and eight PNGs. Separate jobs check Terraform
+formatting/validation, Ansible syntax and forbidden tracked-file patterns.
+
+The workflow does not deploy AWS resources. Passing security patterns does
+not establish that all repository history is free of sensitive material.
+Monitoring reconciliation, infrastructure runbooks, sprint chronology,
+references and repository cleanup remain separate review work. Final Word,
+figures, video and presentation production are deferred.

@@ -1,29 +1,39 @@
-﻿# Dissertation Laboratory Terraform Environment
+# Dissertation Laboratory Terraform Environment
 
-This directory contains the root Terraform configuration for the AWS hybrid connectivity dissertation laboratory.
+I use this directory as the root Terraform configuration for my AWS hybrid connectivity dissertation laboratory.
 
 ## Remote State
 
-Terraform state is stored in an encrypted and versioned Amazon S3 bucket.
+I store Terraform state in an encrypted and versioned Amazon S3 backend.
 
-- Backend bucket: `dissertation-tfstate-[REDACTED-AWS-ACCOUNT-ID]`
 - State key: `dissertation-lab/terraform.tfstate`
 - Region: `eu-west-1`
-- Locking: Native S3 lock file
+- Locking: native S3 lock file
+
+I do not publish account-specific backend identifiers or sensitive state content in dissertation documentation.
 
 ## Authentication
 
-Terraform uses the authenticated AWS CLI session for the IAM user `dissertation-admin`.
+Terraform uses my authenticated AWS CLI session.
 
-No access keys, passwords, state files or secret values must be committed to Git.
+I do not commit access keys, passwords, state files, secret values or VPN pre-shared keys to Git.
 
-## Current Scope
+## Implemented Scope
 
-The initial configuration validates:
+The current root environment calls the VPC module, the private EC2 module and the Site-to-Site VPN module.
 
-- AWS authentication;
-- provider installation;
-- remote-state access;
-- target AWS Region.
+Through those modules, I define the AWS network foundation, private EC2 test host, AWS Customer Gateway representation, Virtual Private Gateway and the routing required between AWS and the simulated on-premises CIDR.
 
-AWS networking resources will be added after backend validation.
+I use static routing for the experimentally evaluated VPN architecture.
+
+## Monitoring Boundary
+
+Monitoring that I configured or observed during the experimental work is documented separately.
+
+I do not claim that the reserved Terraform monitoring module currently provisions the complete monitoring environment.
+
+## Validation and Change Control
+
+Before I change AWS infrastructure, I separate configuration review, Terraform formatting and validation, plan review, explicit apply approval, post-change validation and evidence capture.
+
+This separation helps me preserve reproducibility and prevents a documentation change from implicitly becoming an infrastructure change.
