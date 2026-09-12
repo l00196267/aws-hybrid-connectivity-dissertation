@@ -98,12 +98,15 @@ printf 'REMOTE_HEALTH=PASS\n'
 function Test-RemoteHealthyState {
     $HealthCommand = Get-HealthCommand
 
+    $HealthCommand = $HealthCommand -replace "`r`n", "`n"
+
     $Output = @(
-        & ssh `
-            -o BatchMode=yes `
-            -o ConnectTimeout=10 `
-            "$UbuntuUser@$UbuntuHost" `
-            $HealthCommand
+        $HealthCommand |
+            & ssh `
+                -o BatchMode=yes `
+                -o ConnectTimeout=10 `
+                "$UbuntuUser@$UbuntuHost" `
+                "bash -s"
     )
 
     if ($LASTEXITCODE -ne 0) {
@@ -397,12 +400,15 @@ for ($i = 1; $i -le $Iterations; $i++) {
         -Run $Run `
         -MaxAttempts $MaxAttempts
 
+    $RemoteCommand = $RemoteCommand -replace "`r`n", "`n"
+
     $Output = @(
-        & ssh `
-            -o BatchMode=yes `
-            -o ConnectTimeout=10 `
-            "$UbuntuUser@$UbuntuHost" `
-            $RemoteCommand
+        $RemoteCommand |
+            & ssh `
+                -o BatchMode=yes `
+                -o ConnectTimeout=10 `
+                "$UbuntuUser@$UbuntuHost" `
+                "bash -s"
     )
 
     $RemoteExit = $LASTEXITCODE
