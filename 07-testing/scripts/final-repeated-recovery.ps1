@@ -76,7 +76,7 @@ function Assert-IPv4 {
 function Get-HealthCommand {
     $Template = @'
 set -u
-sudo -n true >/dev/null 2>&1 || exit 20
+sudo -n /usr/sbin/ipsec statusall >/dev/null 2>&1 || exit 20
 systemctl is-active --quiet __SERVICE__ || exit 21
 STATUS=$(sudo ipsec statusall)
 echo "$STATUS" | grep -Eq 'Tunnel1\[[0-9]+\]: ESTABLISHED' || exit 22
