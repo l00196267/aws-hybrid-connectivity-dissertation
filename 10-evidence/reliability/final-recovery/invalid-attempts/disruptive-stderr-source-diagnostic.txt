@@ -1,0 +1,56 @@
+============================================================
+Disruptive Recovery Stderr Source Diagnostic
+============================================================
+
+Timestamp UTC
+-------------
+2026-09-13T21:50:18Z
+
+Purpose
+-------
+Isolate the source of remote stderr observed in an excluded
+formal recovery observation.
+
+Method
+------
+One controlled local strongSwan restart: YES
+Accepted into final recovery dataset: NO
+Continuous ICMP during restart: YES
+Probe interval: 0.2 seconds
+Probe count: 300
+Baseline before restart: 5 seconds
+Control-plane poll interval: 0.25 seconds
+Recovery timeout: 30 seconds
+
+Candidate stderr byte counts
+----------------------------
+SSH process stderr bytes: 0
+Pre-restart ipsec status stderr bytes: 0
+Restart command stderr bytes: 156
+Post-restart service-state stderr bytes: 0
+Final ipsec status stderr bytes: 0
+Final route stderr bytes: 0
+Ping private-capture stderr bytes: 0
+Unattributed remote shell stderr bytes: 0
+
+Classification
+--------------
+Observed stderr source classification: RESTART
+
+Experiment integrity
+--------------------
+Formal recovery observations accepted: 0
+Formal recovery run files created: 0
+Diagnostic controlled restarts: 1
+Post-diagnostic committed-harness health: PASS
+Post-diagnostic remote stderr: EMPTY
+
+AWS infrastructure modification: NO
+Terraform modification: NO
+sudo policy modification: NO
+Sensitive identifiers retained: NO
+Raw stderr content retained: NO
+
+============================================================
+End Disruptive Recovery Stderr Source Diagnostic
+============================================================
