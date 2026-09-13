@@ -375,7 +375,19 @@ set -u
 
 RUN="__RUN__"
 PING_FILE="/tmp/atu-final-recovery-${RUN}-ping.txt"
-rm -f "$PING_FILE"
+RESTART_STDERR_FILE="/tmp/atu-final-recovery-${RUN}-restart-stderr.txt"
+
+rm -f \
+    "$PING_FILE" \
+    "$RESTART_STDERR_FILE"
+
+cleanup_run_files() {
+    rm -f \
+        "$PING_FILE" \
+        "$RESTART_STDERR_FILE"
+}
+
+trap cleanup_run_files EXIT
 
 printf '============================================================\n'
 printf 'Final Repeated Recovery Experiment - Run %s\n' "$RUN"
@@ -440,7 +452,20 @@ printf '%s\n' '--- CONTROLLED RESTART ---'
 printf 'RESTART_INITIATED_EPOCH='
 date -u +%s.%N
 
-if ! sudo -n /usr/bin/systemctl restart __SERVICE__; then
+sudo -n /usr/bin/systemctl restart __SERVICE__ \
+    2>"$RESTART_STDERR_FILE"
+
+RESTART_RC=$?
+
+RESTART_STDERR_BYTES=$(
+    wc -c < "$RESTART_STDERR_FILE" |
+        tr -d ' '
+)
+
+printf 'RESTART_EXIT_CODE=%s\n' "$RESTART_RC"
+printf 'RESTART_STDERR_BYTES=%s\n' "$RESTART_STDERR_BYTES"
+
+if [ "$RESTART_RC" -ne 0 ]; then
     printf 'RESTART_COMMAND=FAILED\n'
     kill "$PING_PID" >/dev/null 2>&1 || true
     wait "$PING_PID" >/dev/null 2>&1 || true

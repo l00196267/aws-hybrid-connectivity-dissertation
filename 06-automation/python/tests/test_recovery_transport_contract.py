@@ -118,3 +118,58 @@ def test_remote_stderr_is_still_fatal():
 
     assert "REMOTE_STDERR_PRESENT=TRUE" in text
     assert "emitted remote stderr" in text
+
+def test_successful_restart_stderr_is_isolated_from_ssh_stderr():
+    text = harness_text()
+
+    assert 'RESTART_STDERR_FILE=' in text
+
+    assert (
+        'sudo -n /usr/bin/systemctl restart __SERVICE__ \\\n'
+        '    2>"$RESTART_STDERR_FILE"'
+        in text
+    )
+
+    assert "RESTART_RC=$?" in text
+    assert "RESTART_EXIT_CODE=%s" in text
+    assert "RESTART_STDERR_BYTES=%s" in text
+
+
+def test_restart_stderr_is_not_silently_discarded_or_exposed():
+    text = harness_text()
+
+    assert 'wc -c < "$RESTART_STDERR_FILE"' in text
+
+    assert (
+        'cat "$RESTART_STDERR_FILE"'
+        not in text
+    )
+
+    assert (
+        'rm -f \\\n'
+        '        "$PING_FILE" \\\n'
+        '        "$RESTART_STDERR_FILE"'
+        in text
+    )
+
+
+def test_restart_failure_is_still_fatal():
+    text = harness_text()
+
+    assert 'if [ "$RESTART_RC" -ne 0 ]; then' in text
+    assert "RESTART_COMMAND=FAILED" in text
+    assert "exit 34" in text
+
+
+def test_non_restart_remote_stderr_remains_fatal():
+    text = harness_text()
+
+    assert (
+        'throw "Run $Run emitted remote stderr. Evidence retained for review."'
+        in text
+    )
+
+    assert (
+        'throw "Remote starting-state validation emitted stderr."'
+        in text
+    )

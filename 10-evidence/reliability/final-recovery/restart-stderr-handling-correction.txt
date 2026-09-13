@@ -1,0 +1,58 @@
+============================================================
+Restart Stderr Handling Correction
+============================================================
+
+Timestamp UTC
+-------------
+2026-09-13T22:58:29Z
+
+Measured prerequisite
+---------------------
+Prior disruptive diagnostic restart exit code: 0
+Prior restart-command stderr bytes: 156
+Prior SSH process stderr bytes: 0
+Prior other measured stderr sources: 0 bytes
+Prior complete control-plane recovery: YES
+Prior final route Tunnel1: YES
+Prior post-diagnostic health: PASS
+
+Correction
+----------
+Restart stderr captured in dedicated remote file: YES
+Restart exit code recorded in formal evidence: YES
+Restart stderr byte count recorded in formal evidence: YES
+Raw restart stderr emitted into formal evidence: NO
+Raw restart stderr emitted into SSH stderr: NO
+
+Acceptance semantics
+--------------------
+Successful restart requires exit code zero: YES
+Restart command failure remains fatal: YES
+Remote SSH stderr outside isolated restart stream remains fatal: YES
+Starting-state stderr remains fatal: YES
+Final dual-tunnel health remains mandatory: YES
+Final Tunnel1 route remains mandatory: YES
+
+Validation
+----------
+PowerShell syntax: PASS
+Targeted recovery tests: PASS
+Patched harness preflight: PASS
+Patched preflight remote stderr: EMPTY
+Full pytest regression: PASS
+Regression summary: 135 passed, 1 skipped in 100.76s (0:01:40)
+
+Experiment state
+----------------
+Accepted formal recovery observations: 0
+Formal recovery run files created: 0
+Controlled strongSwan restarts during this correction gate: 0
+
+AWS infrastructure modification: NO
+Terraform modification: NO
+sudo policy modification: NO
+Sensitive identifiers retained: NO
+
+============================================================
+End Restart Stderr Handling Correction
+============================================================
