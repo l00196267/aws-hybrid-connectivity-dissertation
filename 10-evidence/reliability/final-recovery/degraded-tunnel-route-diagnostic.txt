@@ -1,0 +1,65 @@
+============================================================
+Degraded Tunnel and Route Diagnosis
+============================================================
+
+Repository revision
+-------------------
+1a2ae59d23792a2ec7430d3f03485d41f69e5474
+
+Execution timestamp UTC
+-----------------------
+2026-09-13T11:39:57Z
+
+Purpose
+-------
+I performed a read-only diagnostic after the corrected recovery
+harness failed its live pre-flight while the VPN was degraded.
+
+AWS VPN state
+-------------
+Tunnel telemetry records: 2
+Tunnels UP: 1
+Tunnels DOWN: 1
+
+Local strongSwan state
+----------------------
+Tunnel1 IKE established: FALSE
+Tunnel1 CHILD installed: FALSE
+Tunnel2 IKE established: TRUE
+Tunnel2 CHILD installed: TRUE
+
+Interface state
+---------------
+Tunnel1 interface present: TRUE
+Tunnel2 interface present: TRUE
+
+Data-plane state
+----------------
+Selected route device: Tunnel2
+Current Terraform target ICMP: PASS
+
+Classification
+--------------
+Primary finding: DATA_PLANE_FAILOVER_TO_TUNNEL2_CONFIRMED
+Next action: TRACE_TUNNEL1_NEGOTIATION_BEFORE_RECOVERY_EXPERIMENT
+Route failover problem confirmed: FALSE
+Tunnel1 negotiation root cause confirmed: FALSE
+
+Methodological decision
+-----------------------
+The formal repeated-recovery experiment remained blocked because
+the required healthy dual-tunnel starting state was not present.
+
+Safety
+------
+AWS modifications: NONE
+Terraform modifications: NONE
+Route modifications: NONE
+VPN modifications: NONE
+strongSwan restart: NO
+Recovery experiment: NO
+Sensitive endpoint values retained: NO
+
+============================================================
+End Degraded Tunnel and Route Diagnosis
+============================================================

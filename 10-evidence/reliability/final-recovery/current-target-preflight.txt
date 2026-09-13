@@ -1,0 +1,75 @@
+============================================================
+Current Terraform Target Live Recovery Pre-flight
+============================================================
+
+Purpose
+-------
+I performed a live read-only recovery pre-flight after correcting
+the final recovery harness so that the AWS EC2 test endpoint is
+resolved from the current Terraform state.
+
+Repository revision
+-------------------
+1a2ae59d23792a2ec7430d3f03485d41f69e5474
+
+Execution timestamp (UTC)
+-------------------------
+2026-09-13T10:57:38Z
+
+Target provenance
+-----------------
+AWS test target source: Terraform output test_instance_private_ip
+Historical Sprint 7 AWS target used: NO
+Target value retained: NO
+
+Checks
+------
+SSH connectivity to simulated on-premises customer gateway
+Non-interactive strongSwan status access
+strongSwan service active
+Tunnel1 IKE established
+Tunnel1 CHILD installed
+Tunnel2 IKE established
+Tunnel2 CHILD installed
+Preferred route uses Tunnel1
+Private ICMP reaches the current Terraform-managed EC2 target
+
+Result
+------
+FAIL
+
+SSH exit code
+-------------
+22
+
+Sanitized remote output
+-----------------------
+SUDO_IPSEC=PASS
+SERVICE_ACTIVE=TRUE
+TUNNEL1_IKE=0
+TUNNEL1_CHILD=0
+TUNNEL2_IKE=1
+TUNNEL2_CHILD=1
+
+Methodological interpretation
+-----------------------------
+The current-target live pre-flight did not complete successfully.
+
+No recovery experiment was started.
+
+The failure must be investigated before any controlled restart.
+
+No conclusion about the original stale-target failure is extended
+beyond the configuration-provenance defect already confirmed.
+
+Safety
+------
+AWS infrastructure modifications: NONE
+Terraform modifications: NONE
+strongSwan restart: NO
+Recovery experiment started: NO
+Sensitive endpoint values retained: NO
+
+============================================================
+End Current Target Live Recovery Pre-flight
+============================================================
