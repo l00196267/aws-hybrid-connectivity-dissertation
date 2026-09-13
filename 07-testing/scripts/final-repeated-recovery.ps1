@@ -10,6 +10,14 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+# Bash scripts are transported to the customer gateway through the
+# standard input of the native ssh process. Windows PowerShell must
+# therefore emit UTF-8 without a byte-order mark; otherwise Bash can
+# interpret the BOM as part of the first command token.
+$OutputEncoding =
+    New-Object `
+        System.Text.UTF8Encoding($false)
+
 if ($PSScriptRoot) {
     $Repo = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 }
@@ -177,6 +185,9 @@ function Test-RemoteHealthyState {
     $HealthCommand = Get-HealthCommand
 
     $HealthCommand = $HealthCommand -replace "`r`n", "`n"
+
+    $HealthCommand =
+        $HealthCommand -replace '^\uFEFF', ''
 
     $Output = @(
         $HealthCommand |
@@ -480,6 +491,9 @@ for ($i = 1; $i -le $Iterations; $i++) {
         -MaxAttempts $MaxAttempts
 
     $RemoteCommand = $RemoteCommand -replace "`r`n", "`n"
+
+    $RemoteCommand =
+        $RemoteCommand -replace '^\uFEFF', ''
 
     $Output = @(
         $RemoteCommand |
