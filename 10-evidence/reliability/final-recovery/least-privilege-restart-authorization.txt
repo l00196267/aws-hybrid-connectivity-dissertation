@@ -1,0 +1,43 @@
+============================================================
+Least-Privilege Recovery Authorization
+============================================================
+
+Timestamp UTC
+-------------
+2026-09-13T19:01:41Z
+
+Purpose
+-------
+I configured the minimum non-interactive privileges required
+for the controlled strongSwan recovery experiment.
+
+Authorization scope
+-------------------
+Permitted status command: /usr/sbin/ipsec statusall
+Permitted restart command: /usr/bin/systemctl restart strongswan-starter
+General passwordless sudo: NO
+Passwordless shell access: NO
+Generic ipsec restart permission added: NO
+
+Validation
+----------
+Dedicated sudoers file owner/group/mode: root:root:440
+Expected byte size matched: YES
+Exact file content matched expected SHA256: YES
+Full sudoers syntax validation: PASS
+Non-interactive ipsec status after sudo cache invalidation: PASS
+Controlled restart NOPASSWD rule present: YES
+
+Experiment state
+----------------
+strongSwan restart executed during this validation: NO
+Valid formal recovery observations collected: 0
+Final five-run dataset namespace clean: YES
+
+AWS infrastructure modification: NO
+Terraform modification: NO
+Sensitive identifiers retained: NO
+
+============================================================
+End Least-Privilege Recovery Authorization
+============================================================
