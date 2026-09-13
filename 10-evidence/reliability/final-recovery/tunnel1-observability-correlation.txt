@@ -1,0 +1,88 @@
+============================================================
+Tunnel1 Observability Correlation
+============================================================
+
+Repository revision
+-------------------
+73ed774a9b589c4f3caecddf7242719c76df8ebb
+
+Execution timestamp UTC
+-----------------------
+2026-09-13T11:51:03Z
+
+Purpose
+-------
+I investigated the degraded Tunnel1 condition using AWS VPN
+telemetry, CloudWatch TunnelState, configured VPN logging and
+available local strongSwan log access.
+
+An AWS-managed tunnel endpoint replacement had been reported
+during the same operational period.
+
+The event is treated as correlated operational context.
+Causality is not inferred from timing alone.
+
+AWS tunnel state
+----------------
+Tunnel1: DOWN
+Tunnel2: UP
+
+CloudWatch TunnelState window
+-----------------------------
+Datapoints: 120
+DOWN datapoints: 86
+UP datapoints: 32
+Partial datapoints: 2
+
+Local observability
+-------------------
+Journal source: USER_JOURNAL
+User journal readable: TRUE
+Existing sudo journal readable: FALSE
+Sudo policy modified: NO
+
+AWS VPN logging
+---------------
+Logging-enabled tunnel count: 1
+Detected VPN log groups: 1
+Log events analysed: 605
+
+Negotiation indicators
+----------------------
+Retransmission events: 0
+Peer-response failure events: 0
+Authentication failure events: 0
+Proposal failure events: 0
+Traffic-selector failure events: 0
+Timeout events: 0
+Phase 1 DOWN events: 1
+Phase 2 DOWN events: 1
+
+Classification
+--------------
+Primary finding: TUNNEL1_DEGRADATION_CORRELATED_WITH_AWS_HEALTH_WINDOW
+Next action: RESTORE_HEALTHY_BASELINE_WITH_CONTROLLED_REMEDIATION
+AWS Health event correlation: YES
+AWS Health event causality confirmed: NO
+
+Methodological decision
+-----------------------
+The formal five-run recovery experiment remains blocked until
+both VPN tunnels have been restored and the healthy baseline has
+been revalidated.
+
+Safety
+------
+AWS modifications: NONE
+Terraform modifications: NONE
+VPN modifications: NONE
+Route modifications: NONE
+strongSwan restart: NO
+Manual tunnel initiation: NO
+Sudo policy modification: NO
+Raw log evidence retained: NO
+Sensitive endpoint values retained: NO
+
+============================================================
+End Tunnel1 Observability Correlation
+============================================================
