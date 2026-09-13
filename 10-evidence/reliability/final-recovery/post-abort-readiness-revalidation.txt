@@ -1,0 +1,48 @@
+============================================================
+Post-Abort Recovery Readiness Revalidation
+============================================================
+
+Timestamp UTC
+-------------
+2026-09-13T20:01:02Z
+
+Context
+-------
+A formal recovery invocation previously stopped during the
+read-only remote starting-state validation before any controlled
+strongSwan restart or formal recovery observation occurred.
+
+A subsequent component-level diagnostic reproduced the health
+operations successfully and did not reproduce remote stderr.
+
+A later AWS CLI session expiry was observed during a separate
+diagnostic. It was not established as the cause of the earlier
+remote stderr abort.
+
+Credential revalidation
+-----------------------
+AWS session valid before this revalidation: YES
+Current Terraform-managed target resolved: YES
+
+Read-only health revalidation
+-----------------------------
+Byte-exact health pass 1: PASS
+Health pass 1 stderr empty: YES
+Byte-exact health pass 2: PASS
+Health pass 2 stderr empty: YES
+Two consecutive healthy baseline validations: YES
+
+Experiment state
+----------------
+Valid formal recovery observations: 0
+Formal recovery run files created: 0
+Controlled strongSwan restarts executed: 0
+Tunnel initiation executed: NO
+
+AWS infrastructure modification: NO
+Terraform modification: NO
+Sensitive address values retained: NO
+
+============================================================
+End Post-Abort Recovery Readiness Revalidation
+============================================================
