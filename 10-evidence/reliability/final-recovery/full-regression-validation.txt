@@ -1,0 +1,74 @@
+============================================================
+Full Regression Validation
+============================================================
+
+Purpose
+-------
+I executed the complete automated Python test suite after correcting
+the provenance of the AWS EC2 target used by the final repeated-
+recovery harness.
+
+I preserved unrelated dissertation work already present in the
+working tree and verified by SHA256 that the test execution did not
+modify those artefacts.
+
+Repository revision under test
+------------------------------
+b6e21d8bed12e75489d50f792fe252b9515651fe
+
+Execution timestamp (UTC)
+-------------------------
+2026-09-13T10:40:26Z
+
+Environment
+-----------
+Python: Python 3.10.11
+Pytest: pytest 9.1.1
+
+Command
+-------
+python -m pytest -q
+
+Result
+------
+PASS
+
+Pytest summary
+--------------
+122 passed, 1 skipped in 107.16s (0:01:47)
+
+Workspace preservation
+----------------------
+Pre-existing tracked modifications: 13
+Pre-existing untracked files: 29
+Pre-existing files hash-verified after test execution: 42
+Pre-existing dissertation work modified by pytest: NO
+
+Interpretation
+--------------
+I confirmed that the complete automated validation suite remained
+healthy after replacing the stale historical AWS recovery target
+dependency with the purpose-specific Terraform output.
+
+This provides a regression checkpoint before live recovery pre-flight
+validation and protects the existing evidence-to-results pipeline.
+
+Safety
+------
+AWS modifications: NONE
+Terraform modifications: NONE
+SSH executed: NO
+strongSwan restarted: NO
+Recovery experiment executed: NO
+Word document staged or committed: NO
+Sensitive endpoint values retained: NO
+
+Sanitized pytest output
+-----------------------
+...............................................................s........ [ 58%]
+...................................................                      [100%]
+122 passed, 1 skipped in 107.16s (0:01:47)
+
+============================================================
+End Full Regression Validation
+============================================================
