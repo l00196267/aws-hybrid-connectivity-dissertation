@@ -1,0 +1,49 @@
+============================================================
+Final Recovery Experiment Readiness
+============================================================
+
+Timestamp UTC
+-------------
+2026-09-13T19:29:27Z
+
+Repository revision
+-------------------
+a1a98d085f3e3372893b14312e402b4f35929d38
+
+Software validation
+-------------------
+Full pytest regression: PASS
+Regression summary: 130 passed, 1 skipped in 151.54s (0:02:31)
+Pre-existing worktree changed by regression: NO
+
+Transport validation
+--------------------
+Byte-exact UTF-8 no-BOM transport: PASS
+First remote token marker: PASS
+Remote stderr empty: YES
+
+Healthy baseline
+----------------
+strongSwan service active: YES
+Tunnel1 IKE established: YES
+Tunnel1 CHILD installed: YES
+Tunnel2 IKE established: YES
+Tunnel2 CHILD installed: YES
+Selected data-plane route: Tunnel1
+Current Terraform-managed private target reachable: YES
+Exact restart authorization preflight: PASS
+
+Experiment state
+----------------
+Valid formal recovery observations collected: 0
+Formal recovery run files created: 0
+strongSwan restart executed during this gate: NO
+Tunnel initiation executed during this gate: NO
+
+AWS modification: NO
+Terraform modification: NO
+Sensitive address values retained: NO
+
+============================================================
+End Final Recovery Experiment Readiness
+============================================================
