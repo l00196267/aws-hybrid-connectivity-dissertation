@@ -1,0 +1,36 @@
+============================================================
+Invalid Recovery Attempt Classification
+============================================================
+
+Timestamp UTC
+-------------
+2026-09-13T17:55:53Z
+
+Classification
+--------------
+Valid formal recovery observation: NO
+Included in final five-run dataset: NO
+Controlled strongSwan restart completed: NO
+
+Observed outcome
+----------------
+The harness initiated the restart phase but the restart command failed.
+RESTART_COMMAND=FAILED was retained in the raw artefact.
+RESTART_RETURNED_EPOCH was not recorded.
+BOTH_TUNNELS_RECOVERED_EPOCH was not recorded.
+
+Research treatment
+------------------
+The artefact is retained as methodological evidence.
+It is excluded from the final five-run recovery dataset.
+It is excluded from descriptive recovery statistics.
+
+Raw failed artefact retained: YES
+Raw artefact SHA256: A6D96153F9B807DF4AE7487A70C57AD2BA21EF0C4A843985A903FC11C140D35A
+
+AWS infrastructure modification: NO
+Terraform modification: NO
+
+============================================================
+End Invalid Recovery Attempt Classification
+============================================================
