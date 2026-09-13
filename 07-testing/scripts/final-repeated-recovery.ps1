@@ -53,6 +53,84 @@ function Get-LegacyLabValue {
     return $Match.Groups[1].Value
 }
 
+function Get-CurrentAwsPrivateEc2FromTerraform {
+
+    $TfEnv =
+        Join-Path `
+            $Repo `
+            "05-terraform\environments\dissertation-lab"
+
+    if (-not (Test-Path -LiteralPath $TfEnv -PathType Container)) {
+        throw "Terraform dissertation environment is unavailable."
+    }
+
+    if (-not (Get-Command terraform -ErrorAction SilentlyContinue)) {
+        throw "Terraform executable is unavailable."
+    }
+
+    Push-Location -LiteralPath $TfEnv
+
+    try {
+        $PreviousPreference =
+            $ErrorActionPreference
+
+        $ErrorActionPreference =
+            "Continue"
+
+        try {
+            $Raw = @(
+                & terraform `
+                    output `
+                    -raw `
+                    test_instance_private_ip `
+                    2>$null
+            )
+
+            $ExitCode =
+                $LASTEXITCODE
+        }
+        finally {
+            $ErrorActionPreference =
+                $PreviousPreference
+        }
+    }
+    finally {
+        Pop-Location
+    }
+
+    if ($ExitCode -ne 0) {
+        throw "Unable to resolve current EC2 target from Terraform output."
+    }
+
+    $PrivateIp =
+        ($Raw -join "`n").Trim()
+
+    if ([string]::IsNullOrWhiteSpace($PrivateIp)) {
+        throw "Terraform EC2 target output is empty."
+    }
+
+    $Parsed =
+        $null
+
+    if (
+        -not [Net.IPAddress]::TryParse(
+            $PrivateIp,
+            [ref]$Parsed
+        )
+    ) {
+        throw "Terraform EC2 target output is not a valid IPv4 address."
+    }
+
+    if (
+        $Parsed.AddressFamily -ne
+        [Net.Sockets.AddressFamily]::InterNetwork
+    ) {
+        throw "Terraform EC2 target output is not IPv4."
+    }
+
+    return $PrivateIp
+}
+
 function Assert-IPv4 {
     param(
         [Parameter(Mandatory = $true)]
@@ -65,11 +143,11 @@ function Assert-IPv4 {
     $Parsed = $null
 
     if (-not [Net.IPAddress]::TryParse($Value, [ref]$Parsed)) {
-        throw "Invalid IPv4 value in historical lab configuration: $Name"
+        throw "Invalid IPv4 value: $Name"
     }
 
     if ($Parsed.AddressFamily -ne [Net.Sockets.AddressFamily]::InterNetwork) {
-        throw "Expected IPv4 value in historical lab configuration: $Name"
+        throw "Expected IPv4 value: $Name"
     }
 }
 
@@ -323,7 +401,7 @@ exit 0
 
 $UbuntuUser = Get-LegacyLabValue -Name "UbuntuUser"
 $UbuntuHost = Get-LegacyLabValue -Name "UbuntuHost"
-$AwsPrivateEc2 = Get-LegacyLabValue -Name "AwsPrivateEc2"
+$AwsPrivateEc2 = Get-CurrentAwsPrivateEc2FromTerraform
 $SourceIp = Get-LegacyLabValue -Name "SourceIp"
 
 if ($UbuntuUser -notmatch '^[A-Za-z0-9._-]+$') {
@@ -345,7 +423,8 @@ Write-Host "Probe interval:          $ProbeIntervalSeconds seconds"
 Write-Host "Baseline before restart: $BaselineSeconds seconds"
 Write-Host "Recovery timeout:        $RecoveryTimeoutSeconds seconds"
 Write-Host "Between-run wait:        $BetweenRunSeconds seconds"
-Write-Host "Lab addressing:          loaded from retained Sprint 7 config"
+Write-Host "On-premises settings:     retained Sprint 7 laboratory config"
+Write-Host "AWS EC2 target:           resolved from current Terraform state"
 Write-Host "Sensitive/address values are not printed."
 
 if (-not $Execute) {
