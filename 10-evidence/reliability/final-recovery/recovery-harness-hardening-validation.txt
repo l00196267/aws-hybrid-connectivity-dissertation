@@ -1,0 +1,39 @@
+============================================================
+Recovery Harness Hardening Validation
+============================================================
+
+Timestamp UTC
+-------------
+2026-09-13T19:20:15Z
+
+Transport
+---------
+Explicit UTF-8 byte transport without BOM: YES
+PowerShell pipeline into ssh removed: YES
+LF normalisation before transmission: YES
+Leading Unicode BOM defensive removal: YES
+
+Privilege contract
+------------------
+Status command uses sudo -n and absolute path: YES
+Restart uses sudo -n and absolute systemctl path: YES
+Restart authorization preflight present: YES
+
+Validation
+----------
+PowerShell syntax: PASS
+Targeted recovery tests: PASS
+First-token byte transport probe: PASS
+SSH probe stderr empty: YES
+Harness validation-only mode: PASS
+
+Experiment state
+----------------
+Formal recovery run files created: 0
+strongSwan restart executed: NO
+AWS modification: NO
+Terraform modification: NO
+
+============================================================
+End Recovery Harness Hardening Validation
+============================================================

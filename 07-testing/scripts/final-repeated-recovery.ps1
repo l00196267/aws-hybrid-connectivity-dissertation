@@ -10,14 +10,6 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-# Bash scripts are transported to the customer gateway through the
-# standard input of the native ssh process. Windows PowerShell must
-# therefore emit UTF-8 without a byte-order mark; otherwise Bash can
-# interpret the BOM as part of the first command token.
-$OutputEncoding =
-    New-Object `
-        System.Text.UTF8Encoding($false)
-
 if ($PSScriptRoot) {
     $Repo = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 }
@@ -159,12 +151,113 @@ function Assert-IPv4 {
     }
 }
 
+function Invoke-SshBashScript {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Script
+    )
+
+    $Ssh =
+        Get-Command `
+            ssh.exe `
+            -ErrorAction Stop
+
+    $Normalized =
+        $Script.Replace(
+            "`r`n",
+            "`n"
+        ).Replace(
+            "`r",
+            "`n"
+        )
+
+    $Normalized =
+        $Normalized -replace '^\uFEFF', ''
+
+    $Utf8NoBom =
+        New-Object `
+            System.Text.UTF8Encoding(
+                $false
+            )
+
+    $Bytes =
+        $Utf8NoBom.GetBytes(
+            $Normalized
+        )
+
+    $Psi =
+        New-Object `
+            System.Diagnostics.ProcessStartInfo
+
+    $Psi.FileName =
+        $Ssh.Source
+
+    $Psi.Arguments =
+        "-o BatchMode=yes " +
+        "-o ConnectTimeout=10 " +
+        "-o LogLevel=ERROR " +
+        "$UbuntuUser@$UbuntuHost " +
+        "`"bash -s`""
+
+    $Psi.UseShellExecute =
+        $false
+
+    $Psi.CreateNoWindow =
+        $true
+
+    $Psi.RedirectStandardInput =
+        $true
+
+    $Psi.RedirectStandardOutput =
+        $true
+
+    $Psi.RedirectStandardError =
+        $true
+
+    $Process =
+        New-Object `
+            System.Diagnostics.Process
+
+    $Process.StartInfo =
+        $Psi
+
+    [void]$Process.Start()
+
+    $StdoutTask =
+        $Process.StandardOutput.ReadToEndAsync()
+
+    $StderrTask =
+        $Process.StandardError.ReadToEndAsync()
+
+    try {
+        $Process.StandardInput.BaseStream.Write(
+            $Bytes,
+            0,
+            $Bytes.Length
+        )
+
+        $Process.StandardInput.BaseStream.Flush()
+    }
+    finally {
+        $Process.StandardInput.Close()
+    }
+
+    $Process.WaitForExit()
+
+    return [pscustomobject]@{
+        ExitCode = $Process.ExitCode
+        Stdout   = $StdoutTask.Result
+        Stderr   = $StderrTask.Result
+    }
+}
+
 function Get-HealthCommand {
     $Template = @'
 set -u
 sudo -n /usr/sbin/ipsec statusall >/dev/null 2>&1 || exit 20
-systemctl is-active --quiet __SERVICE__ || exit 21
-STATUS=$(sudo ipsec statusall)
+sudo -n -l /usr/bin/systemctl restart __SERVICE__ >/dev/null 2>&1 || exit 28
+/usr/bin/systemctl is-active --quiet __SERVICE__ || exit 21
+STATUS=$(sudo -n /usr/sbin/ipsec statusall)
 echo "$STATUS" | grep -Eq 'Tunnel1\[[0-9]+\]: ESTABLISHED' || exit 22
 echo "$STATUS" | grep -Eq 'Tunnel1\{[0-9]+\}:  INSTALLED' || exit 23
 echo "$STATUS" | grep -Eq 'Tunnel2\[[0-9]+\]: ESTABLISHED' || exit 24
@@ -182,25 +275,32 @@ printf 'REMOTE_HEALTH=PASS\n'
 }
 
 function Test-RemoteHealthyState {
-    $HealthCommand = Get-HealthCommand
-
-    $HealthCommand = $HealthCommand -replace "`r`n", "`n"
-
     $HealthCommand =
-        $HealthCommand -replace '^\uFEFF', ''
+        Get-HealthCommand
 
-    $Output = @(
-        $HealthCommand |
-            & ssh `
-                -o BatchMode=yes `
-                -o ConnectTimeout=10 `
-                "$UbuntuUser@$UbuntuHost" `
-                "bash -s"
-    )
+    $Result =
+        Invoke-SshBashScript `
+            -Script $HealthCommand
 
-    if ($LASTEXITCODE -ne 0) {
+    if ($Result.ExitCode -ne 0) {
         throw "Remote starting-state validation failed."
     }
+
+    if (
+        -not [string]::IsNullOrWhiteSpace(
+            $Result.Stderr
+        )
+    ) {
+        throw "Remote starting-state validation emitted stderr."
+    }
+
+    $Output =
+        @(
+            $Result.Stdout -split "`r?`n" |
+            Where-Object {
+                -not [string]::IsNullOrWhiteSpace($_)
+            }
+        )
 
     if ($Output -notcontains "REMOTE_HEALTH=PASS") {
         throw "Remote health confirmation was not returned."
@@ -235,14 +335,14 @@ printf 'RECOVERY_TIMEOUT_SECONDS=__RECOVERY_TIMEOUT__\n'
 
 printf '%s\n' '--- PRE-RESTART STATE ---'
 printf 'SERVICE_ACTIVE='
-if systemctl is-active --quiet __SERVICE__; then
+if /usr/bin/systemctl is-active --quiet __SERVICE__; then
     printf '1\n'
 else
     printf '0\n'
     exit 31
 fi
 
-STATUS=$(sudo ipsec statusall)
+STATUS=$(sudo -n /usr/sbin/ipsec statusall)
 
 T1_IKE=0
 T1_CHILD=0
@@ -286,7 +386,7 @@ printf '%s\n' '--- CONTROLLED RESTART ---'
 printf 'RESTART_INITIATED_EPOCH='
 date -u +%s.%N
 
-if ! sudo systemctl restart __SERVICE__; then
+if ! sudo -n /usr/bin/systemctl restart __SERVICE__; then
     printf 'RESTART_COMMAND=FAILED\n'
     kill "$PING_PID" >/dev/null 2>&1 || true
     wait "$PING_PID" >/dev/null 2>&1 || true
@@ -296,7 +396,7 @@ fi
 printf 'RESTART_RETURNED_EPOCH='
 date -u +%s.%N
 
-if systemctl is-active --quiet __SERVICE__; then
+if /usr/bin/systemctl is-active --quiet __SERVICE__; then
     printf 'SERVICE_AFTER_RESTART=active\n'
 else
     printf 'SERVICE_AFTER_RESTART=inactive\n'
@@ -313,7 +413,7 @@ RECOVERED=0
 while [ "$ATTEMPT" -lt "__MAX_ATTEMPTS__" ]; do
     ATTEMPT=$((ATTEMPT + 1))
 
-    STATUS=$(sudo ipsec statusall 2>/dev/null || true)
+    STATUS=$(sudo -n /usr/sbin/ipsec statusall 2>/dev/null || true)
 
     T1_IKE=0
     T1_CHILD=0
@@ -359,7 +459,7 @@ date -u +%s.%N
 
 printf '%s\n' '--- FINAL STATE ---'
 
-STATUS=$(sudo ipsec statusall)
+STATUS=$(sudo -n /usr/sbin/ipsec statusall)
 
 T1_IKE=0
 T1_CHILD=0
@@ -486,26 +586,34 @@ for ($i = 1; $i -le $Iterations; $i++) {
         $RecoveryTimeoutSeconds / $PollIntervalSeconds
     )
 
-    $RemoteCommand = Get-RemoteRunCommand `
-        -Run $Run `
-        -MaxAttempts $MaxAttempts
-
-    $RemoteCommand = $RemoteCommand -replace "`r`n", "`n"
-
     $RemoteCommand =
-        $RemoteCommand -replace '^\uFEFF', ''
+        Get-RemoteRunCommand `
+            -Run $Run `
+            -MaxAttempts $MaxAttempts
 
-    $Output = @(
-        $RemoteCommand |
-            & ssh `
-                -o BatchMode=yes `
-                -o ConnectTimeout=10 `
-                "$UbuntuUser@$UbuntuHost" `
-                "bash -s"
-    )
+    $Result =
+        Invoke-SshBashScript `
+            -Script $RemoteCommand
 
-    $RemoteExit = $LASTEXITCODE
+    $RemoteExit =
+        $Result.ExitCode
 
+    $Output =
+        @(
+            $Result.Stdout -split "`r?`n" |
+            Where-Object {
+                -not [string]::IsNullOrWhiteSpace($_)
+            }
+        )
+
+    if (
+        -not [string]::IsNullOrWhiteSpace(
+            $Result.Stderr
+        )
+    ) {
+        $Output +=
+            "REMOTE_STDERR_PRESENT=TRUE"
+    }
     $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
     [IO.File]::WriteAllText(
@@ -516,6 +624,14 @@ for ($i = 1; $i -le $Iterations; $i++) {
 
     if ($RemoteExit -ne 0) {
         throw "Run $Run failed with remote exit code $RemoteExit. Evidence retained for review."
+    }
+
+    if (
+        -not [string]::IsNullOrWhiteSpace(
+            $Result.Stderr
+        )
+    ) {
+        throw "Run $Run emitted remote stderr. Evidence retained for review."
     }
 
     $EvidenceText = [IO.File]::ReadAllText(
