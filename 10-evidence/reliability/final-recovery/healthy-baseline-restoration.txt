@@ -1,0 +1,48 @@
+============================================================
+Healthy Dual-Tunnel Baseline Restoration
+============================================================
+
+Repository revision
+-------------------
+654bc1e2ec110a593b1ade5735e115e65341edf0
+
+Execution timestamp UTC
+-----------------------
+2026-09-13T11:59:54Z
+
+Purpose
+-------
+I restored Tunnel1 after the degraded operational state observed
+during the AWS Health event period.
+
+This remediation is operational baseline preparation and is not
+included in the formal five-run recovery dataset.
+
+Remediation
+-----------
+Tunnel1 explicit initiation: YES
+strongSwan service restart: NO
+AWS infrastructure modification: NO
+Terraform modification: NO
+Route modification: NO
+
+Post-restoration state
+----------------------
+Tunnel1 IKE established: TRUE
+Tunnel1 CHILD installed: TRUE
+Tunnel2 IKE established: TRUE
+Tunnel2 CHILD installed: TRUE
+AWS tunnels UP: 2 of 2
+Current target ICMP: PASS
+Healthy baseline: TRUE
+
+Experimental classification
+---------------------------
+Included in formal recovery dataset: NO
+Formal five-run experiment now allowed: YES
+
+Sensitive identifiers retained: NO
+
+============================================================
+End Healthy Dual-Tunnel Baseline Restoration
+============================================================
