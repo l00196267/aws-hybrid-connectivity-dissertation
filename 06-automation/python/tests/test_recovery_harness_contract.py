@@ -133,30 +133,50 @@ def test_historical_sprint7_recovery_artefact_is_retained():
 
 def test_validation_guard_precedes_remote_execution():
     """
-    Validation mode must exit before the final harness begins the remote
-    starting-state check or any controlled strongSwan recovery execution.
+    Plain validation mode must exit before any remote execution.
+
+    PreflightOnly is intentionally different: it is permitted to perform
+    the read-only remote health check, but it must exit before the formal
+    recovery run loop can execute.
     """
     text = _read(FINAL_HARNESS)
 
+    conflict_guard = text.find(
+        "if ($Execute -and $PreflightOnly)"
+    )
+
     validation_marker = text.find(
-        'if (-not $Execute)'
+        "if (-not $Execute -and -not $PreflightOnly)"
     )
 
     remote_start_marker = text.find(
         'Write-Host "Checking remote starting state..."'
     )
 
-    execute_call_marker = text.find(
+    health_call_marker = text.find(
         "Test-RemoteHealthyState",
         remote_start_marker,
     )
 
+    preflight_only_marker = text.find(
+        "if ($PreflightOnly)",
+        health_call_marker,
+    )
+
+    run_loop_marker = text.find(
+        "for ($i = 1; $i -le $Iterations; $i++)"
+    )
+
+    assert conflict_guard >= 0
     assert validation_marker >= 0
     assert remote_start_marker >= 0
-    assert execute_call_marker >= 0
+    assert health_call_marker >= 0
+    assert preflight_only_marker >= 0
+    assert run_loop_marker >= 0
 
+    assert conflict_guard < validation_marker
     assert validation_marker < remote_start_marker
-    assert validation_marker < execute_call_marker
+    assert validation_marker < health_call_marker
 
     validation_region = text[
         validation_marker:remote_start_marker
@@ -165,3 +185,16 @@ def test_validation_guard_precedes_remote_execution():
     assert "exit 0" in validation_region
     assert "No SSH connection made." in validation_region
     assert "No strongSwan restart performed." in validation_region
+
+    assert health_call_marker < preflight_only_marker
+    assert preflight_only_marker < run_loop_marker
+
+    preflight_region = text[
+        preflight_only_marker:run_loop_marker
+    ]
+
+    assert "PREFLIGHT_ONLY=PASS" in preflight_region
+    assert "REMOTE_STDERR_EMPTY=TRUE" in preflight_region
+    assert "STRONGSWAN_RESTARTED=FALSE" in preflight_region
+    assert "FORMAL_RECOVERY_RUNS_CREATED=0" in preflight_region
+    assert "exit 0" in preflight_region

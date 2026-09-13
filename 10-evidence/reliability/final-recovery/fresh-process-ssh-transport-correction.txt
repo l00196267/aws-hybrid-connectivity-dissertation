@@ -1,0 +1,59 @@
+============================================================
+Fresh-Process SSH Transport Correction
+============================================================
+
+Timestamp UTC
+-------------
+2026-09-13T20:59:07Z
+
+Pre-correction observation
+--------------------------
+Fresh Windows PowerShell process reproductions: 6
+Reproductions with remote first-token BOM stderr: 6
+Remote health marker still reached in those diagnostic runs: YES
+
+Classification
+--------------
+Defect category: RECOVERY_INSTRUMENTATION_TRANSPORT
+Observed failure mode: fresh-process stdin path prefixed the remote Bash payload
+with UTF-8 BOM bytes before the first shell token.
+VPN data-plane failure established: NO
+VPN control-plane failure established: NO
+AWS service failure established: NO
+Valid formal recovery observation produced: NO
+
+Correction
+----------
+Process.StandardInput transport removed: YES
+Binary payload written with WriteAllBytes: YES
+In-memory UTF-8 BOM guard present: YES
+Temporary-file UTF-8 BOM guard present: YES
+Windows native file-backed stdin redirection used: YES
+PreflightOnly harness mode added: YES
+Legacy validation contract updated for PreflightOnly semantics: YES
+
+Validation
+----------
+PowerShell syntax: PASS
+Targeted recovery tests: PASS
+Fresh patched harness processes: 6
+Fresh patched harness failures: 0
+Fresh patched remote stderr observations: 0
+Full pytest regression: PASS
+Regression summary: 131 passed, 1 skipped in 118.40s (0:01:58)
+
+Experiment state
+----------------
+Valid formal recovery observations: 0
+Formal recovery run files created: 0
+Controlled strongSwan restarts during this gate: 0
+Tunnel initiation during this gate: NO
+
+AWS infrastructure modification: NO
+Terraform modification: NO
+sudo policy modification: NO
+Sensitive identifiers retained: NO
+
+============================================================
+End Fresh-Process SSH Transport Correction
+============================================================

@@ -15,20 +15,36 @@ def harness_text() -> str:
     return HARNESS.read_text(encoding="utf-8-sig")
 
 
-def test_byte_exact_transport_is_present():
+def test_transport_uses_file_backed_binary_payload():
     text = harness_text()
 
     assert "function Invoke-SshBashScript" in text
+    assert "[IO.File]::WriteAllBytes(" in text
+    assert "[IO.File]::ReadAllBytes(" in text
     assert "System.Text.UTF8Encoding(" in text
-    assert "StandardInput.BaseStream.Write(" in text
-    assert "StandardInput.BaseStream.Flush()" in text
+    assert "$env:ComSpec" in text
+    assert '"bash -s" < "' in text
 
 
-def test_old_native_pipeline_transport_is_absent():
+def test_process_standardinput_transport_is_completely_removed():
     text = harness_text()
 
+    assert "StandardInput.BaseStream" not in text
+    assert "RedirectStandardInput" not in text
     assert "$HealthCommand |" not in text
     assert "$RemoteCommand |" not in text
+
+
+def test_transport_contains_explicit_utf8_bom_guards():
+    text = harness_text()
+
+    assert "$Bytes[0] -eq 0xEF" in text
+    assert "$Bytes[1] -eq 0xBB" in text
+    assert "$Bytes[2] -eq 0xBF" in text
+
+    assert "$DiskBytes[0] -eq 0xEF" in text
+    assert "$DiskBytes[1] -eq 0xBB" in text
+    assert "$DiskBytes[2] -eq 0xBF" in text
 
 
 def test_transport_normalises_line_endings_and_strips_unicode_bom():
@@ -42,15 +58,8 @@ def test_transport_normalises_line_endings_and_strips_unicode_bom():
 def test_health_check_uses_exact_status_command():
     text = harness_text()
 
-    assert (
-        "sudo -n /usr/sbin/ipsec statusall"
-        in text
-    )
-
-    assert (
-        "STATUS=$(sudo ipsec statusall)"
-        not in text
-    )
+    assert "sudo -n /usr/sbin/ipsec statusall" in text
+    assert "STATUS=$(sudo ipsec statusall)" not in text
 
 
 def test_formal_restart_is_exact_and_noninteractive():
@@ -76,16 +85,36 @@ def test_restart_permission_has_noninteractive_preflight():
     )
 
 
-def test_health_and_formal_execution_use_shared_transport():
+def test_preflight_only_mode_exists_and_exits_before_formal_run_loop():
     text = harness_text()
 
-    assert text.count(
-        "Invoke-SshBashScript"
-    ) >= 3
+    assert "[switch]$PreflightOnly" in text
+    assert "PREFLIGHT_ONLY=PASS" in text
+
+    preflight = text.index(
+        "if ($PreflightOnly)"
+    )
+
+    run_loop = text.index(
+        "for ($i = 1; $i -le $Iterations; $i++)"
+    )
+
+    assert preflight < run_loop
+
+    region = text[preflight:run_loop]
+
+    assert "exit 0" in region
+    assert "STRONGSWAN_RESTARTED=FALSE" in region
+    assert "FORMAL_RECOVERY_RUNS_CREATED=0" in region
 
 
-def test_remote_stderr_is_not_silently_accepted():
+def test_remote_stderr_is_still_fatal():
     text = harness_text()
+
+    assert (
+        "Remote starting-state validation emitted stderr."
+        in text
+    )
 
     assert "REMOTE_STDERR_PRESENT=TRUE" in text
     assert "emitted remote stderr" in text

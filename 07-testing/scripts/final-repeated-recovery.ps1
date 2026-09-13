@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [switch]$Execute,
+    [switch]$PreflightOnly,
     [ValidateRange(1,20)][int]$Iterations = 5,
     [ValidateRange(20,1000)][int]$ProbeCount = 300,
     [ValidateRange(1,30)][int]$BaselineSeconds = 5,
@@ -162,6 +163,14 @@ function Invoke-SshBashScript {
             ssh.exe `
             -ErrorAction Stop
 
+    if (
+        [string]::IsNullOrWhiteSpace(
+            $env:ComSpec
+        )
+    ) {
+        throw "Windows command processor is unavailable."
+    }
+
     $Normalized =
         $Script.Replace(
             "`r`n",
@@ -185,69 +194,114 @@ function Invoke-SshBashScript {
             $Normalized
         )
 
-    $Psi =
-        New-Object `
-            System.Diagnostics.ProcessStartInfo
+    if ($Bytes.Length -eq 0) {
+        throw "Remote Bash script is empty."
+    }
 
-    $Psi.FileName =
-        $Ssh.Source
+    if (
+        $Bytes.Length -ge 3 -and
+        $Bytes[0] -eq 0xEF -and
+        $Bytes[1] -eq 0xBB -and
+        $Bytes[2] -eq 0xBF
+    ) {
+        throw "Remote Bash payload unexpectedly contains a UTF-8 BOM."
+    }
 
-    $Psi.Arguments =
-        "-o BatchMode=yes " +
-        "-o ConnectTimeout=10 " +
-        "-o LogLevel=ERROR " +
-        "$UbuntuUser@$UbuntuHost " +
-        "`"bash -s`""
-
-    $Psi.UseShellExecute =
-        $false
-
-    $Psi.CreateNoWindow =
-        $true
-
-    $Psi.RedirectStandardInput =
-        $true
-
-    $Psi.RedirectStandardOutput =
-        $true
-
-    $Psi.RedirectStandardError =
-        $true
-
-    $Process =
-        New-Object `
-            System.Diagnostics.Process
-
-    $Process.StartInfo =
-        $Psi
-
-    [void]$Process.Start()
-
-    $StdoutTask =
-        $Process.StandardOutput.ReadToEndAsync()
-
-    $StderrTask =
-        $Process.StandardError.ReadToEndAsync()
+    $TempFile =
+        Join-Path `
+            ([IO.Path]::GetTempPath()) `
+            (
+                "atu-recovery-ssh-" +
+                [Guid]::NewGuid().ToString("N") +
+                ".sh"
+            )
 
     try {
-        $Process.StandardInput.BaseStream.Write(
-            $Bytes,
-            0,
-            $Bytes.Length
+        [IO.File]::WriteAllBytes(
+            $TempFile,
+            $Bytes
         )
 
-        $Process.StandardInput.BaseStream.Flush()
+        $DiskBytes =
+            [IO.File]::ReadAllBytes(
+                $TempFile
+            )
+
+        if (
+            $DiskBytes.Length -ge 3 -and
+            $DiskBytes[0] -eq 0xEF -and
+            $DiskBytes[1] -eq 0xBB -and
+            $DiskBytes[2] -eq 0xBF
+        ) {
+            throw "Temporary SSH payload unexpectedly contains a UTF-8 BOM."
+        }
+
+        $Target =
+            "$UbuntuUser@$UbuntuHost"
+
+        $CommandLine =
+            '""' +
+            $Ssh.Source +
+            '" -T ' +
+            '-o BatchMode=yes ' +
+            '-o ConnectTimeout=10 ' +
+            '-o LogLevel=ERROR ' +
+            $Target +
+            ' "bash -s" < "' +
+            $TempFile +
+            '""'
+
+        $Psi =
+            New-Object `
+                System.Diagnostics.ProcessStartInfo
+
+        $Psi.FileName =
+            $env:ComSpec
+
+        $Psi.Arguments =
+            "/d /s /c " +
+            $CommandLine
+
+        $Psi.UseShellExecute =
+            $false
+
+        $Psi.CreateNoWindow =
+            $true
+
+        $Psi.RedirectStandardOutput =
+            $true
+
+        $Psi.RedirectStandardError =
+            $true
+
+        $Process =
+            New-Object `
+                System.Diagnostics.Process
+
+        $Process.StartInfo =
+            $Psi
+
+        [void]$Process.Start()
+
+        $StdoutTask =
+            $Process.StandardOutput.ReadToEndAsync()
+
+        $StderrTask =
+            $Process.StandardError.ReadToEndAsync()
+
+        $Process.WaitForExit()
+
+        return [pscustomobject]@{
+            ExitCode = $Process.ExitCode
+            Stdout   = $StdoutTask.Result
+            Stderr   = $StderrTask.Result
+        }
     }
     finally {
-        $Process.StandardInput.Close()
-    }
-
-    $Process.WaitForExit()
-
-    return [pscustomobject]@{
-        ExitCode = $Process.ExitCode
-        Stdout   = $StdoutTask.Result
-        Stderr   = $StderrTask.Result
+        Remove-Item `
+            -LiteralPath $TempFile `
+            -Force `
+            -ErrorAction SilentlyContinue
     }
 }
 
@@ -538,12 +592,17 @@ Write-Host "On-premises settings:     retained Sprint 7 laboratory config"
 Write-Host "AWS EC2 target:           resolved from current Terraform state"
 Write-Host "Sensitive/address values are not printed."
 
-if (-not $Execute) {
+if ($Execute -and $PreflightOnly) {
+    throw "Execute and PreflightOnly cannot be used together."
+}
+
+if (-not $Execute -and -not $PreflightOnly) {
     Write-Host ""
     Write-Host "VALIDATION MODE ONLY"
     Write-Host "No SSH connection made."
     Write-Host "No strongSwan restart performed."
-    Write-Host "Rerun with -Execute only after methodology review."
+    Write-Host "Use -PreflightOnly for a read-only remote health check."
+    Write-Host "Use -Execute only for the controlled experiment."
     exit 0
 }
 
@@ -553,6 +612,14 @@ Write-Host "Checking remote starting state..."
 Test-RemoteHealthyState
 
 Write-Host "PASS - remote starting state"
+
+if ($PreflightOnly) {
+    Write-Host "PREFLIGHT_ONLY=PASS"
+    Write-Host "REMOTE_STDERR_EMPTY=TRUE"
+    Write-Host "STRONGSWAN_RESTARTED=FALSE"
+    Write-Host "FORMAL_RECOVERY_RUNS_CREATED=0"
+    exit 0
+}
 
 New-Item `
     -ItemType Directory `
