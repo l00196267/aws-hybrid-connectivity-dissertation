@@ -1,0 +1,71 @@
+============================================================
+Run 01 Unattributed Stderr Classification
+============================================================
+
+Timestamp UTC
+-------------
+2026-09-13T21:35:56Z
+
+Experiment status
+-----------------
+Controlled strongSwan restart completed: YES
+Restart command failure marker: NO
+Control-plane recovery timeout marker: NO
+Formal completion sequence structurally complete: YES
+Final Tunnel1 IKE healthy: YES
+Final Tunnel1 CHILD healthy: YES
+Final Tunnel2 IKE healthy: YES
+Final Tunnel2 CHILD healthy: YES
+Final selected route: Tunnel1
+
+Observed measurements
+---------------------
+Protocol probe interval: 0.2 seconds
+Protocol probe count: 300
+Observed pre-restart baseline: 5.008 seconds
+Observed complete dual-tunnel recovery: 0.844 seconds
+ICMP transmitted: 300
+ICMP received: 297
+ICMP lost: 3
+Aggregate ICMP packet loss: 1.0 percent
+
+Important measurement limitation
+--------------------------------
+The three lost ICMP probes are not converted here into a
+data-plane interruption duration. The final interruption metric
+requires sequence-level validation of the longest consecutive
+missed-reply interval at 200 ms sampling resolution.
+
+Exclusion reason
+----------------
+Remote stderr occurred during the formal run: YES
+Remote stderr content retained by the harness: NO
+Remote stderr source attributable from retained evidence: NO
+
+The pre-defined harness acceptance contract treated any remote
+stderr as fatal. Because the stderr content was not preserved,
+the observation is excluded rather than retrospectively accepted.
+
+Scientific classification
+-------------------------
+Accepted into final five-run dataset: NO
+Valid formal observations after exclusion: 0
+Classification: EXCLUDED_UNATTRIBUTED_REMOTE_STDERR
+
+This exclusion does not establish a VPN data-plane failure,
+VPN control-plane failure, AWS service failure, or restart failure.
+
+Preservation
+------------
+Original raw evidence preserved byte-for-byte: YES
+Original SHA256 captured and verified after relocation: YES
+Raw hash printed into evidence: NO
+Sensitive address values retained: NO
+
+AWS infrastructure modification during preservation: NO
+Terraform modification during preservation: NO
+strongSwan restart during preservation: NO
+
+============================================================
+End Run 01 Unattributed Stderr Classification
+============================================================
