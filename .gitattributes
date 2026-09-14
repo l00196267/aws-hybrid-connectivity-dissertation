@@ -1,3 +1,7 @@
 # Preserve the exact published UDP evidence bytes on every platform.
 # The SHA256 manifest refers to these bytes, not normalized text.
 10-evidence/performance/sprint-17/udp-jitter/*.json -text
+
+# Preserve exact final repeated-recovery evidence bytes.
+# The recovery SHA256 manifest refers to these bytes.
+10-evidence/reliability/final-recovery/recovery-run-*.txt -text

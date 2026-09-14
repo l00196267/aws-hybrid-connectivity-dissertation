@@ -1,0 +1,67 @@
+{
+  "accepted_runs": 5,
+  "aggregate_icmp": {
+    "packet_loss_pct": 0.6,
+    "packets_lost": 9,
+    "packets_received": 1491,
+    "packets_transmitted": 1500
+  },
+  "dataset": "final repeated strongSwan recovery experiment",
+  "dataset_status": "scientifically_valid",
+  "derived_files": [
+    {
+      "bytes": 1538,
+      "path": "07-testing/results/processed/recovery-final.csv",
+      "sha256": "a2c2a10b10e44feef7886c72e56c1c5abd15a979dd0cdf3338b2d459b021924c"
+    },
+    {
+      "bytes": 536,
+      "path": "07-testing/results/tables/recovery-final-statistical-summary.csv",
+      "sha256": "25a43a22d66eaed1fd4f7d469f39dc392ca7a85673461be3e60eda3dd89b93d5"
+    }
+  ],
+  "excluded_runs_in_final_dataset": 0,
+  "experiment_revision": "950e8742f6754da0bc17ebb05dde1f992afbdea5",
+  "protocol": {
+    "baseline_seconds": 5,
+    "between_run_stabilization_seconds": 30,
+    "control_plane_poll_seconds": 0.25,
+    "probe_count_per_run": 300,
+    "probe_interval_seconds": 0.2,
+    "recovery_timeout_seconds": 30
+  },
+  "raw_files": [
+    {
+      "bytes": 27170,
+      "path": "10-evidence/reliability/final-recovery/recovery-run-01.txt",
+      "sha256": "fea90d9cdf6e7e74eb44535e712598335e15b04d4a3cbb777949706b8fb70b4f"
+    },
+    {
+      "bytes": 27349,
+      "path": "10-evidence/reliability/final-recovery/recovery-run-02.txt",
+      "sha256": "93a3f6582df9237d7baced1123ca449750392a5bc089a82d65084b93171fca3a"
+    },
+    {
+      "bytes": 27346,
+      "path": "10-evidence/reliability/final-recovery/recovery-run-03.txt",
+      "sha256": "e8dd75ca762a49b29a8a582836640120010e962b4bd3f1102905acae94a0b355"
+    },
+    {
+      "bytes": 27253,
+      "path": "10-evidence/reliability/final-recovery/recovery-run-04.txt",
+      "sha256": "dad23fb340693df75802c4d3beb27735b00970bfae82b8fd70bafad71c956d7b"
+    },
+    {
+      "bytes": 27349,
+      "path": "10-evidence/reliability/final-recovery/recovery-run-05.txt",
+      "sha256": "b3fab7347ef8e0ccffb7b88a6534a6997ab9edfb1e5fd623a1285983ca0d91fd"
+    }
+  ],
+  "schema_version": 1,
+  "statistics_policy": {
+    "control_plane_metric": "restart_initiated_to_first_poll_with_both_tunnels_ike_and_child_restored",
+    "data_plane_metric": "longest_consecutive_missed_replies_times_probe_interval",
+    "quartiles": "linear_interpolation_p_times_n_minus_1",
+    "standard_deviation": "sample_ddof_1"
+  }
+}

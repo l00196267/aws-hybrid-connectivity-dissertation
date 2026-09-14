@@ -1,0 +1,341 @@
+============================================================
+Final Repeated Recovery Experiment - Run 03
+============================================================
+RUN=03
+PROBE_INTERVAL_SECONDS=0.2
+PROBE_COUNT=300
+BASELINE_SECONDS=5
+CONTROL_PLANE_POLL_SECONDS=0.25
+RECOVERY_TIMEOUT_SECONDS=30
+--- PRE-RESTART STATE ---
+SERVICE_ACTIVE=1
+TUNNEL1_IKE=1
+TUNNEL1_CHILD=1
+TUNNEL2_IKE=1
+TUNNEL2_CHILD=1
+PRE_SELECTED_DEVICE=Tunnel1
+PING_STARTED_EPOCH=1789416141.411373544
+--- CONTROLLED RESTART ---
+RESTART_INITIATED_EPOCH=1789416146.420664476
+RESTART_EXIT_CODE=0
+RESTART_STDERR_BYTES=156
+RESTART_RETURNED_EPOCH=1789416146.548359678
+SERVICE_AFTER_RESTART=active
+--- CONTROL-PLANE RECOVERY POLLING ---
+POLL_EPOCH=1789416146.650646522 ATTEMPT=1 T1_IKE=0 T1_CHILD=0 T2_IKE=0 T2_CHILD=0
+POLL_EPOCH=1789416146.967709908 ATTEMPT=2 T1_IKE=1 T1_CHILD=1 T2_IKE=1 T2_CHILD=1
+BOTH_TUNNELS_RECOVERED_EPOCH=1789416146.967709908
+PING_EXIT_CODE=0
+PING_FINISHED_EPOCH=1789416202.712010634
+--- FINAL STATE ---
+FINAL_TUNNEL1_IKE=1
+FINAL_TUNNEL1_CHILD=1
+FINAL_TUNNEL2_IKE=1
+FINAL_TUNNEL2_CHILD=1
+FINAL_SELECTED_DEVICE=Tunnel1
+--- SANITIZED CONTINUOUS ICMP ---
+PING [AWS-PRIVATE-EC2] ([AWS-PRIVATE-EC2]) from [CGW-PRIVATE-IP] : 56(84) bytes of data.
+[1789416141.414463] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=1 ttl=127 time=2.94 ms
+[1789416141.615777] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=2 ttl=127 time=3.72 ms
+[1789416141.817641] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=3 ttl=127 time=4.07 ms
+[1789416142.018554] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=4 ttl=127 time=3.95 ms
+[1789416142.218947] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=5 ttl=127 time=3.77 ms
+[1789416142.419847] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=6 ttl=127 time=4.23 ms
+[1789416142.620118] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=7 ttl=127 time=3.68 ms
+[1789416142.821490] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=8 ttl=127 time=3.77 ms
+[1789416143.021520] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=9 ttl=127 time=3.35 ms
+[1789416143.224110] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=10 ttl=127 time=4.70 ms
+[1789416143.424654] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=11 ttl=127 time=4.77 ms
+[1789416143.624339] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=12 ttl=127 time=3.95 ms
+[1789416143.825250] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=13 ttl=127 time=3.96 ms
+[1789416144.025890] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=14 ttl=127 time=3.80 ms
+[1789416144.225352] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=15 ttl=127 time=3.05 ms
+[1789416144.426243] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=16 ttl=127 time=3.32 ms
+[1789416144.627846] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=17 ttl=127 time=3.62 ms
+[1789416144.827354] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=18 ttl=127 time=3.18 ms
+[1789416145.028866] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=19 ttl=127 time=3.67 ms
+[1789416145.229245] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=20 ttl=127 time=3.56 ms
+[1789416145.430379] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=21 ttl=127 time=3.50 ms
+[1789416145.631774] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=22 ttl=127 time=3.57 ms
+[1789416145.832704] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=23 ttl=127 time=4.10 ms
+[1789416146.033801] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=24 ttl=127 time=4.25 ms
+[1789416146.233604] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=25 ttl=127 time=3.17 ms
+[1789416146.439576] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=26 ttl=127 time=8.29 ms
+[1789416146.842126] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=28 ttl=127 time=3.58 ms
+[1789416147.042349] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=29 ttl=127 time=3.59 ms
+[1789416147.245260] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=30 ttl=127 time=5.25 ms
+[1789416147.444030] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=31 ttl=127 time=3.12 ms
+[1789416147.645233] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=32 ttl=127 time=3.50 ms
+[1789416147.846142] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=33 ttl=127 time=3.24 ms
+[1789416148.047247] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=34 ttl=127 time=3.24 ms
+[1789416148.248339] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=35 ttl=127 time=3.38 ms
+[1789416148.448788] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=36 ttl=127 time=2.84 ms
+[1789416148.650665] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=37 ttl=127 time=3.95 ms
+[1789416148.851831] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=38 ttl=127 time=4.38 ms
+[1789416149.052367] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=39 ttl=127 time=4.00 ms
+[1789416149.253629] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=40 ttl=127 time=4.19 ms
+[1789416149.454455] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=41 ttl=127 time=4.04 ms
+[1789416149.655438] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=42 ttl=127 time=4.09 ms
+[1789416149.856055] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=43 ttl=127 time=3.88 ms
+[1789416150.058849] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=44 ttl=127 time=6.10 ms
+[1789416150.257592] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=45 ttl=127 time=3.92 ms
+[1789416150.457889] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=46 ttl=127 time=3.57 ms
+[1789416150.659428] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=47 ttl=127 time=3.75 ms
+[1789416150.860333] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=48 ttl=127 time=4.22 ms
+[1789416151.059892] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=49 ttl=127 time=2.91 ms
+[1789416151.261456] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=50 ttl=127 time=3.67 ms
+[1789416151.462381] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=51 ttl=127 time=4.14 ms
+[1789416151.663256] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=52 ttl=127 time=4.10 ms
+[1789416151.863283] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=53 ttl=127 time=3.29 ms
+[1789416152.063873] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=54 ttl=127 time=3.03 ms
+[1789416152.265474] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=55 ttl=127 time=3.97 ms
+[1789416152.466177] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=56 ttl=127 time=3.86 ms
+[1789416152.667509] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=57 ttl=127 time=4.49 ms
+[1789416152.867860] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=58 ttl=127 time=3.58 ms
+[1789416153.068796] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=59 ttl=127 time=3.22 ms
+[1789416153.269942] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=60 ttl=127 time=3.35 ms
+[1789416153.472032] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=61 ttl=127 time=4.17 ms
+[1789416153.672886] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=62 ttl=127 time=3.94 ms
+[1789416153.873150] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=63 ttl=127 time=3.48 ms
+[1789416154.074754] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=64 ttl=127 time=3.95 ms
+[1789416154.274698] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=65 ttl=127 time=3.24 ms
+[1789416154.475735] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=66 ttl=127 time=3.40 ms
+[1789416154.676726] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=67 ttl=127 time=3.26 ms
+[1789416154.878169] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=68 ttl=127 time=3.51 ms
+[1789416155.079128] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=69 ttl=127 time=3.82 ms
+[1789416155.280067] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=70 ttl=127 time=3.94 ms
+[1789416155.480131] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=71 ttl=127 time=3.36 ms
+[1789416155.681868] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=72 ttl=127 time=3.96 ms
+[1789416155.881948] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=73 ttl=127 time=3.32 ms
+[1789416156.082849] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=74 ttl=127 time=3.17 ms
+[1789416156.283687] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=75 ttl=127 time=3.11 ms
+[1789416156.484588] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=76 ttl=127 time=3.23 ms
+[1789416156.686029] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=77 ttl=127 time=3.74 ms
+[1789416156.885657] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=78 ttl=127 time=3.00 ms
+[1789416157.086893] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=79 ttl=127 time=3.62 ms
+[1789416157.288212] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=80 ttl=127 time=3.40 ms
+[1789416157.489932] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=81 ttl=127 time=4.03 ms
+[1789416157.690154] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=82 ttl=127 time=3.42 ms
+[1789416157.891596] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=83 ttl=127 time=3.64 ms
+[1789416158.092293] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=84 ttl=127 time=3.99 ms
+[1789416158.293200] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=85 ttl=127 time=3.72 ms
+[1789416158.495266] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=86 ttl=127 time=5.33 ms
+[1789416158.693509] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=87 ttl=127 time=2.67 ms
+[1789416158.896060] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=88 ttl=127 time=3.88 ms
+[1789416159.098178] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=89 ttl=127 time=4.08 ms
+[1789416159.297948] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=90 ttl=127 time=3.13 ms
+[1789416159.498824] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=91 ttl=127 time=3.29 ms
+[1789416159.700247] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=92 ttl=127 time=3.87 ms
+[1789416159.899569] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=93 ttl=127 time=2.72 ms
+[1789416160.102317] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=94 ttl=127 time=3.78 ms
+[1789416160.302896] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=95 ttl=127 time=3.91 ms
+[1789416160.502936] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=96 ttl=127 time=3.17 ms
+[1789416160.703614] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=97 ttl=127 time=3.07 ms
+[1789416160.905163] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=98 ttl=127 time=3.73 ms
+[1789416161.104817] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=99 ttl=127 time=3.04 ms
+[1789416161.305591] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=100 ttl=127 time=3.11 ms
+[1789416161.506562] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=101 ttl=127 time=3.38 ms
+[1789416161.707664] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=102 ttl=127 time=3.52 ms
+[1789416161.908504] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=103 ttl=127 time=3.28 ms
+[1789416162.110097] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=104 ttl=127 time=3.97 ms
+[1789416162.311098] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=105 ttl=127 time=4.25 ms
+[1789416162.510816] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=106 ttl=127 time=3.00 ms
+[1789416162.712178] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=107 ttl=127 time=3.69 ms
+[1789416162.912880] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=108 ttl=127 time=3.11 ms
+[1789416163.113890] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=109 ttl=127 time=3.40 ms
+[1789416163.314731] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=110 ttl=127 time=3.21 ms
+[1789416163.515900] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=111 ttl=127 time=3.47 ms
+[1789416163.717390] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=112 ttl=127 time=3.67 ms
+[1789416163.918692] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=113 ttl=127 time=4.53 ms
+[1789416164.119301] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=114 ttl=127 time=3.23 ms
+[1789416164.319641] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=115 ttl=127 time=3.65 ms
+[1789416164.520736] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=116 ttl=127 time=3.57 ms
+[1789416164.721905] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=117 ttl=127 time=3.42 ms
+[1789416164.922884] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=118 ttl=127 time=3.43 ms
+[1789416165.124712] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=119 ttl=127 time=3.97 ms
+[1789416165.325884] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=120 ttl=127 time=4.21 ms
+[1789416165.526869] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=121 ttl=127 time=4.04 ms
+[1789416165.726411] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=122 ttl=127 time=2.91 ms
+[1789416165.927722] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=123 ttl=127 time=3.62 ms
+[1789416166.129815] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=124 ttl=127 time=4.28 ms
+[1789416166.330203] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=125 ttl=127 time=3.67 ms
+[1789416166.531898] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=126 ttl=127 time=4.08 ms
+[1789416166.731549] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=127 ttl=127 time=2.98 ms
+[1789416166.933098] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=128 ttl=127 time=3.83 ms
+[1789416167.133776] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=129 ttl=127 time=3.96 ms
+[1789416167.334126] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=130 ttl=127 time=3.50 ms
+[1789416167.536175] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=131 ttl=127 time=4.20 ms
+[1789416167.736581] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=132 ttl=127 time=3.75 ms
+[1789416167.937785] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=133 ttl=127 time=3.48 ms
+[1789416168.138734] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=134 ttl=127 time=3.21 ms
+[1789416168.340398] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=135 ttl=127 time=3.87 ms
+[1789416168.540799] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=136 ttl=127 time=3.59 ms
+[1789416168.742754] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=137 ttl=127 time=3.55 ms
+[1789416168.944718] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=138 ttl=127 time=3.83 ms
+[1789416169.144897] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=139 ttl=127 time=3.29 ms
+[1789416169.345820] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=140 ttl=127 time=3.28 ms
+[1789416169.547175] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=141 ttl=127 time=3.78 ms
+[1789416169.748420] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=142 ttl=127 time=3.60 ms
+[1789416169.950582] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=143 ttl=127 time=4.47 ms
+[1789416170.151535] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=144 ttl=127 time=4.13 ms
+[1789416170.352217] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=145 ttl=127 time=3.37 ms
+[1789416170.553412] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=146 ttl=127 time=3.47 ms
+[1789416170.755917] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=147 ttl=127 time=4.26 ms
+[1789416170.955762] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=148 ttl=127 time=3.98 ms
+[1789416171.156492] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=149 ttl=127 time=3.92 ms
+[1789416171.357629] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=150 ttl=127 time=4.33 ms
+[1789416171.558460] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=151 ttl=127 time=3.99 ms
+[1789416171.759456] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=152 ttl=127 time=4.05 ms
+[1789416171.959555] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=153 ttl=127 time=3.34 ms
+[1789416172.161399] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=154 ttl=127 time=4.02 ms
+[1789416172.361509] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=155 ttl=127 time=3.37 ms
+[1789416172.561933] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=156 ttl=127 time=2.85 ms
+[1789416172.763670] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=157 ttl=127 time=4.07 ms
+[1789416172.964351] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=158 ttl=127 time=3.98 ms
+[1789416173.165158] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=159 ttl=127 time=3.82 ms
+[1789416173.365494] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=160 ttl=127 time=3.58 ms
+[1789416173.566590] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=161 ttl=127 time=3.40 ms
+[1789416173.769676] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=162 ttl=127 time=5.18 ms
+[1789416173.967930] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=163 ttl=127 time=2.72 ms
+[1789416174.170211] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=164 ttl=127 time=3.57 ms
+[1789416174.371379] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=165 ttl=127 time=3.46 ms
+[1789416174.573774] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=166 ttl=127 time=4.54 ms
+[1789416174.773898] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=167 ttl=127 time=3.48 ms
+[1789416174.975811] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=168 ttl=127 time=4.04 ms
+[1789416175.176113] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=169 ttl=127 time=3.45 ms
+[1789416175.377172] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=170 ttl=127 time=3.31 ms
+[1789416175.579060] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=171 ttl=127 time=4.08 ms
+[1789416175.780053] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=172 ttl=127 time=4.04 ms
+[1789416175.980850] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=173 ttl=127 time=4.16 ms
+[1789416176.182302] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=174 ttl=127 time=4.54 ms
+[1789416176.381843] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=175 ttl=127 time=3.83 ms
+[1789416176.581319] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=176 ttl=127 time=2.82 ms
+[1789416176.783375] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=177 ttl=127 time=4.19 ms
+[1789416177.004901] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=178 ttl=127 time=13.7 ms
+[1789416177.193620] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=179 ttl=127 time=3.02 ms
+[1789416177.394471] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=180 ttl=127 time=3.11 ms
+[1789416177.595610] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=181 ttl=127 time=3.38 ms
+[1789416177.796831] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=182 ttl=127 time=3.31 ms
+[1789416177.998559] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=183 ttl=127 time=3.93 ms
+[1789416178.198725] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=184 ttl=127 time=3.41 ms
+[1789416178.400585] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=185 ttl=127 time=3.95 ms
+[1789416178.600718] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=186 ttl=127 time=3.43 ms
+[1789416178.801722] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=187 ttl=127 time=3.32 ms
+[1789416179.002477] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=188 ttl=127 time=3.02 ms
+[1789416179.203608] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=189 ttl=127 time=3.43 ms
+[1789416179.404006] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=190 ttl=127 time=2.85 ms
+[1789416179.606243] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=191 ttl=127 time=3.80 ms
+[1789416179.807469] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=192 ttl=127 time=3.71 ms
+[1789416180.008881] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=193 ttl=127 time=3.67 ms
+[1789416180.210622] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=194 ttl=127 time=5.22 ms
+[1789416180.409828] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=195 ttl=127 time=3.37 ms
+[1789416180.610611] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=196 ttl=127 time=3.38 ms
+[1789416180.812334] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=197 ttl=127 time=4.08 ms
+[1789416181.013260] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=198 ttl=127 time=4.23 ms
+[1789416181.214811] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=199 ttl=127 time=4.91 ms
+[1789416181.416066] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=200 ttl=127 time=5.60 ms
+[1789416181.617351] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=201 ttl=127 time=5.81 ms
+[1789416181.817192] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=202 ttl=127 time=4.27 ms
+[1789416182.025774] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=203 ttl=127 time=12.0 ms
+[1789416182.254791] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=204 ttl=127 time=40.3 ms
+[1789416182.421573] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=205 ttl=127 time=6.13 ms
+[1789416182.623350] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=206 ttl=127 time=7.09 ms
+[1789416182.820665] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=207 ttl=127 time=3.67 ms
+[1789416183.024738] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=208 ttl=127 time=6.41 ms
+[1789416183.223620] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=209 ttl=127 time=4.15 ms
+[1789416183.435304] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=210 ttl=127 time=15.1 ms
+[1789416183.625472] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=211 ttl=127 time=4.65 ms
+[1789416183.826196] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=212 ttl=127 time=4.10 ms
+[1789416184.027153] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=213 ttl=127 time=4.51 ms
+[1789416184.227281] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=214 ttl=127 time=3.61 ms
+[1789416184.429379] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=215 ttl=127 time=4.19 ms
+[1789416184.630237] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=216 ttl=127 time=4.14 ms
+[1789416184.830878] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=217 ttl=127 time=3.97 ms
+[1789416185.031235] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=218 ttl=127 time=3.81 ms
+[1789416185.321363] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=219 ttl=127 time=26.7 ms
+[1789416185.499549] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=220 ttl=127 time=4.60 ms
+[1789416185.863544] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=221 ttl=127 time=165 ms
+[1789416186.238866] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=222 ttl=127 time=71.7 ms
+[1789416186.374853] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=223 ttl=127 time=6.71 ms
+[1789416186.580358] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=224 ttl=127 time=10.1 ms
+[1789416186.792054] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=225 ttl=127 time=20.5 ms
+[1789416187.038977] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=226 ttl=127 time=65.8 ms
+[1789416187.216370] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=227 ttl=127 time=37.8 ms
+[1789416187.446860] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=228 ttl=127 time=57.9 ms
+[1789416187.603415] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=229 ttl=127 time=13.2 ms
+[1789416187.803030] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=230 ttl=127 time=6.64 ms
+[1789416188.000799] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=231 ttl=127 time=4.20 ms
+[1789416188.202278] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=232 ttl=127 time=4.81 ms
+[1789416188.408728] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=233 ttl=127 time=9.65 ms
+[1789416188.604646] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=234 ttl=127 time=4.38 ms
+[1789416188.804456] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=235 ttl=127 time=3.27 ms
+[1789416189.007137] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=236 ttl=127 time=5.15 ms
+[1789416189.205477] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=237 ttl=127 time=3.53 ms
+[1789416189.406527] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=238 ttl=127 time=3.28 ms
+[1789416189.606847] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=239 ttl=127 time=2.83 ms
+[1789416189.809813] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=240 ttl=127 time=4.38 ms
+[1789416190.014037] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=241 ttl=127 time=7.80 ms
+[1789416190.211315] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=242 ttl=127 time=3.63 ms
+[1789416190.413101] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=243 ttl=127 time=4.20 ms
+[1789416190.612856] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=244 ttl=127 time=3.27 ms
+[1789416190.813900] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=245 ttl=127 time=3.53 ms
+[1789416191.174057] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=246 ttl=127 time=149 ms
+[1789416191.275321] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=247 ttl=127 time=41.2 ms
+[1789416191.748304] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=248 ttl=127 time=306 ms
+[1789416191.773634] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=249 ttl=127 time=24.7 ms
+[1789416192.000563] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=250 ttl=127 time=25.5 ms
+[1789416192.187810] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=251 ttl=127 time=8.89 ms
+[1789416192.388767] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=252 ttl=127 time=9.46 ms
+[1789416192.688302] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=253 ttl=127 time=106 ms
+[1789416192.829403] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=254 ttl=127 time=43.6 ms
+[1789416193.024763] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=255 ttl=127 time=38.6 ms
+[1789416193.201290] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=256 ttl=127 time=13.1 ms
+[1789416193.574311] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=257 ttl=127 time=156 ms
+[1789416193.666555] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=258 ttl=127 time=45.7 ms
+[1789416193.839796] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=259 ttl=127 time=15.8 ms
+[1789416194.042658] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=260 ttl=127 time=14.0 ms
+[1789416194.238051] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=261 ttl=127 time=6.96 ms
+[1789416194.435042] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=262 ttl=127 time=3.42 ms
+[1789416194.697021] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=263 ttl=127 time=62.5 ms
+[1789416194.880110] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=264 ttl=127 time=27.6 ms
+[1789416195.070660] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=265 ttl=127 time=16.6 ms
+[1789416195.257942] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=266 ttl=127 time=2.79 ms
+[1789416195.460270] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=267 ttl=127 time=3.76 ms
+[1789416195.660930] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=268 ttl=127 time=3.17 ms
+[1789416195.862048] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=269 ttl=127 time=3.47 ms
+[1789416196.064884] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=270 ttl=127 time=4.35 ms
+[1789416196.267676] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=271 ttl=127 time=6.16 ms
+[1789416196.468105] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=272 ttl=127 time=5.76 ms
+[1789416196.665888] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=273 ttl=127 time=3.09 ms
+[1789416196.866786] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=274 ttl=127 time=3.15 ms
+[1789416197.068072] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=275 ttl=127 time=3.37 ms
+[1789416197.268923] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=276 ttl=127 time=3.26 ms
+[1789416197.470245] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=277 ttl=127 time=3.68 ms
+[1789416197.671555] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=278 ttl=127 time=3.59 ms
+[1789416197.872308] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=279 ttl=127 time=3.06 ms
+[1789416198.073566] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=280 ttl=127 time=3.71 ms
+[1789416198.274250] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=281 ttl=127 time=3.13 ms
+[1789416198.475368] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=282 ttl=127 time=3.60 ms
+[1789416198.676455] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=283 ttl=127 time=3.59 ms
+[1789416198.877930] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=284 ttl=127 time=3.93 ms
+[1789416199.078421] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=285 ttl=127 time=3.64 ms
+[1789416199.279160] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=286 ttl=127 time=3.92 ms
+[1789416199.479250] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=287 ttl=127 time=3.37 ms
+[1789416199.680648] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=288 ttl=127 time=3.46 ms
+[1789416199.893280] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=289 ttl=127 time=12.5 ms
+[1789416200.085342] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=290 ttl=127 time=3.50 ms
+[1789416200.286123] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=291 ttl=127 time=3.24 ms
+[1789416200.487454] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=292 ttl=127 time=3.71 ms
+[1789416200.688212] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=293 ttl=127 time=3.19 ms
+[1789416200.889103] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=294 ttl=127 time=3.26 ms
+[1789416201.090163] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=295 ttl=127 time=3.51 ms
+[1789416201.291030] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=296 ttl=127 time=3.29 ms
+[1789416201.492248] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=297 ttl=127 time=3.67 ms
+[1789416201.693227] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=298 ttl=127 time=3.39 ms
+[1789416201.894288] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=299 ttl=127 time=3.20 ms
+[1789416202.096952] 64 bytes from [AWS-PRIVATE-EC2]: icmp_seq=300 ttl=127 time=4.82 ms
+--- [AWS-PRIVATE-EC2] ping statistics ---
+300 packets transmitted, 299 received, 0.333333% packet loss, time 60681ms
+rtt min/avg/max/mdev = 2.669/9.010/306.054/25.247 ms
+--- END RUN ---
+RUN_END_EPOCH=1789416202.819659855
