@@ -1,0 +1,73 @@
+============================================================
+Final Repeated Recovery Dataset Publication Validation
+============================================================
+
+Timestamp UTC
+-------------
+2026-09-14T22:42:35Z
+
+Dataset
+-------
+Dataset publication commit: d780e6fb3b0429eecbc96d74760d4e1243bd76f1
+Experiment revision: 950e8742f6754da0bc17ebb05dde1f992afbdea5
+Scientifically valid formal runs: 5
+Excluded runs in final dataset: 0
+
+Data-plane interruption
+-----------------------
+Mean seconds: 0.360000
+Median seconds: 0.200000
+Sample SD seconds: 0.219089
+Minimum seconds: 0.200000
+Maximum seconds: 0.600000
+Measurement resolution seconds: 0.2
+
+Complete dual-tunnel control-plane recovery
+-------------------------------------------
+Mean seconds: 0.648615
+Median seconds: 0.547045
+Sample SD seconds: 0.157787
+Minimum seconds: 0.516976
+Maximum seconds: 0.846930
+Polling resolution seconds: 0.25
+
+Control-plane minus data-plane
+------------------------------
+Mean seconds: 0.288615
+Median seconds: 0.316976
+
+Aggregate ICMP
+--------------
+Packets transmitted: 1500
+Packets received: 1491
+Packets lost: 9
+
+Integrity
+---------
+Raw formal recovery files: 5
+Raw SHA256 hashes unchanged during publication: YES
+Raw Git text normalization disabled: YES
+Raw index bytes matched working-tree bytes: YES
+Derived dataset deterministic rebuild: PASS
+Targeted recovery publication tests: PASS
+Committed publication full regression: PASS
+Committed publication regression summary: 142 passed, 1 skipped in 214.47s (0:03:34)
+
+Interpretation constraint
+-------------------------
+The measured data-plane interruption was shorter than
+confirmed complete dual-tunnel control-plane recovery
+in all five formal runs.
+
+The two measurements use different definitions and
+sampling resolutions. Their difference is therefore
+not interpreted as an exact failover lead time.
+
+AWS modification during publication: NO
+Terraform modification during publication: NO
+SSH connection during publication: NO
+strongSwan restart during publication: NO
+
+============================================================
+End Final Repeated Recovery Dataset Publication Validation
+============================================================
