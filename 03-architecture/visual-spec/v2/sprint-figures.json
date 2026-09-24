@@ -1,0 +1,885 @@
+[
+  {
+    "id": "SPRINT-01",
+    "filename": "sprint-01-workstation-and-repository-readiness.drawio",
+    "title": "Sprint 01 \u2014 Workstation and Repository Readiness",
+    "subtitle": "Windows workstation setup, development tooling, version control and evidence-ready project structure",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-01-workstation-and-repository-readiness.png",
+    "panels": [
+      {
+        "title": "Local Workstation",
+        "bullets": [
+          "Windows 11 baseline",
+          "System and network checks"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Version Control",
+        "bullets": [
+          "Git repository",
+          "Private GitHub remote",
+          "Commit discipline"
+        ],
+        "color": "green",
+        "badge": "2"
+      },
+      {
+        "title": "Python & CLI Tooling",
+        "bullets": [
+          "Python environment",
+          "AWS CLI / Terraform readiness",
+          "VS Code workflow"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Project Structure",
+        "bullets": [
+          "Research folders",
+          "Evidence conventions",
+          "README baseline"
+        ],
+        "color": "orange",
+        "badge": "4"
+      },
+      {
+        "title": "Readiness",
+        "bullets": [
+          "Repeatable local setup",
+          "Environment documented"
+        ],
+        "color": "green",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-02",
+    "filename": "sprint-02-laboratory-validation-workflow.drawio",
+    "title": "Sprint 02 \u2014 Laboratory Baseline and Tool Validation",
+    "subtitle": "Validated workstation, local laboratory environment and controlled evidence capture before AWS implementation",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-02-laboratory-validation-workflow.png",
+    "panels": [
+      {
+        "title": "Lab Baseline",
+        "bullets": [
+          "Windows host and Ubuntu environment",
+          "Resource baseline"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Tools",
+        "bullets": [
+          "Python / Git / Terraform / AWS CLI checks",
+          "Version capture"
+        ],
+        "color": "green",
+        "badge": "2"
+      },
+      {
+        "title": "Local Connectivity",
+        "bullets": [
+          "Network baseline",
+          "Routing checks"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Pre-AWS Validation",
+        "bullets": [
+          "No cloud dependency",
+          "Repeatable local checks"
+        ],
+        "color": "orange",
+        "badge": "4"
+      },
+      {
+        "title": "Evidence Capture",
+        "bullets": [
+          "Terminal output",
+          "Documented results"
+        ],
+        "color": "red",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-03",
+    "filename": "sprint-03-aws-tooling-and-early-implementation.drawio",
+    "title": "Sprint 03 \u2014 AWS Tooling and Early Implementation",
+    "subtitle": "AWS CLI access, identity validation, cost controls and early infrastructure preparation",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-03-aws-tooling-and-early-implementation.png",
+    "panels": [
+      {
+        "title": "Environment",
+        "bullets": [
+          "Development environment readiness",
+          "Configuration checks"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "AWS CLI / IAM",
+        "bullets": [
+          "Authenticated CLI",
+          "Region validation",
+          "Least-privilege intent"
+        ],
+        "color": "purple",
+        "badge": "2"
+      },
+      {
+        "title": "Cost Controls",
+        "bullets": [
+          "Budget / billing awareness",
+          "Notification setup"
+        ],
+        "color": "orange",
+        "badge": "3"
+      },
+      {
+        "title": "AWS Services",
+        "bullets": [
+          "Early infrastructure checks",
+          "Service readiness"
+        ],
+        "color": "red",
+        "badge": "4"
+      },
+      {
+        "title": "Evidence",
+        "bullets": [
+          "Versioned outputs",
+          "Sanitised records"
+        ],
+        "color": "green",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-04",
+    "filename": "sprint-04-terraform-vpc-foundation.drawio",
+    "title": "Sprint 04 \u2014 Terraform VPC Foundation",
+    "subtitle": "Infrastructure-as-code foundation for the AWS network, private subnets, route tables and supporting components",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-04-terraform-vpc-foundation.png",
+    "panels": [
+      {
+        "title": "Terraform Code",
+        "bullets": [
+          "Providers and versions",
+          "Modules and variables"
+        ],
+        "color": "purple",
+        "badge": "1"
+      },
+      {
+        "title": "VPC Foundation",
+        "bullets": [
+          "VPC",
+          "Private subnets",
+          "Network boundaries"
+        ],
+        "color": "green",
+        "badge": "2"
+      },
+      {
+        "title": "Routing",
+        "bullets": [
+          "Route tables",
+          "Associations",
+          "Internet/VPN path preparation"
+        ],
+        "color": "blue",
+        "badge": "3"
+      },
+      {
+        "title": "Outputs & State",
+        "bullets": [
+          "Remote state discipline",
+          "Outputs and drift checks"
+        ],
+        "color": "orange",
+        "badge": "4"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-05",
+    "filename": "sprint-05-private-ec2-workload-architecture.drawio",
+    "title": "Sprint 05 \u2014 Private EC2 Workload Deployment",
+    "subtitle": "Deployment of a private EC2 workload, supporting security controls and validation checks",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-05-private-ec2-workload-architecture.png",
+    "panels": [
+      {
+        "title": "Customer Network",
+        "bullets": [
+          "Local workstation",
+          "Pre-VPN access context"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Private EC2",
+        "bullets": [
+          "Private subnet",
+          "No public application endpoint"
+        ],
+        "color": "green",
+        "badge": "2"
+      },
+      {
+        "title": "Security Controls",
+        "bullets": [
+          "Security groups",
+          "Restricted access"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Validation",
+        "bullets": [
+          "Terraform outputs",
+          "Instance state",
+          "Evidence capture"
+        ],
+        "color": "orange",
+        "badge": "4"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-06",
+    "filename": "sprint-06-site-to-site-vpn-architecture.drawio",
+    "title": "Sprint 06 \u2014 Site-to-Site VPN and Private Connectivity",
+    "subtitle": "Dual AWS Site-to-Site VPN configuration connecting the simulated on-premises gateway to the private AWS workload",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-06-site-to-site-vpn-architecture.png",
+    "panels": [
+      {
+        "title": "Customer Gateway",
+        "bullets": [
+          "Ubuntu strongSwan",
+          "Customer-side routing"
+        ],
+        "color": "orange",
+        "badge": "1"
+      },
+      {
+        "title": "Dual VPN Tunnels",
+        "bullets": [
+          "Tunnel 1",
+          "Tunnel 2",
+          "Encrypted IPsec"
+        ],
+        "color": "purple",
+        "badge": "2"
+      },
+      {
+        "title": "AWS VPN Endpoint",
+        "bullets": [
+          "Virtual Private Gateway",
+          "AWS-managed redundancy"
+        ],
+        "color": "blue",
+        "badge": "3"
+      },
+      {
+        "title": "Private Workload",
+        "bullets": [
+          "VPC private subnet",
+          "Private EC2 connectivity"
+        ],
+        "color": "green",
+        "badge": "4"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-07",
+    "filename": "sprint-07-controlled-vpn-recovery-and-reliability-flow.drawio",
+    "title": "Sprint 07 \u2014 Controlled Connectivity Disruption",
+    "subtitle": "Controlled disruption and recovery observation with retained evidence and reliability analysis",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-07-controlled-vpn-recovery-and-reliability-flow.png",
+    "panels": [
+      {
+        "title": "Healthy Baseline",
+        "bullets": [
+          "Both tunnels available",
+          "Connectivity confirmed"
+        ],
+        "color": "green",
+        "badge": "1"
+      },
+      {
+        "title": "Disruption Trigger",
+        "bullets": [
+          "Controlled customer-gateway action",
+          "Test boundary recorded"
+        ],
+        "color": "orange",
+        "badge": "2"
+      },
+      {
+        "title": "Short Interruption",
+        "bullets": [
+          "Data-plane probes",
+          "Observed interruption"
+        ],
+        "color": "red",
+        "badge": "3"
+      },
+      {
+        "title": "Tunnel Recovery",
+        "bullets": [
+          "Control-plane state restoration",
+          "Recovery timestamp"
+        ],
+        "color": "blue",
+        "badge": "4"
+      },
+      {
+        "title": "Validated Outcome",
+        "bullets": [
+          "Evidence retained",
+          "Limitations documented"
+        ],
+        "color": "purple",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-08",
+    "filename": "sprint-08-cloud-observability-architecture.drawio",
+    "title": "Sprint 08 \u2014 Monitoring, Logging and Observability",
+    "subtitle": "CloudWatch, tunnel state, logging and corroborating evidence for the hybrid environment",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-08-cloud-observability-architecture.png",
+    "panels": [
+      {
+        "title": "VPN Metrics",
+        "bullets": [
+          "Tunnel state",
+          "Operational metrics"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "CloudWatch Logs",
+        "bullets": [
+          "VPN logging",
+          "Event records"
+        ],
+        "color": "red",
+        "badge": "2"
+      },
+      {
+        "title": "Recovery Events",
+        "bullets": [
+          "Pre-failure / down / recovery evidence",
+          "Timestamp correlation"
+        ],
+        "color": "green",
+        "badge": "3"
+      },
+      {
+        "title": "Observability Summary",
+        "bullets": [
+          "AWS-side corroboration",
+          "Local evidence comparison"
+        ],
+        "color": "purple",
+        "badge": "4"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-09",
+    "filename": "sprint-09-aws-network-security-architecture.drawio",
+    "title": "Sprint 09 \u2014 Security Controls and Network Behaviour",
+    "subtitle": "Security groups, NACLs, encrypted tunnel paths and AWS-side flow evidence",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-09-aws-network-security-architecture.png",
+    "panels": [
+      {
+        "title": "AWS Network",
+        "bullets": [
+          "Private subnet",
+          "Private EC2"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Security Controls",
+        "bullets": [
+          "Security groups",
+          "Network ACLs"
+        ],
+        "color": "red",
+        "badge": "2"
+      },
+      {
+        "title": "Encrypted Tunnel",
+        "bullets": [
+          "Site-to-Site VPN",
+          "IPsec protection"
+        ],
+        "color": "green",
+        "badge": "3"
+      },
+      {
+        "title": "Customer Network",
+        "bullets": [
+          "Observed source behaviour",
+          "Controlled test traffic"
+        ],
+        "color": "teal",
+        "badge": "4"
+      },
+      {
+        "title": "Evidence",
+        "bullets": [
+          "VPC Flow Logs",
+          "Packet captures",
+          "Security findings"
+        ],
+        "color": "purple",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-10",
+    "filename": "sprint-10-hybrid-connectivity-performance-summary.drawio",
+    "title": "Sprint 10 \u2014 Repeated Latency and TCP Throughput",
+    "subtitle": "Repeated performance measurements across the two VPN tunnels with statistical comparison",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-10-hybrid-connectivity-performance-summary.png",
+    "panels": [
+      {
+        "title": "Test Path",
+        "bullets": [
+          "Simulated client",
+          "VPN tunnel selection",
+          "Private EC2 target"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Latency",
+        "bullets": [
+          "Repeated ICMP measurements",
+          "Per-run comparison"
+        ],
+        "color": "purple",
+        "badge": "2"
+      },
+      {
+        "title": "TCP Throughput",
+        "bullets": [
+          "64 MiB transfers",
+          "256 MiB transfers",
+          "Repeated runs"
+        ],
+        "color": "orange",
+        "badge": "3"
+      },
+      {
+        "title": "Findings",
+        "bullets": [
+          "Tunnel comparison",
+          "Variability",
+          "Evidence retained"
+        ],
+        "color": "green",
+        "badge": "4"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-11",
+    "filename": "sprint-11-aws-evidence-workflow.drawio",
+    "title": "Sprint 11 \u2014 Reproducibility, Resilience and AWS Cost",
+    "subtitle": "Infrastructure reproducibility, controlled operational recovery and measured AWS cost governance",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-11-aws-evidence-workflow.png",
+    "panels": [
+      {
+        "title": "EC2 Reproducibility",
+        "bullets": [
+          "AMI / configuration review",
+          "Infrastructure consistency"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Resilience Validation",
+        "bullets": [
+          "Service restart / recovery",
+          "Operational evidence"
+        ],
+        "color": "green",
+        "badge": "2"
+      },
+      {
+        "title": "AWS Cost Analysis",
+        "bullets": [
+          "Service spend",
+          "VPC / VPN contribution"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Evidence Outputs",
+        "bullets": [
+          "Cost summary",
+          "Reproducibility findings",
+          "Operational records"
+        ],
+        "color": "orange",
+        "badge": "4"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-12",
+    "filename": "sprint-12-traceable-evaluation-workflow.drawio",
+    "title": "Sprint 12 \u2014 Final Experimental Evaluation and Traceability",
+    "subtitle": "Final integrated evaluation linking experimental execution, evidence, analysis and dissertation-ready outputs",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-12-traceable-evaluation-workflow.png",
+    "panels": [
+      {
+        "title": "Experiment Scope",
+        "bullets": [
+          "Final evaluation dimensions",
+          "Controlled scope"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Performance Validation",
+        "bullets": [
+          "Latency",
+          "TCP",
+          "UDP"
+        ],
+        "color": "green",
+        "badge": "2"
+      },
+      {
+        "title": "Security & Monitoring",
+        "bullets": [
+          "Controls",
+          "Flow evidence",
+          "Observability"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Cost & Analysis",
+        "bullets": [
+          "Measured cost",
+          "Analytical synthesis"
+        ],
+        "color": "orange",
+        "badge": "4"
+      },
+      {
+        "title": "Dissertation Outputs",
+        "bullets": [
+          "Traceability",
+          "Findings",
+          "Conclusion"
+        ],
+        "color": "green",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-13",
+    "filename": "sprint-13-from-statistics-to-dissertation.drawio",
+    "title": "Sprint 13 \u2014 Statistical Results and Dissertation Transition",
+    "subtitle": "Descriptive statistics, interpreted findings and transition from raw results into dissertation writing",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-13-from-statistics-to-dissertation.png",
+    "panels": [
+      {
+        "title": "Descriptive Statistics",
+        "bullets": [
+          "Mean / median / SD",
+          "Per-dimension summaries"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Validity",
+        "bullets": [
+          "Dataset checks",
+          "Limitations",
+          "Interpretation boundaries"
+        ],
+        "color": "green",
+        "badge": "2"
+      },
+      {
+        "title": "Analysis & Discussion",
+        "bullets": [
+          "Compare dimensions",
+          "Connect findings to RQ"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Dissertation Transition",
+        "bullets": [
+          "Figures and tables",
+          "Chapter integration"
+        ],
+        "color": "orange",
+        "badge": "4"
+      },
+      {
+        "title": "Chapter Outputs",
+        "bullets": [
+          "Results narrative",
+          "Analysis narrative"
+        ],
+        "color": "green",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-14",
+    "filename": "sprint-14-analytical-synthesis-across-aws-dimensions.drawio",
+    "title": "Sprint 14 \u2014 Cross-Dimensional Analytical Synthesis",
+    "subtitle": "Integrated synthesis across performance, reliability, security, cost and reproducibility",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-14-analytical-synthesis-across-aws-dimensions.png",
+    "panels": [
+      {
+        "title": "Performance",
+        "bullets": [
+          "Latency",
+          "TCP / UDP behaviour"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Reliability",
+        "bullets": [
+          "Recovery evidence",
+          "Redundancy limitations"
+        ],
+        "color": "green",
+        "badge": "2"
+      },
+      {
+        "title": "Security",
+        "bullets": [
+          "Private connectivity",
+          "Observed controls"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Cost",
+        "bullets": [
+          "Measured spend",
+          "Operational efficiency"
+        ],
+        "color": "orange",
+        "badge": "4"
+      },
+      {
+        "title": "Reproducibility",
+        "bullets": [
+          "IaC",
+          "Automation",
+          "Evidence chain"
+        ],
+        "color": "red",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-15",
+    "filename": "sprint-15-automation-pipeline.drawio",
+    "title": "Sprint 15 \u2014 Automation and Rebuild Validation",
+    "subtitle": "Automation pipeline, deterministic rebuild validation and reproducible publication outputs",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-15-automation-pipeline.png",
+    "panels": [
+      {
+        "title": "IaC Configuration",
+        "bullets": [
+          "Terraform configuration",
+          "Environment definitions"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Validation & Code Checks",
+        "bullets": [
+          "Syntax / validation",
+          "Repository checks"
+        ],
+        "color": "green",
+        "badge": "2"
+      },
+      {
+        "title": "Automated Analysis",
+        "bullets": [
+          "Python processing",
+          "Statistical calculations"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Reproducible Tables & Figures",
+        "bullets": [
+          "Generated summaries",
+          "Charts and reports"
+        ],
+        "color": "orange",
+        "badge": "4"
+      },
+      {
+        "title": "Evidence Artefacts",
+        "bullets": [
+          "Validation logs",
+          "Publication evidence"
+        ],
+        "color": "green",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-16",
+    "filename": "sprint-16-evidence-gap-recorded.drawio",
+    "title": "Sprint 16 \u2014 Evidence Gap Recorded",
+    "subtitle": "Known evidence limitation identified, explicitly recorded and retained as part of the research audit trail",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-16-evidence-gap-recorded.png",
+    "panels": [
+      {
+        "title": "Evidence Review",
+        "bullets": [
+          "Inspect available artefacts",
+          "Check traceability"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Evidence Gap",
+        "bullets": [
+          "Identify missing or incomplete evidence",
+          "Do not infer unsupported findings"
+        ],
+        "color": "red",
+        "badge": "2"
+      },
+      {
+        "title": "Sprint Record",
+        "bullets": [
+          "Document the gap",
+          "Preserve context"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Scope Decision",
+        "bullets": [
+          "Avoid unsupported reconstruction",
+          "Maintain research integrity"
+        ],
+        "color": "orange",
+        "badge": "4"
+      },
+      {
+        "title": "Limitation",
+        "bullets": [
+          "Record in methodology / limitations",
+          "Retain transparency"
+        ],
+        "color": "green",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "SPRINT-17",
+    "filename": "sprint-17-udp-evaluation-flow.drawio",
+    "title": "Sprint 17 \u2014 UDP Evaluation",
+    "subtitle": "UDP testing, integrity verification with SHA-256 and final reproducibility-oriented integration",
+    "reference_png": "03-architecture/exports/png/sprints/sprint-17-udp-evaluation-flow.png",
+    "panels": [
+      {
+        "title": "UDP Validation",
+        "bullets": [
+          "Preflight checks",
+          "iperf3 UDP testing"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Packet Loss & Jitter",
+        "bullets": [
+          "10 / 50 / 100 Mbps rates",
+          "Repeated measurements"
+        ],
+        "color": "green",
+        "badge": "2"
+      },
+      {
+        "title": "SHA-256 Integrity",
+        "bullets": [
+          "Sanitisation manifest",
+          "File integrity validation"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Final Results",
+        "bullets": [
+          "Processed dataset",
+          "Statistical summary"
+        ],
+        "color": "orange",
+        "badge": "4"
+      },
+      {
+        "title": "Dissertation Integration",
+        "bullets": [
+          "Charts",
+          "Findings",
+          "Reproducibility evidence"
+        ],
+        "color": "red",
+        "badge": "5"
+      }
+    ]
+  }
+]

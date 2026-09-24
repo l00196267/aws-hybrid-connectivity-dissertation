@@ -1,0 +1,225 @@
+[
+  {
+    "id": "DISCUSSION-SYNTHESIS",
+    "filename": "cross-dimensional-results-summary.drawio",
+    "title": "Cross-Dimensional Results Summary",
+    "subtitle": "Integrated summary across the five dissertation evaluation dimensions",
+    "kind": "columns",
+    "reference_png": "08-dissertation/figures/discussion/cross-dimensional-results-summary.png",
+    "target_group": "discussion",
+    "panels": [
+      {
+        "title": "Performance",
+        "bullets": [
+          "Latency",
+          "TCP",
+          "UDP"
+        ],
+        "color": "blue",
+        "badge": "P"
+      },
+      {
+        "title": "Reliability",
+        "bullets": [
+          "Controlled recovery",
+          "Repeated observations"
+        ],
+        "color": "orange",
+        "badge": "R"
+      },
+      {
+        "title": "Security",
+        "bullets": [
+          "Private connectivity",
+          "Network controls"
+        ],
+        "color": "red",
+        "badge": "S"
+      },
+      {
+        "title": "Cost",
+        "bullets": [
+          "Measured AWS spend",
+          "VPN cost contribution"
+        ],
+        "color": "green",
+        "badge": "C"
+      },
+      {
+        "title": "Reproducibility",
+        "bullets": [
+          "Terraform",
+          "Automation",
+          "Evidence validation"
+        ],
+        "color": "purple",
+        "badge": "R"
+      }
+    ]
+  },
+  {
+    "id": "DISCUSSION-HEALTH",
+    "filename": "aws-health-observational-reliability-event.drawio",
+    "title": "AWS Health Observational Reliability Event",
+    "subtitle": "Provider-initiated tunnel endpoint replacement retained as observational evidence outside the controlled recovery dataset",
+    "kind": "flow",
+    "reference_png": "08-dissertation/figures/discussion/aws-health-observational-reliability-event.png",
+    "target_group": "discussion",
+    "steps": [
+      {
+        "title": "Dual-Tunnel Baseline",
+        "bullets": [
+          "Two-tunnel architecture available"
+        ],
+        "color": "green",
+        "badge": "1"
+      },
+      {
+        "title": "AWS Health Event",
+        "bullets": [
+          "Temporary redundancy loss reported"
+        ],
+        "color": "orange",
+        "badge": "2"
+      },
+      {
+        "title": "Endpoint Replacement",
+        "bullets": [
+          "One tunnel endpoint replaced by AWS"
+        ],
+        "color": "red",
+        "badge": "3"
+      },
+      {
+        "title": "Alternate Tunnel",
+        "bullets": [
+          "Alternate tunnel reported unaffected"
+        ],
+        "color": "blue",
+        "badge": "4"
+      },
+      {
+        "title": "Redundancy Restored",
+        "bullets": [
+          "Event retained as observational evidence"
+        ],
+        "color": "purple",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "METHODOLOGY-TIMELINE",
+    "filename": "dissertation-methodology-and-experiment-timeline.drawio",
+    "title": "Dissertation Methodology and Experiment Timeline",
+    "subtitle": "From research design through implementation, controlled testing, analysis and dissertation integration",
+    "kind": "flow",
+    "reference_png": "08-dissertation/figures/methodology/dissertation-methodology-and-experiment-timeline.png",
+    "target_group": "methodology",
+    "steps": [
+      {
+        "title": "Research Design",
+        "bullets": [
+          "RQ, aim, objectives and scope"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Implementation",
+        "bullets": [
+          "Terraform",
+          "Ubuntu customer gateway",
+          "AWS hybrid environment"
+        ],
+        "color": "green",
+        "badge": "2"
+      },
+      {
+        "title": "Controlled Testing",
+        "bullets": [
+          "Performance",
+          "Reliability",
+          "Security",
+          "Cost"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Processing & Validation",
+        "bullets": [
+          "Python",
+          "Statistics",
+          "Integrity checks"
+        ],
+        "color": "orange",
+        "badge": "4"
+      },
+      {
+        "title": "Analysis & Publication",
+        "bullets": [
+          "Cross-dimensional analysis",
+          "Dissertation figures and findings"
+        ],
+        "color": "red",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "FUTURE-PROXMOX",
+    "filename": "aws-to-proxmox-future-work-roadmap.drawio",
+    "title": "Future Work \u2014 AWS Dissertation to Proxmox Hybrid Laboratory",
+    "subtitle": "Extending the validated AWS hybrid-connectivity research into a broader HCT / Proxmox multi-platform laboratory",
+    "kind": "flow",
+    "reference_png": "08-dissertation/figures/future-work/aws-to-proxmox-future-work-roadmap.png",
+    "target_group": "future-work",
+    "steps": [
+      {
+        "title": "HCT / Proxmox Foundation",
+        "bullets": [
+          "Proxmox VE",
+          "pfSense / OPNsense",
+          "VLANs",
+          "VMs / storage / backup"
+        ],
+        "color": "blue",
+        "badge": "1"
+      },
+      {
+        "title": "Dissertation Integration",
+        "bullets": [
+          "AWS Site-to-Site VPN",
+          "Terraform",
+          "Performance / recovery tests",
+          "Monitoring"
+        ],
+        "color": "green",
+        "badge": "2"
+      },
+      {
+        "title": "Advanced Expansion",
+        "bullets": [
+          "Multi-cloud comparison",
+          "BGP / dynamic routing",
+          "Kubernetes / K3s",
+          "Ansible / observability"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Research & Portfolio Outputs",
+        "bullets": [
+          "DR / resilience",
+          "Cost benchmarking",
+          "Future dissertation work",
+          "SRE / cloud portfolio"
+        ],
+        "color": "orange",
+        "badge": "4"
+      }
+    ]
+  }
+]

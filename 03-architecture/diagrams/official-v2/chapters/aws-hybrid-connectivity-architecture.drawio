@@ -1,0 +1,150 @@
+<mxfile host="Electron" agent="AWS Dissertation Visual System V2" pages="2">
+  <diagram id="editable" name="Editable Reconstruction">
+    <mxGraphModel dx="1664" dy="989" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=28;fontColor=#232F3E;fontStyle=1;" value="&lt;b&gt;Evaluated AWS Hybrid Connectivity Architecture&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="1460" x="70" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#5F6B7A;" value="Simulated on-premises environment connected to a private AWS workload through dual Site-to-Site VPN tunnels" vertex="1">
+          <mxGeometry height="34" width="1460" x="70" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" parent="1" style="shape=rectangle;fillColor=#FF9900;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="3" width="1460" x="70" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="node0" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fontSize=12;fillColor=#F5F7F8;strokeColor=#5F6B7A;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&#39;font-size:15px&#39;&gt;&lt;b&gt;Windows Workstation&lt;/b&gt;&lt;/div&gt;&lt;div style=&#39;font-size:11px;margin-top:6px&#39;&gt;Research workstation&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="155" x="90" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="nodebadge0" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;fillColor=#5F6B7A;strokeColor=#5F6B7A;fontColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry height="28" width="28" x="98" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="group0" parent="1" style="rounded=1;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#232F3E;strokeColor=#232F3E;fontColor=#FFFFFF;" value="Simulated On-Premises" vertex="1">
+          <mxGeometry height="24" width="155" x="90" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="node1" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fontSize=12;fillColor=#FFF3E5;strokeColor=#E07911;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;Ubuntu Customer Gateway&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;margin-top:6px&quot;&gt;strongSwan / routing&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="155" x="230.55555555555554" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="nodebadge1" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;fillColor=#E07911;strokeColor=#E07911;fontColor=#FFFFFF;" value="2" vertex="1">
+          <mxGeometry height="28" width="28" x="238.55555555555554" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="group1" parent="1" style="rounded=1;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#232F3E;strokeColor=#232F3E;fontColor=#FFFFFF;" value="Simulated On-Premises" vertex="1">
+          <mxGeometry height="24" width="155" x="230.99555555555554" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="node2" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fontSize=12;fillColor=#F5F7F8;strokeColor=#5F6B7A;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&#39;font-size:15px&#39;&gt;&lt;b&gt;Public Internet&lt;/b&gt;&lt;/div&gt;&lt;div style=&#39;font-size:11px;margin-top:6px&#39;&gt;Encrypted IPsec transport&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="155" x="371.1111111111111" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="nodebadge2" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;fillColor=#5F6B7A;strokeColor=#5F6B7A;fontColor=#FFFFFF;" value="3" vertex="1">
+          <mxGeometry height="28" width="28" x="379.1111111111111" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="node3" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fontSize=12;fillColor=#F1ECFE;strokeColor=#8D5CF6;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&#39;font-size:15px&#39;&gt;&lt;b&gt;VPN Tunnel 1&lt;/b&gt;&lt;/div&gt;&lt;div style=&#39;font-size:11px;margin-top:6px&#39;&gt;Primary measured path&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="155" x="539.9966666666667" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="nodebadge3" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;fillColor=#8D5CF6;strokeColor=#8D5CF6;fontColor=#FFFFFF;" value="4" vertex="1">
+          <mxGeometry height="28" width="28" x="549.9966666666668" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="node4" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fontSize=12;fillColor=#F1ECFE;strokeColor=#8D5CF6;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&#39;font-size:15px&#39;&gt;&lt;b&gt;VPN Tunnel 2&lt;/b&gt;&lt;/div&gt;&lt;div style=&#39;font-size:11px;margin-top:6px&#39;&gt;Alternate measured path&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="155" x="694.9922222222222" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="nodebadge4" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;fillColor=#8D5CF6;strokeColor=#8D5CF6;fontColor=#FFFFFF;" value="5" vertex="1">
+          <mxGeometry height="28" width="28" x="700.0022222222221" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="node5" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fontSize=12;fillColor=#F1ECFE;strokeColor=#8D5CF6;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&#39;font-size:15px&#39;&gt;&lt;b&gt;Virtual Private Gateway&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="155" x="807.2177777777779" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="nodebadge5" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;fillColor=#8D5CF6;strokeColor=#8D5CF6;fontColor=#FFFFFF;" value="6" vertex="1">
+          <mxGeometry height="28" width="28" x="819.9977777777779" y="573" as="geometry" />
+        </mxCell>
+        <mxCell id="group5" parent="1" style="rounded=1;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#232F3E;strokeColor=#232F3E;fontColor=#FFFFFF;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="24" width="155" x="807.2177777777779" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="node6" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fontSize=12;fillColor=#EAF4FB;strokeColor=#147EBA;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&#39;font-size:15px&#39;&gt;&lt;b&gt;Amazon VPC&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="155" x="933.3333333333334" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="nodebadge6" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;fillColor=#147EBA;strokeColor=#147EBA;fontColor=#FFFFFF;" value="7" vertex="1">
+          <mxGeometry height="28" width="28" x="941.3333333333334" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="group6" parent="1" style="rounded=1;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#232F3E;strokeColor=#232F3E;fontColor=#FFFFFF;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="24" width="155" x="933.3333333333334" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="node7" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fontSize=12;fillColor=#E5F6F6;strokeColor=#007A7A;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&#39;font-size:15px&#39;&gt;&lt;b&gt;Private Subnet&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="155" x="1059.4488888888889" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="nodebadge7" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;fillColor=#007A7A;strokeColor=#007A7A;fontColor=#FFFFFF;" value="8" vertex="1">
+          <mxGeometry height="28" width="28" x="1060.328888888889" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="group7" parent="1" style="rounded=1;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#232F3E;strokeColor=#232F3E;fontColor=#FFFFFF;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="24" width="155" x="1060.328888888889" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="node8" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fontSize=12;fillColor=#FFF3E5;strokeColor=#E07911;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&#39;font-size:15px&#39;&gt;&lt;b&gt;Private EC2 Workload&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="155" x="1214.4444444444443" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="nodebadge8" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;fillColor=#E07911;strokeColor=#E07911;fontColor=#FFFFFF;" value="9" vertex="1">
+          <mxGeometry height="28" width="28" x="1222.4444444444443" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="group8" parent="1" style="rounded=1;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#232F3E;strokeColor=#232F3E;fontColor=#FFFFFF;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="24" width="155" x="1214.4444444444443" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="node9" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;fontSize=12;fillColor=#EAF7E7;strokeColor=#1D8102;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:15px&quot;&gt;&lt;b&gt;CloudWatch / AWS Health&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;margin-top:6px&quot;&gt;Observability evidence&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="155" x="1400" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="nodebadge9" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=1;fillColor=#1D8102;strokeColor=#1D8102;fontColor=#FFFFFF;" value="10" vertex="1">
+          <mxGeometry height="28" width="28" x="1410" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="group9" parent="1" style="rounded=1;html=1;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fillColor=#232F3E;strokeColor=#232F3E;fontColor=#FFFFFF;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="24" width="155" x="1410" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="netedge0" edge="1" parent="1" source="node0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7A869A;endArrow=block;endFill=1;" target="node1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="netedge1" edge="1" parent="1" source="node1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7A869A;endArrow=block;endFill=1;" target="node2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="netedge2" edge="1" parent="1" source="node2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7A869A;endArrow=block;endFill=1;" target="node3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="netedge3" edge="1" parent="1" source="node2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7A869A;endArrow=block;endFill=1;" target="node4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="netedge4" edge="1" parent="1" source="node3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7A869A;endArrow=block;endFill=1;" target="node5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="netedge5" edge="1" parent="1" source="node4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7A869A;endArrow=block;endFill=1;" target="node5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="netedge6" edge="1" parent="1" source="node5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7A869A;endArrow=block;endFill=1;" target="node6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="netedge7" edge="1" parent="1" source="node6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7A869A;endArrow=block;endFill=1;" target="node7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="netedge8" edge="1" parent="1" source="node7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7A869A;endArrow=block;endFill=1;" target="node8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="netedge9" edge="1" parent="1" source="node8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7A869A;endArrow=block;endFill=1;" target="node9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;html=1;align=center;verticalAlign=middle;fontSize=13;fillColor=#FFFFFF;strokeColor=#C7D1DB;fontColor=#232F3E;" value="&lt;b&gt;Connection flow:&lt;/b&gt; editable vector nodes represent the evaluated logical path. Canonical visual styling remains the approved PNG reference." vertex="1">
+          <mxGeometry height="62" width="1080" x="266.56" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" style="rounded=1;html=1;align=center;verticalAlign=middle;fontSize=11;fillColor=#F5F7F8;strokeColor=#C7D1DB;fontColor=#5F6B7A;" value="&lt;b&gt;Editable companion source&lt;/b&gt; &amp;nbsp;|&amp;nbsp; Canonical approved PNG: 03-architecture/exports/png/chapters/aws-hybrid-connectivity-architecture.png &amp;nbsp;|&amp;nbsp; Do not replace publication PNG until visual review passes." vertex="1">
+          <mxGeometry height="32" width="1460" x="70" y="838" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="reference" name="Reference &amp; Publication Policy">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="meta_title" value="&lt;b&gt;Approved PNG Reference &amp; Source Policy&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=26;fontColor=#232F3E;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="80" width="1400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="meta" value="&lt;b&gt;Asset ID:&lt;/b&gt; ARCH-01&lt;br&gt;&lt;b&gt;Canonical PNG:&lt;/b&gt; 03-architecture/exports/png/chapters/aws-hybrid-connectivity-architecture.png&lt;br&gt;&lt;br&gt;&lt;b&gt;Policy&lt;/b&gt;&lt;br&gt;• The canonical PNG is preserved byte-for-byte and remains the publication reference.&lt;br&gt;• This Draw.io file is an editable companion source, not an automatic replacement.&lt;br&gt;• Replacement is allowed only after side-by-side visual review confirms equal or better quality.&lt;br&gt;• Scientific metrics must remain traceable to validated datasets and scripts.&lt;br&gt;• No sensitive AWS identifiers, public tunnel IPs, private target IPs or credentials are embedded." style="rounded=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=24;fontSize=15;fillColor=#F5F7F8;strokeColor=#147EBA;strokeWidth=2;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="230" y="210" width="1140" height="420" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

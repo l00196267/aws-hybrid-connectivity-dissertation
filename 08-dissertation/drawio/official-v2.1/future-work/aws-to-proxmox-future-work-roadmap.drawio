@@ -1,0 +1,55 @@
+<mxfile host="Electron" agent="AWS Dissertation Visual System V2.1">
+  <diagram id="editable-v21" name="Editable Reconstruction V2.1">
+    <mxGraphModel dx="1488" dy="885" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=28;fontColor=#232F3E;fontStyle=1;" value="&lt;b&gt;Future Work — From AWS VPN Evaluation to a Broader Hybrid Laboratory&lt;/b&gt;" vertex="1">
+          <mxGeometry height="52" width="1460" x="70" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontColor=#5F6B7A;" value="Proposed extension of the validated dissertation environment into a wider HCT / Proxmox research platform" vertex="1">
+          <mxGeometry height="34" width="1460" x="70" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="title_rule" parent="1" style="shape=rectangle;fillColor=#FF9900;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="3" width="1460" x="70" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="card0" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=22;fontSize=13;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#147EBA;strokeWidth=2;" value="&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;HCT / Proxmox Foundation&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top: 14px;&quot;&gt;&lt;ul style=&quot;&quot;&gt;&lt;li style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Proxmox VE&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Virtual networking and segmentation&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Storage / HA / backup&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Reusable lab foundation&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="350" width="348" x="55" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="card_badge0" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fillColor=#147EBA;strokeColor=#147EBA;fontColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry height="44" width="44" x="75" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="future_edge0" edge="1" parent="1" source="card0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=3;strokeColor=#5F6B7A;endArrow=block;endFill=1;" target="card1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="card1" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=22;fontSize=13;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#1D8102;strokeWidth=2;" value="&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;Validated AWS Baseline&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top: 14px;&quot;&gt;&lt;ul style=&quot;&quot;&gt;&lt;li style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;AWS Site-to-Site VPN&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Terraform infrastructure as code&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Performance and recovery tests&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Monitoring and evidence&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="350" width="348" x="431" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="card_badge1" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fillColor=#1D8102;strokeColor=#1D8102;fontColor=#FFFFFF;" value="2" vertex="1">
+          <mxGeometry height="44" width="44" x="451" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="future_edge1" edge="1" parent="1" source="card1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=3;strokeColor=#5F6B7A;endArrow=block;endFill=1;" target="card2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="card2" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=22;fontSize=13;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#8D5CF6;strokeWidth=2;" value="&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;Proposed Advanced Expansion&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top: 14px;&quot;&gt;&lt;ul style=&quot;&quot;&gt;&lt;li style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Dynamic routing / BGP&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Kubernetes / K3s&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Ansible automation&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Multi-cloud comparison&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="350" width="348" x="807" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="card_badge2" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fillColor=#8D5CF6;strokeColor=#8D5CF6;fontColor=#FFFFFF;" value="3" vertex="1">
+          <mxGeometry height="44" width="44" x="827" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="future_edge2" edge="1" parent="1" source="card2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=3;strokeColor=#5F6B7A;endArrow=block;endFill=1;" target="card3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="card3" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=22;fontSize=13;fontColor=#232F3E;fillColor=#FFFFFF;strokeColor=#FF9900;strokeWidth=2;" value="&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size:18px&quot;&gt;&lt;b&gt;Future Evaluation &amp;amp; Research Outputs&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top: 14px;&quot;&gt;&lt;ul style=&quot;&quot;&gt;&lt;li style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Resilience and disaster recovery&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Cost benchmarking&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Operational observability&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Further HCT / dissertation research&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="350" width="348" x="1183" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="card_badge3" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fillColor=#FF9900;strokeColor=#FF9900;fontColor=#FFFFFF;" value="4" vertex="1">
+          <mxGeometry height="44" width="44" x="1203" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="future_note" parent="1" style="rounded=1;arcSize=6;html=1;align=center;verticalAlign=middle;fontSize=14;fillColor=#F7F9FA;strokeColor=#B8C4CE;fontColor=#232F3E;" value="&lt;b&gt;Future-work status:&lt;/b&gt; proposed extensions only — not part of the controlled AWS dissertation dataset." vertex="1">
+          <mxGeometry height="60" width="1050" x="275" y="625" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

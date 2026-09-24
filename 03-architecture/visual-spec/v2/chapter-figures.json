@@ -1,0 +1,821 @@
+[
+  {
+    "id": "ARCH-OVERVIEW",
+    "filename": "aws-hybrid-connectivity-overview.drawio",
+    "title": "Presentation Architecture Overview",
+    "subtitle": "AWS hybrid connectivity at a glance",
+    "kind": "network",
+    "reference_png": "03-architecture/exports/png/chapters/aws-hybrid-connectivity-overview.png",
+    "nodes": [
+      {
+        "label": "Clients / Servers",
+        "color": "gray",
+        "group": "Customer Network",
+        "sublabel": "Simulated on-premises workload"
+      },
+      {
+        "label": "Customer Gateway",
+        "color": "purple",
+        "group": "Customer Network"
+      },
+      {
+        "label": "Public Internet",
+        "color": "gray",
+        "sublabel": "Encrypted IPsec VPN path"
+      },
+      {
+        "label": "Virtual Private Gateway",
+        "color": "purple",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Amazon VPC",
+        "color": "blue",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Private Subnet",
+        "color": "teal",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Amazon EC2",
+        "color": "orange",
+        "group": "AWS Cloud",
+        "sublabel": "Private workload"
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "ARCH-01",
+    "filename": "aws-hybrid-connectivity-architecture.drawio",
+    "title": "Evaluated AWS Hybrid Connectivity Architecture",
+    "subtitle": "Simulated on-premises environment connected to a private AWS workload through dual Site-to-Site VPN tunnels",
+    "kind": "network",
+    "reference_png": "03-architecture/exports/png/chapters/aws-hybrid-connectivity-architecture.png",
+    "nodes": [
+      {
+        "label": "Windows Workstation",
+        "color": "gray",
+        "group": "Simulated On-Premises",
+        "sublabel": "Research workstation"
+      },
+      {
+        "label": "Ubuntu Customer Gateway",
+        "color": "orange",
+        "group": "Simulated On-Premises",
+        "sublabel": "strongSwan / routing"
+      },
+      {
+        "label": "Public Internet",
+        "color": "gray",
+        "sublabel": "Encrypted IPsec transport"
+      },
+      {
+        "label": "VPN Tunnel 1",
+        "color": "purple",
+        "sublabel": "Primary measured path"
+      },
+      {
+        "label": "VPN Tunnel 2",
+        "color": "purple",
+        "sublabel": "Alternate measured path"
+      },
+      {
+        "label": "Virtual Private Gateway",
+        "color": "purple",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Amazon VPC",
+        "color": "blue",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Private Subnet",
+        "color": "teal",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Private EC2 Workload",
+        "color": "orange",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "CloudWatch / AWS Health",
+        "color": "green",
+        "group": "AWS Cloud",
+        "sublabel": "Observability evidence"
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ]
+    ]
+  },
+  {
+    "id": "ARCH-02",
+    "filename": "aws-research-evaluation-framework.drawio",
+    "title": "Research Evaluation Framework",
+    "subtitle": "Research question mapped to performance, reliability, security, cost and reproducibility",
+    "kind": "columns",
+    "reference_png": "03-architecture/exports/png/chapters/aws-research-evaluation-framework.png",
+    "panels": [
+      {
+        "title": "Performance",
+        "bullets": [
+          "Latency",
+          "TCP throughput",
+          "UDP throughput / jitter / loss"
+        ],
+        "color": "blue",
+        "badge": "P"
+      },
+      {
+        "title": "Reliability",
+        "bullets": [
+          "Controlled interruption",
+          "Recovery timing",
+          "Repeated recovery runs"
+        ],
+        "color": "orange",
+        "badge": "R"
+      },
+      {
+        "title": "Security",
+        "bullets": [
+          "Private addressing",
+          "Encrypted IPsec",
+          "Security controls and evidence"
+        ],
+        "color": "red",
+        "badge": "S"
+      },
+      {
+        "title": "Cost",
+        "bullets": [
+          "Measured AWS spend",
+          "VPN cost contribution",
+          "Operational cost context"
+        ],
+        "color": "green",
+        "badge": "C"
+      },
+      {
+        "title": "Reproducibility",
+        "bullets": [
+          "Terraform",
+          "Scripts and retained evidence",
+          "Repeatable analysis"
+        ],
+        "color": "purple",
+        "badge": "R"
+      }
+    ]
+  },
+  {
+    "id": "ARCH-03",
+    "filename": "hybrid-connectivity-option-landscape.drawio",
+    "title": "Hybrid Connectivity Option Landscape",
+    "subtitle": "Comparison context for private connectivity options between on-premises networks and AWS",
+    "kind": "columns",
+    "reference_png": "03-architecture/exports/png/chapters/hybrid-connectivity-option-landscape.png",
+    "panels": [
+      {
+        "title": "Site-to-Site VPN",
+        "bullets": [
+          "Encrypted IPsec connectivity",
+          "Internet transport",
+          "Selected for this dissertation"
+        ],
+        "color": "purple",
+        "badge": "VPN"
+      },
+      {
+        "title": "Direct Connect",
+        "bullets": [
+          "Dedicated connectivity",
+          "Predictable private path",
+          "Higher operational commitment"
+        ],
+        "color": "blue",
+        "badge": "DX"
+      },
+      {
+        "title": "Transit Gateway",
+        "bullets": [
+          "Hub-and-spoke connectivity",
+          "Centralised routing",
+          "Useful at larger scale"
+        ],
+        "color": "green",
+        "badge": "TGW"
+      },
+      {
+        "title": "Multi-Cloud / SD-WAN",
+        "bullets": [
+          "Cross-provider connectivity",
+          "Policy-driven routing",
+          "Future extension"
+        ],
+        "color": "gray",
+        "badge": "MC"
+      }
+    ]
+  },
+  {
+    "id": "ARCH-04",
+    "filename": "dual-tunnel-site-to-site-vpn-concept.drawio",
+    "title": "Dual-Tunnel Site-to-Site VPN Concept",
+    "subtitle": "AWS-managed redundancy and the distinction between service availability and complete tunnel restoration",
+    "kind": "network",
+    "reference_png": "03-architecture/exports/png/chapters/dual-tunnel-site-to-site-vpn-concept.png",
+    "nodes": [
+      {
+        "label": "Customer Gateway",
+        "color": "orange",
+        "group": "On-Premises"
+      },
+      {
+        "label": "VPN Tunnel 1",
+        "color": "purple",
+        "sublabel": "Encrypted IPsec path"
+      },
+      {
+        "label": "VPN Tunnel 2",
+        "color": "purple",
+        "sublabel": "Encrypted IPsec path"
+      },
+      {
+        "label": "Virtual Private Gateway",
+        "color": "blue",
+        "group": "AWS"
+      },
+      {
+        "label": "Private AWS Workload",
+        "color": "teal",
+        "group": "AWS"
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "ARCH-05",
+    "filename": "evidence-to-results-reproducibility-flow.drawio",
+    "title": "Evidence-to-Results Reproducibility Flow",
+    "subtitle": "Controlled tests \u2192 retained evidence \u2192 processing \u2192 validation \u2192 dissertation integration",
+    "kind": "flow",
+    "reference_png": "03-architecture/exports/png/chapters/evidence-to-results-reproducibility-flow.png",
+    "steps": [
+      {
+        "title": "Controlled Test",
+        "bullets": [
+          "Connectivity, performance, security or recovery test"
+        ],
+        "color": "orange",
+        "badge": "1"
+      },
+      {
+        "title": "Retained Evidence",
+        "bullets": [
+          "Logs, JSON, screenshots, terminal output"
+        ],
+        "color": "red",
+        "badge": "2"
+      },
+      {
+        "title": "Processing",
+        "bullets": [
+          "Python parsers and statistical transformation"
+        ],
+        "color": "purple",
+        "badge": "3"
+      },
+      {
+        "title": "Validation",
+        "bullets": [
+          "Dataset checks, hashes and review"
+        ],
+        "color": "green",
+        "badge": "4"
+      },
+      {
+        "title": "Publication",
+        "bullets": [
+          "Tables, charts, findings and discussion"
+        ],
+        "color": "blue",
+        "badge": "5"
+      }
+    ]
+  },
+  {
+    "id": "ARCH-06",
+    "filename": "final-test-strategy-mapped-to-research-dimensions.drawio",
+    "title": "Final Test Strategy Mapped to the Research Dimensions",
+    "subtitle": "Repeated measurements and controlled recovery testing mapped to the dissertation dimensions",
+    "kind": "columns",
+    "reference_png": "03-architecture/exports/png/chapters/final-test-strategy-mapped-to-research-dimensions.png",
+    "panels": [
+      {
+        "title": "Performance",
+        "bullets": [
+          "Repeated latency measurements",
+          "TCP transfer tests",
+          "UDP throughput, jitter and loss"
+        ],
+        "color": "blue",
+        "badge": "P"
+      },
+      {
+        "title": "Reliability",
+        "bullets": [
+          "Controlled customer-gateway disruption",
+          "Repeated recovery observations",
+          "Data-plane and control-plane timing"
+        ],
+        "color": "orange",
+        "badge": "R"
+      },
+      {
+        "title": "Security",
+        "bullets": [
+          "Private network exposure review",
+          "Security groups / NACL context",
+          "Observability correlation"
+        ],
+        "color": "red",
+        "badge": "S"
+      },
+      {
+        "title": "Cost & Reproducibility",
+        "bullets": [
+          "Measured AWS cost",
+          "Terraform and automation",
+          "Evidence traceability"
+        ],
+        "color": "green",
+        "badge": "C"
+      }
+    ]
+  },
+  {
+    "id": "ARCH-07",
+    "filename": "aws-infrastructure-architecture-diagram.drawio",
+    "title": "Implemented AWS Infrastructure Architecture",
+    "subtitle": "Infrastructure as code, simulated on-premises gateway, dual VPN connectivity, observability and private workload",
+    "kind": "network",
+    "reference_png": "03-architecture/exports/png/chapters/aws-infrastructure-architecture-diagram.png",
+    "nodes": [
+      {
+        "label": "Terraform / AWS CLI",
+        "color": "purple",
+        "group": "Infrastructure as Code"
+      },
+      {
+        "label": "Windows Workstation",
+        "color": "gray",
+        "group": "Simulated Local Site"
+      },
+      {
+        "label": "Ubuntu Customer Gateway",
+        "color": "orange",
+        "group": "Simulated Local Site"
+      },
+      {
+        "label": "Public Internet",
+        "color": "gray"
+      },
+      {
+        "label": "Dual VPN Tunnels",
+        "color": "purple"
+      },
+      {
+        "label": "Virtual Private Gateway",
+        "color": "purple",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Amazon VPC",
+        "color": "blue",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Private Subnet",
+        "color": "teal",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Amazon EC2",
+        "color": "orange",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "CloudWatch / Flow Logs",
+        "color": "green",
+        "group": "AWS Cloud"
+      }
+    ],
+    "edges": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ]
+    ]
+  },
+  {
+    "id": "ARCH-08",
+    "filename": "repository-structure-and-component-relationships.drawio",
+    "title": "Repository Structure and Component Relationships",
+    "subtitle": "Artifact generation and execution are organised in a version-controlled research repository",
+    "kind": "columns",
+    "reference_png": "03-architecture/exports/png/chapters/repository-structure-and-component-relationships.png",
+    "panels": [
+      {
+        "title": "03 Architecture",
+        "bullets": [
+          "Diagrams and design decisions",
+          "Visual source artefacts"
+        ],
+        "color": "blue",
+        "badge": "03"
+      },
+      {
+        "title": "05 Terraform",
+        "bullets": [
+          "Infrastructure as code",
+          "Reusable AWS modules"
+        ],
+        "color": "orange",
+        "badge": "05"
+      },
+      {
+        "title": "06 Automation",
+        "bullets": [
+          "Python analysis",
+          "PowerShell workflows",
+          "Validation scripts"
+        ],
+        "color": "red",
+        "badge": "06"
+      },
+      {
+        "title": "07 Testing",
+        "bullets": [
+          "Raw / processed data",
+          "Statistical summaries",
+          "Charts"
+        ],
+        "color": "green",
+        "badge": "07"
+      },
+      {
+        "title": "10 Evidence",
+        "bullets": [
+          "Evidence by sprint",
+          "Screenshots and logs",
+          "Research traceability"
+        ],
+        "color": "purple",
+        "badge": "10"
+      }
+    ]
+  },
+  {
+    "id": "ARCH-09",
+    "filename": "aws-validation-and-observability-map.drawio",
+    "title": "AWS Validation and Observability Map",
+    "subtitle": "Controls and corroborating AWS-side evidence across infrastructure, connectivity, performance, security and cost",
+    "kind": "columns",
+    "reference_png": "03-architecture/exports/png/chapters/aws-validation-and-observability-map.png",
+    "panels": [
+      {
+        "title": "VPC / Subnets / Routes",
+        "bullets": [
+          "Infrastructure state",
+          "Routing verification",
+          "Private subnet context"
+        ],
+        "color": "blue",
+        "badge": "VPC"
+      },
+      {
+        "title": "Site-to-Site VPN",
+        "bullets": [
+          "Tunnel state",
+          "Encrypted connectivity",
+          "Tunnel metrics"
+        ],
+        "color": "purple",
+        "badge": "VPN"
+      },
+      {
+        "title": "CloudWatch",
+        "bullets": [
+          "Metrics",
+          "Logs",
+          "Operational telemetry"
+        ],
+        "color": "teal",
+        "badge": "CW"
+      },
+      {
+        "title": "VPC Flow Logs",
+        "bullets": [
+          "Accepted / rejected traffic",
+          "Source and destination evidence"
+        ],
+        "color": "red",
+        "badge": "FL"
+      },
+      {
+        "title": "AWS Health",
+        "bullets": [
+          "Provider-side service event evidence",
+          "Operational observation"
+        ],
+        "color": "orange",
+        "badge": "AH"
+      },
+      {
+        "title": "Billing / Cost",
+        "bullets": [
+          "Cost Explorer evidence",
+          "Service and usage breakdown"
+        ],
+        "color": "green",
+        "badge": "$"
+      }
+    ]
+  },
+  {
+    "id": "ARCH-10",
+    "filename": "cross-dimensional-results-synthesis.drawio",
+    "title": "Cross-Dimensional Results Synthesis",
+    "subtitle": "Final validated evidence across performance, reliability, security, cost and reproducibility",
+    "kind": "columns",
+    "reference_png": "03-architecture/exports/png/chapters/cross-dimensional-results-synthesis.png",
+    "panels": [
+      {
+        "title": "Performance",
+        "bullets": [
+          "Latency",
+          "TCP",
+          "UDP / jitter / loss"
+        ],
+        "color": "blue",
+        "badge": "P"
+      },
+      {
+        "title": "Reliability",
+        "bullets": [
+          "Repeated controlled recovery",
+          "Data-plane interruption",
+          "Control-plane restoration"
+        ],
+        "color": "orange",
+        "badge": "R"
+      },
+      {
+        "title": "Security",
+        "bullets": [
+          "Private network design",
+          "Encrypted VPN path",
+          "Observed network controls"
+        ],
+        "color": "red",
+        "badge": "S"
+      },
+      {
+        "title": "Cost",
+        "bullets": [
+          "Measured technical spend",
+          "VPN contribution",
+          "Cost context"
+        ],
+        "color": "green",
+        "badge": "C"
+      },
+      {
+        "title": "Reproducibility",
+        "bullets": [
+          "Terraform",
+          "Automation",
+          "Retained evidence and validation"
+        ],
+        "color": "purple",
+        "badge": "R"
+      }
+    ]
+  },
+  {
+    "id": "ARCH-11",
+    "filename": "aws-hybrid-vpn-architecture-diagram.drawio",
+    "title": "Evaluated AWS Hybrid VPN Architecture",
+    "subtitle": "Ubuntu Customer Gateway \u2192 AWS Site-to-Site VPN \u2192 dual IPsec tunnels \u2192 Virtual Private Gateway \u2192 private EC2 workload",
+    "kind": "network",
+    "reference_png": "03-architecture/exports/png/chapters/aws-hybrid-vpn-architecture-diagram.png",
+    "nodes": [
+      {
+        "label": "Windows Workstation",
+        "color": "gray",
+        "group": "Simulated On-Premises"
+      },
+      {
+        "label": "Ubuntu Customer Gateway",
+        "color": "orange",
+        "group": "Simulated On-Premises",
+        "sublabel": "strongSwan"
+      },
+      {
+        "label": "VPN Tunnel 1",
+        "color": "purple"
+      },
+      {
+        "label": "VPN Tunnel 2",
+        "color": "purple"
+      },
+      {
+        "label": "Virtual Private Gateway",
+        "color": "purple",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Amazon VPC",
+        "color": "blue",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Private Subnet",
+        "color": "teal",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Private EC2 Workload",
+        "color": "orange",
+        "group": "AWS Cloud"
+      },
+      {
+        "label": "Test & Traffic Generation",
+        "color": "green",
+        "group": "Simulated On-Premises",
+        "sublabel": "ICMP / iperf3 / controlled recovery"
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ]
+  }
+]

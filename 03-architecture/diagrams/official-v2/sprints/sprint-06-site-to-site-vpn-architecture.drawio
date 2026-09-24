@@ -1,0 +1,63 @@
+<mxfile host="Electron" agent="AWS Dissertation Visual System V2" pages="2">
+  <diagram id="editable" name="Editable Reconstruction">
+    <mxGraphModel dx="1414" dy="841" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=28;fontColor=#232F3E;fontStyle=1;" value="&lt;b&gt;Sprint 06 — Site-to-Site VPN and Private Connectivity&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="1460" x="70" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#5F6B7A;" value="Dual AWS Site-to-Site VPN configuration connecting the simulated on-premises gateway to the private AWS workload" vertex="1">
+          <mxGeometry height="34" width="1460" x="70" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" parent="1" style="shape=rectangle;fillColor=#FF9900;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="3" width="1460" x="70" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="panel0" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontSize=13;fillColor=#FFF3E5;strokeColor=#E07911;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&quot;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;Customer Gateway&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top: 8px;&quot;&gt;&lt;ul style=&quot;&quot;&gt;&lt;li style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Ubuntu strongSwan&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Customer-side routing&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="560" width="351.5" x="70" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="badge0" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fillColor=#E07911;strokeColor=#E07911;fontColor=#FFFFFF;" value="1" vertex="1">
+          <mxGeometry height="48" width="48" x="88" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="panel1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontSize=13;fillColor=#F1ECFE;strokeColor=#8D5CF6;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&quot;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;&lt;br&gt;Dual VPN Tunnels&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top: 8px;&quot;&gt;&lt;ul style=&quot;&quot;&gt;&lt;li&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Tunnel 1&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Tunnel 2&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Encrypted IPsec&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="560" width="351.5" x="439.5" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="badge1" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fillColor=#8D5CF6;strokeColor=#8D5CF6;fontColor=#FFFFFF;" value="2" vertex="1">
+          <mxGeometry height="48" width="48" x="457.5" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="panel2" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontSize=13;fillColor=#EAF4FB;strokeColor=#147EBA;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&quot;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;&lt;br&gt;AWS VPN Endpoint&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top: 8px;&quot;&gt;&lt;ul style=&quot;&quot;&gt;&lt;li&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Virtual Private Gateway&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;AWS-managed redundancy&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="560" width="351.5" x="809" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="badge2" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fillColor=#147EBA;strokeColor=#147EBA;fontColor=#FFFFFF;" value="3" vertex="1">
+          <mxGeometry height="48" width="48" x="827" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="panel3" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=18;fontSize=13;fillColor=#EAF7E7;strokeColor=#1D8102;strokeWidth=2;fontColor=#232F3E;" value="&lt;div style=&quot;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;&lt;br&gt;Private Workload&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;margin-top: 8px;&quot;&gt;&lt;ul style=&quot;&quot;&gt;&lt;li&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;VPC private subnet&lt;/font&gt;&lt;/li&gt;&lt;li style=&quot;&quot;&gt;&lt;font size=&quot;3&quot;&gt;Private EC2 connectivity&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="560" width="351.5" x="1178.5" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="badge3" parent="1" style="ellipse;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fillColor=#1D8102;strokeColor=#1D8102;fontColor=#FFFFFF;" value="4" vertex="1">
+          <mxGeometry height="48" width="48" x="1196.5" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="summary" parent="1" style="rounded=1;html=1;align=center;verticalAlign=middle;fontSize=13;fillColor=#FFFFFF;strokeColor=#C7D1DB;fontColor=#232F3E;" value="&lt;b&gt;AWS-style editable reconstruction&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Publication quality remains anchored to the approved PNG reference until this vector source passes side-by-side review.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="52" width="1100" x="250" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" style="rounded=1;html=1;align=center;verticalAlign=middle;fontSize=11;fillColor=#F5F7F8;strokeColor=#C7D1DB;fontColor=#5F6B7A;" value="&lt;b&gt;Editable companion source&lt;/b&gt; &amp;nbsp;|&amp;nbsp; Canonical approved PNG: 03-architecture/exports/png/sprints/sprint-06-site-to-site-vpn-architecture.png &amp;nbsp;|&amp;nbsp; Do not replace publication PNG until visual review passes." vertex="1">
+          <mxGeometry height="32" width="1460" x="70" y="838" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="reference" name="Reference &amp; Publication Policy">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="meta_title" value="&lt;b&gt;Approved PNG Reference &amp; Source Policy&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=26;fontColor=#232F3E;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="80" width="1400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="meta" value="&lt;b&gt;Asset ID:&lt;/b&gt; SPRINT-06&lt;br&gt;&lt;b&gt;Canonical PNG:&lt;/b&gt; 03-architecture/exports/png/sprints/sprint-06-site-to-site-vpn-architecture.png&lt;br&gt;&lt;br&gt;&lt;b&gt;Policy&lt;/b&gt;&lt;br&gt;• The canonical PNG is preserved byte-for-byte and remains the publication reference.&lt;br&gt;• This Draw.io file is an editable companion source, not an automatic replacement.&lt;br&gt;• Replacement is allowed only after side-by-side visual review confirms equal or better quality.&lt;br&gt;• Scientific metrics must remain traceable to validated datasets and scripts.&lt;br&gt;• No sensitive AWS identifiers, public tunnel IPs, private target IPs or credentials are embedded." style="rounded=1;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=24;fontSize=15;fillColor=#F5F7F8;strokeColor=#147EBA;strokeWidth=2;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="230" y="210" width="1140" height="420" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
